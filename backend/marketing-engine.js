@@ -16,7 +16,7 @@
  *
  * Env:
  *   ANTHROPIC_API_KEY     required (already set for your other services)
- *   TWILIO_PUBLIC_NUMBER  display number for CTAs, e.g. "(347) 302-9363"
+ *   TWILIO_PUBLIC_NUMBER  display number for CTAs (default: NewSites "(229) 592-4933")
  *   MARKETING_PORT        default 3005
  *   CLAUDE_MODEL          default claude-sonnet-4-6
  *   CAMPAIGNS_DIR         default ./campaigns
@@ -41,7 +41,7 @@ const PORT = parseInt(process.env.MARKETING_PORT || '3005', 10);
 const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-4-6';
 const API_KEY = process.env.ANTHROPIC_API_KEY || '';
 const BASE_URL = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/+$/, '');
-const SMS_NUMBER = process.env.TWILIO_PUBLIC_NUMBER || '(347) 302-9363';
+const SMS_NUMBER = process.env.TWILIO_PUBLIC_NUMBER || '(229) 592-4933';
 const CAMPAIGNS_DIR = process.env.CAMPAIGNS_DIR || path.join(__dirname, 'campaigns');
 
 fs.mkdirSync(CAMPAIGNS_DIR, { recursive: true });
