@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Month With NewSites · Sample Account</title>
+<meta name="description" content="See exactly what NewSites does for a small business and where the money goes: a sample month, call by call, dollar by dollar. All names and numbers are made up.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-bright:#F2D479; --gold-deep:#8a6d1f; --ink:#04050a;
+  --bg:#05060c; --text:#f4ecd2; --muted:rgba(244,236,210,.68); --line:rgba(212,175,55,.2);
+  --card:rgba(255,255,255,.035); --green:#6fd39a; --red:#ef8a80; --blue:#8fb6ff;
+  --font:'Sorts Mill Goudy','Goudy Old Style','Goudy Bookletter 1911',Garamond,'Palatino Linotype',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);background-image:radial-gradient(ellipse at 50% 20%,#0b0d18 0%,#05060c 55%,#020308 100%);background-attachment:fixed;scroll-behavior:smooth;font-synthesis:none;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:19px;line-height:1.6;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--gold-bright)}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,6,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px}
+.brand svg{width:34px;height:34px}
+.brand b{font-weight:400;font-size:26px;letter-spacing:.05em;color:var(--gold);text-shadow:0 0 18px rgba(212,175,55,.35)}
+.top-nav{display:flex;align-items:center;gap:6px}
+.tlink{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none;color:var(--text);letter-spacing:.08em;text-transform:uppercase;font-size:16px;border-radius:999px}
+.tlink:hover{background:rgba(212,175,55,.14)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;color:var(--ink);background:linear-gradient(120deg,var(--gold-bright),var(--gold) 70%);letter-spacing:.1em;text-transform:uppercase;font-size:16px;box-shadow:0 8px 28px rgba(212,175,55,.28);transition:transform .2s,filter .2s;touch-action:manipulation}
+.pill:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.pill.ghost{background:transparent;color:var(--gold-bright);border:1px solid var(--gold);box-shadow:none}
+.pill.ghost:hover{background:rgba(212,175,55,.12)}
+.pill[disabled]{opacity:.4;cursor:default;transform:none;filter:none}
+.sample-bar{background:rgba(212,175,55,.12);border-top:1px solid var(--line);text-align:center;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);padding:6px 12px;line-height:1.3}
+@media(max-width:640px){.brand b{display:none}.tlink.hide-s{display:none}.pill{padding:0 20px}}
+
+/* headings */
+.eyebrow{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h1{font-weight:400;font-size:clamp(38px,6.4vw,72px);line-height:1.08;letter-spacing:.005em}
+h2{font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.14;margin-bottom:12px}
+h3{font-weight:400;font-size:24px;line-height:1.25;margin-bottom:6px}
+.lede{font-size:clamp(20px,2.2vw,23px);color:var(--muted);max-width:760px}
+.sec{padding:clamp(48px,8vw,92px) 0;border-top:1px solid rgba(212,175,55,.1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(32px,5vw,56px)}
+.hero h1 em{font-style:italic;color:var(--gold-bright)}
+.hero .lede{margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px}
+.tile .k{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-size:clamp(36px,4.6vw,52px);line-height:1.1;margin:8px 0 4px;color:var(--text)}
+.tile .s{font-size:16px;color:var(--muted);line-height:1.4}
+.tile.hl{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(212,175,55,.04))}
+.tile.hl .v{color:var(--gold-bright)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+.work{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;color:var(--muted);font-size:18px}
+.work b{color:var(--gold-bright);font-weight:400}
+details.how{margin-top:22px}
+details.how summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;color:var(--gold-bright);letter-spacing:.06em}
+details.how p{max-width:760px;color:var(--muted);margin-top:6px}
+
+/* replay */
+.replay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:30px;align-items:start}
+@media(max-width:900px){.replay{grid-template-columns:1fr}}
+.phone{background:#090b14;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.phone-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--green)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.log{padding:16px;height:min(520px,70vh);overflow-y:auto;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:19px;line-height:1.45;animation:rise .35s ease both}
+.msg small{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.msg.ai{align-self:flex-start;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);border-bottom-left-radius:6px}
+.msg.caller{align-self:flex-end;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-bottom-right-radius:6px}
+.msg.sys{align-self:center;max-width:96%;text-align:center;background:transparent;border:1px dashed rgba(244,236,210,.28);color:var(--muted);font-size:17px;padding:8px 14px;border-radius:14px}
+.msg.sys b{color:var(--gold-bright);font-weight:400;letter-spacing:.06em}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.ctrls .count{margin-left:auto;color:var(--muted);font-size:16px}
+.bar{height:3px;background:rgba(255,255,255,.08)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transition:width .4s}
+.side{display:flex;flex-direction:column;gap:14px}
+.now{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,175,55,.12),rgba(212,175,55,.03))}
+.now .eyebrow{margin-bottom:6px}
+.now p{font-size:21px;line-height:1.5}
+.screens{display:grid;gap:12px}
+.scr{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card);opacity:.35;transition:opacity .5s,border-color .5s,transform .5s;transform:translateY(4px)}
+.scr.on{opacity:1;border-color:rgba(212,175,55,.55);transform:none}
+.scr .t{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.scr .t span{color:var(--muted);letter-spacing:.06em;text-transform:none}
+.scr .b{font-size:18px;line-height:1.45}
+.scr .b b{font-weight:400;color:var(--gold-bright)}
+.scr .wait{color:var(--muted);font-style:italic}
+
+/* ledger */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+.chip{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:17px;letter-spacing:.04em;touch-action:manipulation}
+.chip[aria-pressed=true]{background:rgba(212,175,55,.18);border-color:var(--gold);color:var(--gold-bright)}
+.chip:hover{border-color:var(--gold)}
+.lh,.lead>button{display:grid;grid-template-columns:70px minmax(0,2.2fr) 140px 120px 100px;gap:12px;align-items:center;width:100%;text-align:left}
+.lh{padding:0 18px 8px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lead{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card);overflow:hidden}
+.lead>button{background:none;border:0;padding:12px 18px;min-height:56px;cursor:pointer}
+.lead>button:hover{background:rgba(212,175,55,.06)}
+.lead .who b{font-weight:400;display:block;line-height:1.25}
+.lead .who span{font-size:16px;color:var(--muted)}
+.lead .amt{text-align:right}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:15px;letter-spacing:.06em;border:1px solid}
+.tag.won{color:var(--green);border-color:rgba(111,211,154,.5);background:rgba(111,211,154,.08)}
+.tag.up{color:var(--gold-bright);border-color:rgba(242,212,121,.5);background:rgba(212,175,55,.08)}
+.tag.quoted{color:var(--blue);border-color:rgba(143,182,255,.5);background:rgba(143,182,255,.07)}
+.tag.lost{color:var(--red);border-color:rgba(239,138,128,.5);background:rgba(239,138,128,.07)}
+.tag.cold{color:var(--muted);border-color:rgba(244,236,210,.3)}
+.hand{display:inline-block;margin-left:8px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);border:1px solid var(--gold-deep);border-radius:6px;padding:0 6px}
+.det{display:none;padding:2px 18px 16px 18px;color:var(--muted);font-size:18px;line-height:1.5}
+.lead.open .det{display:block}
+.det b{color:var(--text);font-weight:400}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:14px;padding:16px 18px;border:1px solid var(--gold);border-radius:14px;background:rgba(212,175,55,.08);font-size:20px}
+.foot b{font-weight:400;color:var(--gold-bright)}
+@media(max-width:760px){
+  .lh{display:none}
+  .lead>button{grid-template-columns:1fr auto;grid-template-areas:"who amt" "meta meta"}
+  .lead .d{display:none}
+  .lead .who{grid-area:who}.lead .amt{grid-area:amt}
+  .lead .src{grid-area:meta;font-size:16px;color:var(--muted)}
+  .lead .st{grid-area:meta;justify-self:end}
+}
+.srctbl{width:100%;border-collapse:collapse;margin-top:26px;font-size:19px}
+.srctbl th{font-weight:400;text-align:left;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.srctbl td{padding:12px 10px;border-bottom:1px solid rgba(212,175,55,.1)}
+.srctbl td:not(:first-child),.srctbl th:not(:first-child){text-align:right}
+.srctbl tr:last-child td{border-bottom:0;color:var(--gold-bright)}
+
+/* guardrails */
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.g6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g6{grid-template-columns:1fr}}
+.g6 .card h3{color:var(--gold-bright);font-size:22px}
+.g6 .card p{color:var(--muted);font-size:18px;line-height:1.5}
+.g6 .ico{width:42px;height:42px;border-radius:12px;background:rgba(212,175,55,.12);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:12px}
+.g6 svg{width:22px;height:22px;stroke:var(--gold-bright);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* report */
+.mail{max-width:720px;margin:30px auto 0;background:#f6f0dd;color:#1d1a10;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.mail-h{background:#e9e0c2;padding:14px 22px;font-size:16px;line-height:1.5;color:#4a4328;border-bottom:1px solid #d6cba6}
+.mail-h b{font-weight:400;color:#1d1a10}
+.mail-b{padding:24px 22px 26px}
+.mail-b h3{color:#1d1a10;font-size:26px}
+.mail-b .sub{color:#5a5334;margin-bottom:18px;font-size:18px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+.m{border:1px solid #d6cba6;border-radius:12px;padding:12px 14px;background:#fffaf0}
+.m .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b6340}
+.m .v{font-size:30px;line-height:1.15;color:#1d1a10}
+.m .s{font-size:14px;color:#6b6340;line-height:1.3}
+.m.hl{background:#f3e3a6;border-color:#c9a93a}
+.mail-b p.n{margin-top:16px;color:#4a4328;font-size:17px}
+
+/* worth it */
+.worth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:30px}
+@media(max-width:900px){.worth{grid-template-columns:1fr}}
+.fld{margin-bottom:22px}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-size:17px;color:var(--muted);margin-bottom:8px;letter-spacing:.04em}
+.fld output{color:var(--gold-bright)}
+input[type=range]{width:100%;height:48px;accent-color:var(--gold);background:transparent;cursor:pointer}
+.plans{display:flex;flex-wrap:wrap;gap:8px}
+.big{font-size:clamp(26px,3.4vw,34px);line-height:1.25}
+.big b{font-weight:400;color:var(--gold-bright)}
+.mini{width:100%;border-collapse:collapse;margin-top:16px;font-size:18px}
+.mini th{font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mini th:first-child,.mini td:first-child{text-align:left}
+.mini td{text-align:right;padding:10px 8px;border-bottom:1px solid rgba(212,175,55,.1)}
+.fine{font-size:16px;color:var(--muted);margin-top:14px;line-height:1.5}
+
+/* live screens + cta */
+.tabs4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.tabs4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tabs4{grid-template-columns:1fr}}
+.tabs4 .card{padding:20px}
+.tabs4 h3{color:var(--gold-bright);font-size:22px}
+.tabs4 p{color:var(--muted);font-size:18px;line-height:1.45}
+.cta{text-align:center;padding:clamp(52px,8vw,96px) 0}
+.cta h2{max-width:760px;margin:0 auto 14px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:16px;line-height:1.55}
+footer p{max-width:820px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" aria-label="NewSites home">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>
+      <b>NewSites</b>
+    </a>
+    <nav class="top-nav" aria-label="Page">
+      <a class="tlink hide-s" href="#call">The call</a>
+      <a class="tlink hide-s" href="#money">The money</a>
+      <a class="pill" href="index.html#contact">Book a call</a>
+    </nav>
+  </div>
+  <div class="sample-bar">Sample account &middot; every name and number on this page is made up</div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A sample month · Growth plan</div>
+    <h1>Here is exactly what you are <em>paying for.</em></h1>
+    <p class="lede">This is one month for a made-up plumbing company, Hartwell Plumbing &amp; Drain. Every dollar below traces back to a real call, form or text. Tap any line and you can see what happened.</p>
+
+    <div class="tiles" id="tiles" aria-live="polite"></div>
+    <div class="work" id="work"></div>
+
+    <details class="how">
+      <summary>How is the return counted?</summary>
+      <p>A job only counts after the owner marks it won and types in its dollar amount. NewSites never guesses a dollar figure. Jobs that are booked but not finished yet are shown as &ldquo;coming up&rdquo; and are <b>not</b> counted. Return is simply money from won jobs divided by what you paid NewSites.</p>
+    </details>
+  </div>
+</section>
+
+<!-- THE CALL -->
+<section class="sec" id="call">
+  <div class="wrap">
+    <div class="eyebrow">1 · The work</div>
+    <h2>Follow one call, start to finish</h2>
+    <p class="lede">Tuesday night, 9:47 PM. The office closed three hours ago. A customer&rsquo;s water heater is leaking. Press play, or step through it one line at a time.</p>
+
+    <div class="replay">
+      <div class="phone" role="group" aria-label="Call replay">
+        <div class="phone-h"><span>Incoming call</span><span class="live"><i></i>AI answering</span></div>
+        <div class="bar"><i id="prog"></i></div>
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Call transcript"></div>
+        <div class="ctrls">
+          <button class="pill" id="play" type="button">Play</button>
+          <button class="pill ghost" id="next" type="button">Next line</button>
+          <button class="pill ghost" id="restart" type="button">Start over</button>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card now" id="now" aria-live="polite">
+          <div class="eyebrow">What is happening right now</div>
+          <p id="nowtxt"></p>
+        </div>
+        <div class="screens">
+          <div class="scr" id="s-alert"><div class="t">Your phone <span>what you see</span></div><div class="b wait">Nothing yet. Your night is not interrupted.</div></div>
+          <div class="scr" id="s-crm"><div class="t">Your customer list <span>CRM</span></div><div class="b wait">Not created yet.</div></div>
+          <div class="scr" id="s-fin"><div class="t">Your money tab <span>Finance</span></div><div class="b wait">Nothing counted yet.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MONEY -->
+<section class="sec" id="money">
+  <div class="wrap">
+    <div class="eyebrow">2 · The money</div>
+    <h2>Every dollar, line by line</h2>
+    <p class="lede">All 26 people who reached out this month, good and bad. Not every one becomes a job, and the page shows the ones that did not. Tap a line to see what happened.</p>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter by result"></div>
+    <div class="lh" aria-hidden="true"><span>Date</span><span>Who and what</span><span>How they reached you</span><span>Result</span><span style="text-align:right">Money</span></div>
+    <div id="ledger"></div>
+    <div class="foot" id="foot"></div>
+
+    <table class="srctbl" id="srctbl" aria-label="Money by source"></table>
+  </div>
+</section>
+
+<!-- GUARDRAILS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">3 · The safety rails</div>
+    <h2>What it will never do</h2>
+    <p class="lede">The fear with any AI is that it says something wrong to your customer. These are the rules it works inside.</p>
+    <div class="g6">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div><h3>It never pretends to be a person</h3><p>Every call starts with &ldquo;I&rsquo;m the company&rsquo;s AI assistant, and this call may be recorded.&rdquo;</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3S7.5 5.8 7.5 7.5 9.4 10 12 10.8s4.5 1.6 4.5 3.3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></div><h3>It never makes up a price</h3><p>It quotes only the prices you set. Anything else is &ldquo;the technician will quote that on site.&rdquo;</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h11M12 6l6 6-6 6"/></svg></div><h3>It hands off when unsure</h3><p>Angry customers, big commercial jobs and anything it is not sure about go to you, flagged, instead of a guess.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></div><h3>It does not go in circles</h3><p>A built-in limit stops long back-and-forth. After a few exchanges the conversation is passed to you.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 18h4"/></svg></div><h3>It respects &ldquo;STOP&rdquo;</h3><p>If someone texts STOP, they are never texted again. No texts late at night either.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.2 7.7 8 9 4.8-1.3 8-4.6 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>A failure does not mean a dead line</h3><p>If the AI cannot answer, the call is passed to a person instead of going silent, and we get an alert.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">4 · The proof, every Monday</div>
+    <h2>The report that lands in your inbox</h2>
+    <p class="lede">You should never have to wonder whether it is working. Every Monday you get the week in one short email.</p>
+    <div class="mail" id="mail" aria-label="Sample weekly report email"></div>
+  </div>
+</section>
+
+<!-- WORTH IT -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">5 · Your business</div>
+    <h2>Does it pay for itself for you?</h2>
+    <p class="lede">Forget the sample. Move the slider to what one job is worth to you.</p>
+    <div class="worth">
+      <div class="card">
+        <div class="fld"><label for="job">What one job is worth to you <output id="jobv"></output></label><input id="job" type="range" min="100" max="3000" step="10" value="520"></div>
+        <div class="fld"><span class="sr" id="planlbl">Plan</span><div class="plans" role="group" aria-labelledby="planlbl" id="plans"></div></div>
+        <p class="fine">The plans differ in what they include. The AI phone receptionist is on Growth and Empire. This calculator only compares the monthly price with the value of a job.</p>
+      </div>
+      <div class="card">
+        <div class="big" id="worthtxt"></div>
+        <table class="mini" id="mini" aria-label="Return at different job counts"></table>
+        <p class="fine">Illustration only. It shows the math, not a promise of how many jobs you will win.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL SCREENS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">6 · See it for real</div>
+    <h2>Where you check on it yourself</h2>
+    <p class="lede">Clients get a private portal. These four screens answer &ldquo;is it working, and what did it earn?&rdquo;</p>
+    <div class="tabs4">
+      <div class="card"><h3>AI Voice &amp; SMS</h3><p>Every conversation and its transcript, so you can read exactly what was said.</p></div>
+      <div class="card"><h3>CRM</h3><p>Every customer in one list. You type in the dollar value when a job is won.</p></div>
+      <div class="card"><h3>War Room</h3><p>The short list that needs you: hot leads, unhappy customers, anything it was unsure about.</p></div>
+      <div class="card"><h3>Finance</h3><p>Won money, return on your plan, open pipeline, and where each dollar came from.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Next step</div>
+    <h2>Let&rsquo;s run this on your numbers.</h2>
+    <p class="lede" style="margin:0 auto">A short call to set it up for your business: your prices, your hours, your calendar.</p>
+    <div class="row">
+      <a class="pill" href="index.html#contact">Book a call</a>
+      <a class="pill ghost" href="portal.html">Open the sample portal</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sample data for illustration. Hartwell Plumbing &amp; Drain, every customer name and every figure are invented. Your results depend on your call volume, your prices and how you follow up, and NewSites does not guarantee any amount of revenue. In the portal, use &ldquo;Preview with sample data&rdquo; on the sign-in screen to click through the real screens.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* ---------- sample data: 26 people, one sample month (Nov 1-30) ---------- */
+var PLAN_PRICE={Starter:97,Growth:297,Empire:597};
+var PAID=PLAN_PRICE.Growth;
+var SRC={phone:'AI phone answering',text:'Missed-call text-back',form:'Website form'};
+var L=[
+ // won (7)
+ {d:2, s:'phone',n:'Marcus T.',need:'Clogged kitchen drain',st:'won',v:185,ah:1,note:'Called at 8:40 PM. Booked for the next morning, paid on site.'},
+ {d:4, s:'phone',n:'Sam O.',need:'No hot water',st:'won',v:340,ah:1,note:'Called overnight. Booked first slot, heating element replaced.'},
+ {d:8, s:'phone',n:'Carlos M.',need:'Toilet running nonstop',st:'won',v:275,note:'Called while your crew was on another job. Booked same day.'},
+ {d:11,s:'phone',n:'Joan P.',need:'Leak under the sink',st:'won',v:420,note:'Booked and fixed the next day.'},
+ {d:15,s:'text', n:'Alicia D.',need:'Sewer smell in basement',st:'won',v:690,ah:1,note:'Missed your call at 7 PM. Got a text back within a minute, replied, booked.'},
+ {d:24,s:'phone',n:'Dana R.',need:'Leaking water heater',st:'won',v:1250,ah:1,note:'The call you just watched. Replacement installed Wednesday.'},
+ {d:26,s:'form', n:'Ruth B.',need:'Replace outdoor faucet and shutoff',st:'won',v:480,note:'Filled in the website form. Booked by the AI the same hour.'},
+ // coming up (4): booked, not done, NOT counted
+ {d:27,s:'phone',n:'Joe L.',need:'Water heater flush',st:'up',est:220,ah:1,note:'Booked for Dec 1, 8:00 AM.'},
+ {d:28,s:'form', n:'Mia C.',need:'Install garbage disposal',st:'up',est:380,note:'Booked for Dec 2, 10:00 AM.'},
+ {d:29,s:'phone',n:'Andre V.',need:'Low water pressure',st:'up',est:450,note:'Booked for Dec 2, 1:00 PM.'},
+ {d:29,s:'text', n:'Nina S.',need:'Frozen pipe check',st:'up',est:400,ah:1,note:'Booked for Dec 3, 8:00 AM.'},
+ // quoted (3)
+ {d:3, s:'form', n:'Priya K.',need:'Bathroom re-pipe',st:'quoted',est:1400,fu:1,note:'Quote sent. Waiting on her reply. Scored as a warm lead.'},
+ {d:17,s:'form', n:'Rita H.',need:'Water softener install',st:'quoted',est:950,fu:1,note:'Quote sent. Follow-up scheduled.'},
+ {d:25,s:'phone',n:'Ben A.',need:'Plumbing for 3 commercial locations',st:'quoted',est:2800,fu:1,hand:1,note:'Outside what the AI quotes, so it handed the call to you with a summary. You sent the quote yourself.'},
+ // lost (5)
+ {d:5, s:'text', n:'(555) 0142',need:'Missed call: burst pipe',st:'lost',ah:1,note:'Texted back right away. By the time he replied he had already hired someone else.'},
+ {d:13,s:'phone',n:'Tom R.',need:'Water heater price check',st:'lost',note:'Was shopping on price and went elsewhere.'},
+ {d:16,s:'form', n:'Greg S.',need:'Sprinkler repair',st:'lost',note:'Not a service you offer. The AI politely said so.'},
+ {d:19,s:'phone',n:'Helen F.',need:'Landlord dispute',st:'lost',note:'Not a plumbing job. Handled politely and closed.'},
+ {d:21,s:'phone',n:'Victor Z.',need:'Wanted someone within the hour',st:'lost',ah:1,note:'Could not be reached in time and booked another company. These happen.'},
+ // no reply (7)
+ {d:6, s:'phone',n:'Lena W.',need:'Garbage disposal jam',st:'cold',note:'Asked for a price, never answered the follow-up.'},
+ {d:7, s:'text', n:'(555) 0177',need:'Missed call',st:'cold',ah:1,note:'Texted back. No reply.'},
+ {d:12,s:'form', n:'Pat N.',need:'General question',st:'cold',note:'Two follow-ups sent, no reply.'},
+ {d:14,s:'text', n:'(555) 0193',need:'Missed call',st:'cold',ah:1,note:'Texted back. No reply.'},
+ {d:18,s:'phone',n:'Owen K.',need:'Hung up after the greeting',st:'cold',ah:1,note:'Hung up before saying anything.'},
+ {d:22,s:'text', n:'(555) 0129',need:'Missed call',st:'cold',note:'Texted back. No reply.'},
+ {d:27,s:'phone',n:'Kim A.',need:'Asked for pricing',st:'cold',fu:1,note:'Got the price, then went quiet. One follow-up still due.'}
+];
+var ST={won:'Won',up:'Coming up',quoted:'Quoted',lost:'Lost',cold:'No reply'};
+var ORDER=['all','won','up','quoted','lost','cold'];
+
+function sum(a,f){return a.reduce(function(t,x){return t+(f(x)||0)},0)}
+var won=L.filter(function(x){return x.st==='won'});
+var wonRev=sum(won,function(x){return x.v});
+var ret=wonRev/PAID;
+
+/* ---------- hero tiles + work strip ---------- */
+(function(){
+  var t=$('tiles');
+  [['You paid',usd(PAID),'Growth plan, one month',''],
+   ['Jobs won through NewSites',String(won.length),'out of '+L.length+' people who reached out',''],
+   ['Money from those jobs',usd(wonRev),'amounts the owner typed in',''],
+   ['Return on your plan',ret.toFixed(1)+'×',usd(wonRev)+' ÷ '+usd(PAID),'hl']
+  ].forEach(function(a){var d=el('div','tile '+a[3]);d.append(el('div','k',a[0]),el('div','v',a[1]),el('div','s',a[2]));t.append(d)});
+  var by=function(s){return L.filter(function(x){return x.s===s}).length};
+  var ah=L.filter(function(x){return x.ah}).length;
+  var w=$('work');
+  [[by('phone'),' calls answered by the AI'],[by('text'),' missed-call texts sent'],[by('form'),' website forms handled'],[ah,' reached you after hours']].forEach(function(a){
+    var s=el('span');s.append(el('b',null,String(a[0])),document.createTextNode(a[1]));w.append(s)});
+})();
+
+/* ---------- call replay ---------- */
+var STEPS=[
+ {w:'sys',t:'<b>Tue 9:47 PM</b> · Call comes in. Office closed.',now:'Dana&rsquo;s water heater is leaking. Without NewSites this call rings out and Dana phones the next plumber on Google.'},
+ {w:'ai',x:'Thanks for calling Hartwell Plumbing. I&rsquo;m the company&rsquo;s AI assistant, and this call may be recorded. How can I help?',now:'It says up front that it is an AI and that the call may be recorded.'},
+ {w:'caller',x:'Hi, my water heater is leaking all over the garage.'},
+ {w:'ai',x:'I&rsquo;m sorry, that sounds stressful. Is it still leaking, and can you reach the shut-off valve?',now:'It asks what you would ask: what is wrong and how urgent is it.'},
+ {w:'caller',x:'It&rsquo;s slow but steady. I turned the valve off.'},
+ {w:'ai',x:'Good, that was the right move. Can I get your name and the address?',now:'It collects the details your technician needs before they arrive.'},
+ {w:'caller',x:'Dana Reyes, 418 Alder Street.'},
+ {w:'ai',x:'Thanks, Dana. A service visit is $89, and any repair is quoted on site before work starts. Our first opening is tomorrow at 8:00 AM. Shall I book it?',now:'It quotes only the visit price you set. If Dana had asked something it could not answer, it would hand off to you instead of guessing.'},
+ {w:'caller',x:'Yes please.'},
+ {w:'ai',x:'You&rsquo;re booked for Wednesday at 8:00 AM at 418 Alder Street. Anything else? &hellip; You&rsquo;re all set, Dana. Good night.',now:'The appointment goes on your calendar. Dana is booked at 9:51 PM, four minutes after she called.'},
+ {w:'sys',t:'<b>9:52 PM</b> · Call ends. You get an alert.',now:'The call is over. A summary and the full transcript are saved. You did not have to be awake.',fx:'alert'},
+ {w:'sys',t:'<b>Wed 8:00 AM</b> · Your technician arrives.',now:'Your technician walks in with the address, the problem and the visit price already in front of them.'},
+ {w:'sys',t:'<b>Wed 11:10 AM</b> · Job done. You enter $1,250.',now:'You type the job&rsquo;s value into the customer list. Only now does NewSites count it as money earned. Dana&rsquo;s one call covers more than four months of the fee.',fx:'fin'}
+];
+var idx=-1,timer=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var log=$('log'),nowtxt=$('nowtxt'),prog=$('prog'),count=$('count'),playBtn=$('play'),nextBtn=$('next');
+function html(e,h){e.innerHTML=h} /* strings above are static, written by us */
+function addMsg(s){
+  var m=el('div','msg '+s.w);
+  if(s.w==='sys'){html(m,s.t)}
+  else{m.append(el('small',null,s.w==='ai'?'Hartwell AI assistant':'Dana, caller'));var p=el('span');html(p,s.x);m.append(p)}
+  log.append(m);log.scrollTop=log.scrollHeight;
+}
+function fx(kind){
+  if(kind==='alert'){
+    $('s-alert').classList.add('on');
+    html($('s-alert').querySelector('.b'),'<b>New booking</b> · 9:52 PM<br>Dana Reyes · leaking water heater<br>Wed 8:00 AM · 418 Alder St<br><span style="color:var(--muted)">Full transcript saved in your portal</span>');
+    $('s-crm').classList.add('on');
+    html($('s-crm').querySelector('.b'),'<b>Dana Reyes</b> · stage: <b>Booked</b><br>Source: AI phone answering<br>Notes: water heater leaking, valve off, urgent<br>Transcript saved · deal value: <span style="color:var(--muted)">not entered yet</span>');
+  }
+  if(kind==='fin'){
+    html($('s-crm').querySelector('.b'),'<b>Dana Reyes</b> · stage: <b>Won</b><br>Source: AI phone answering<br>Transcript saved · deal value: <b>$1,250</b>');
+    $('s-fin').classList.add('on');
+    html($('s-fin').querySelector('.b'),'Won so far: <b>$1,250</b> (1 job)<br>Return on your plan: <b>'+(1250/PAID).toFixed(1)+'×</b><br><span style="color:var(--muted)">$1,250 ÷ $'+PAID+' paid</span>');
+  }
+}
+function reset(){
+  idx=-1;log.textContent='';stop();
+  ['s-alert','s-crm','s-fin'].forEach(function(id,i){var s=$(id);s.classList.remove('on');html(s.querySelector('.b'),['Nothing yet. Your night is not interrupted.','Not created yet.','Nothing counted yet.'][i]);s.querySelector('.b').className='b wait'});
+  html(nowtxt,'Press <b>Play</b> to start the call.');prog.style.width='0';count.textContent='0 of '+STEPS.length;
+  playBtn.textContent='Play';nextBtn.disabled=false;
+}
+function step(){
+  if(idx>=STEPS.length-1){stop();return false}
+  idx++;var s=STEPS[idx];addMsg(s);
+  if(s.now)html(nowtxt,s.now);
+  if(s.fx){fx(s.fx);(s.fx==='alert'?['s-alert','s-crm']:['s-crm','s-fin']).forEach(function(id){$(id).querySelector('.b').className='b'})}
+  prog.style.width=((idx+1)/STEPS.length*100)+'%';count.textContent=(idx+1)+' of '+STEPS.length;
+  if(idx>=STEPS.length-1){stop();playBtn.textContent='Replay';nextBtn.disabled=true}
+  return true;
+}
+function stop(){if(timer){clearInterval(timer);timer=null}if(idx<STEPS.length-1)playBtn.textContent=idx<0?'Play':'Resume'}
+function play(){
+  if(idx>=STEPS.length-1){reset()}
+  if(timer){stop();playBtn.textContent='Resume';return}
+  playBtn.textContent='Pause';
+  if(reduce){while(step()){}return}
+  step();timer=setInterval(step,2600);
+}
+playBtn.addEventListener('click',play);
+nextBtn.addEventListener('click',function(){stop();step();if(idx<STEPS.length-1)playBtn.textContent='Resume'});
+$('restart').addEventListener('click',reset);
+reset();
+
+/* ---------- ledger ---------- */
+var filter='all';
+function chips(){
+  var c=$('chips');c.textContent='';
+  ORDER.forEach(function(k){
+    var n=k==='all'?L.length:L.filter(function(x){return x.st===k}).length;
+    var b=el('button','chip',(k==='all'?'All':ST[k])+' · '+n);b.type='button';b.setAttribute('aria-pressed',String(filter===k));
+    b.addEventListener('click',function(){filter=k;chips();ledger()});c.append(b);
+  });
+}
+function ledger(){
+  var box=$('ledger');box.textContent='';
+  var rows=L.filter(function(x){return filter==='all'||x.st===filter}).slice().sort(function(a,b){return b.d-a.d});
+  rows.forEach(function(x,i){
+    var art=el('article','lead'),btn=el('button');btn.type='button';btn.setAttribute('aria-expanded','false');
+    var d=el('span','d','Nov '+x.d);
+    var who=el('span','who');var nm=el('b',null,x.n);if(x.hand){nm.append(el('span','hand','Handed to you'))}who.append(nm,el('span',null,x.need));
+    var src=el('span','src',SRC[x.s]);
+    var st=el('span','st');st.append(el('span','tag '+x.st,ST[x.st]));
+    var amt=el('span','amt',x.st==='won'?usd(x.v):(x.est?'est. '+usd(x.est):'—'));
+    if(x.st==='won')amt.style.color='var(--green)';else amt.style.color='var(--muted)';
+    btn.append(d,who,src,st,amt);
+    var det=el('div','det');det.append(el('b',null,'What happened: '),document.createTextNode(x.note+(x.st==='up'?' Not counted until you mark it won.':'')+(x.st==='quoted'?' Not counted unless it becomes a won job.':'')));
+    btn.addEventListener('click',function(){var o=art.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+    art.append(btn,det);box.append(art);
+  });
+  var w=rows.filter(function(x){return x.st==='won'});
+  var f=$('foot');f.textContent='';
+  var a=el('span');a.append(document.createTextNode('Showing '+rows.length+' of '+L.length));
+  var b=el('span');b.append(document.createTextNode('Counted as earned: '),el('b',null,usd(sum(w,function(x){return x.v}))),document.createTextNode(' from '+w.length+(w.length===1?' job':' jobs')));
+  f.append(a,b);
+}
+chips();ledger();
+
+/* source table (same shape as the real Finance tab) */
+(function(){
+  var t=$('srctbl');t.textContent='';
+  var hr=el('tr');['Where it came from','People','Won','Money'].forEach(function(h){var th=el('th',null,h);th.scope='col';hr.append(th)});
+  var th=el('thead');th.append(hr);t.append(th);var tb=el('tbody');
+  Object.keys(SRC).forEach(function(k){
+    var r=L.filter(function(x){return x.s===k}),w=r.filter(function(x){return x.st==='won'});
+    var tr=el('tr');[SRC[k],r.length,w.length,usd(sum(w,function(x){return x.v}))].forEach(function(c){tr.append(el('td',null,String(c)))});tb.append(tr)});
+  var tr=el('tr');['All sources',L.length,won.length,usd(wonRev)].forEach(function(c){tr.append(el('td',null,String(c)))});tb.append(tr);t.append(tb);
+})();
+
+/* ---------- Monday report (week of Nov 23-29), computed from the same rows ---------- */
+(function(){
+  var wk=L.filter(function(x){return x.d>=23&&x.d<=29}),ww=wk.filter(function(x){return x.st==='won'});
+  var open=L.filter(function(x){return x.st==='up'||x.st==='quoted'});
+  var pipe=sum(open,function(x){return x.est});
+  var fc=sum(L.filter(function(x){return x.st==='up'}),function(x){return x.est})*0.6+sum(L.filter(function(x){return x.st==='quoted'}),function(x){return x.est})*0.3;
+  var fu=L.filter(function(x){return x.fu}).length;
+  var m=$('mail');
+  var h=el('div','mail-h');h.innerHTML='<b>From:</b> NewSites &nbsp;·&nbsp; <b>To:</b> you@hartwellplumbing.example<br><b>Subject:</b> Your week with NewSites: '+ww.length+' jobs won, '+usd(sum(ww,function(x){return x.v}))+' earned';
+  var b=el('div','mail-b');
+  b.append(el('h3',null,'Your week: Nov 23 to 29'),el('div','sub','Here is what happened, in plain numbers.'));
+  var g=el('div','mgrid');
+  [['New leads',wk.length,'calls, texts and forms',''],['Jobs won',ww.length,'you marked them won',''],['Won this week',usd(sum(ww,function(x){return x.v})),'money from those jobs',''],
+   ['Follow-ups due',fu,'people waiting to hear from you',''],['Open pipeline',usd(pipe),'forecast about '+usd(fc),''],['Return on your plan',ret.toFixed(1)+'×','this month so far','hl']
+  ].forEach(function(a){var c=el('div','m '+a[3]);c.append(el('div','k',a[0]),el('div','v',String(a[1])),el('div','s',a[2]));g.append(c)});
+  b.append(g,el('p','n','Open pipeline is money that is booked or quoted but not won yet. It is a forecast, not earnings: booked jobs count at 60% and quoted jobs at 30%.'));
+  m.append(h,b);
+})();
+
+/* ---------- is it worth it ---------- */
+(function(){
+  var job=$('job'),plan='Growth';
+  var pb=$('plans');
+  Object.keys(PLAN_PRICE).forEach(function(k){
+    var b=el('button','chip',k+' · $'+PLAN_PRICE[k]+'/mo');b.type='button';b.setAttribute('aria-pressed',String(k===plan));
+    b.addEventListener('click',function(){plan=k;[].forEach.call(pb.children,function(c,i){c.setAttribute('aria-pressed',String(Object.keys(PLAN_PRICE)[i]===plan))});draw()});pb.append(b)});
+  function draw(){
+    var v=+job.value,p=PLAN_PRICE[plan];$('jobv').textContent=usd(v);
+    var need=p/v;
+    var txt=need<=1?'At <b>'+usd(v)+'</b> a job, a single extra job in a month covers the '+plan+' plan <b>'+(v/p).toFixed(1)+' times</b> over.':'At <b>'+usd(v)+'</b> a job, you need about <b>'+(Math.ceil(need*10)/10).toFixed(1)+' jobs</b> a month to cover the '+plan+' plan, so <b>'+Math.ceil(need)+'</b> in practice.';
+    html($('worthtxt'),txt);
+    var t=$('mini');t.textContent='';
+    var hr=el('tr');['Extra jobs a month','Money','Return'].forEach(function(h){var th=el('th',null,h);th.scope='col';hr.append(th)});var th=el('thead');th.append(hr);t.append(th);
+    var tb=el('tbody');[1,2,4,8].forEach(function(n){var tr=el('tr');[String(n),usd(n*v),(n*v/p).toFixed(1)+'×'].forEach(function(c){tr.append(el('td',null,c))});tb.append(tr)});t.append(tb);
+  }
+  job.addEventListener('input',draw);draw();
+})();
+})();
+</script>
+</body>
+</html>
