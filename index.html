@@ -1402,6 +1402,199 @@ button, input, select, textarea { font-family:var(--ns-font); }
 .ns-sub { font-size:clamp(17px,2vw,21px); line-height:1.65; }
 .book-demo { font-size:14px; letter-spacing:0.1em; }
 </style>
+<style id="ns-2026-12-caps">
+/* ===== 2026-12 v2: ALL-CAPS headings, bigger readable subtext, larger agent workspace, NEWSITES wordmark =====
+   Sits after the Goudy block and only overrides. To undo: delete this whole <style> block. */
+
+/* ---- 1. NEWSITES wordmark: all caps, same line as the nav words ---- */
+html .ns-brand-name { text-transform:uppercase; font-size:clamp(18px,1.55vw,21px); letter-spacing:0.14em; line-height:1; }
+html .ns-brand { gap:12px; }
+
+/* ---- 2. every heading is ALL CAPS (letter-spaced a little so capitals stay readable) ---- */
+html h1, html h2, html h3, html h4 { text-transform:uppercase; }
+html .sec-copy h3 { font-size:clamp(21px,2.6vw,34px); letter-spacing:0.05em; line-height:1.22; }
+html .ns2-conv .sec-copy h3 { font-size:clamp(24px,3vw,40px); }
+html .calc2-left h3 { font-size:clamp(22px,3vw,38px); letter-spacing:0.05em; line-height:1.2; }
+html .ws-intro h3 { font-size:clamp(21px,2.8vw,36px); letter-spacing:0.05em; line-height:1.22; }
+html .ent-build h3 { font-size:clamp(22px,3vw,36px); letter-spacing:0.05em; line-height:1.2; }
+html .faq h3 { font-size:clamp(21px,3vw,34px); letter-spacing:0.05em; }
+html .contact h2 { font-size:clamp(22px,3.4vw,36px); letter-spacing:0.05em; line-height:1.2; }
+html .fork-sec h2 { font-size:clamp(24px,3.8vw,42px); letter-spacing:0.05em; }
+html .fork-card h3 { font-size:clamp(20px,2.2vw,26px); letter-spacing:0.05em; }
+html .eb-mhead h3 { font-size:clamp(20px,2.6vw,29px); letter-spacing:0.05em; }
+html .modal-title { text-transform:uppercase; font-size:clamp(19px,2.6vw,25px); letter-spacing:0.05em; }
+html .form-ok h3 { font-size:21px; letter-spacing:0.05em; }
+html .lg-card h4 { font-size:17px; letter-spacing:0.06em; line-height:1.3; }
+html .fx-tab h4 { letter-spacing:0.07em; }
+html .eb-cap h4 { text-transform:uppercase; font-size:13.5px; letter-spacing:0.05em; line-height:1.3; }
+html .eb-cap.open h4 { font-size:16px; }
+html .eb-mstep h4 { font-size:16px; }
+html .wa-hero h4 { text-transform:none; }                    /* that is the customer's sample website inside the preview, not our heading */
+html .ws-head h4 { font-size:20px; letter-spacing:0.07em; font-weight:400; }
+
+/* small gold section labels above headings */
+html .eyebrow, html .ws-intro .eyebrow { font-size:13px; letter-spacing:0.26em; }
+html .ns-eyebrow { font-size:13px; letter-spacing:0.2em; }
+html .vlabel, html .free-tool { font-size:13px; }
+html .dw-h, html .cr-label, html .bc-lbl, html .ci-run-h { font-size:13px; }
+
+/* ---- 3. subtext: bigger and easier to read, section by section ---- */
+html .ns-sub { font-size:clamp(18px,2vw,22px); }
+html .sec-copy p { font-size:clamp(17px,1.75vw,21px); line-height:1.7; }
+html .ns2-conv .sec-copy p { font-size:clamp(18px,1.8vw,22px); }
+html .ns2 .sec-copy .note { font-size:16.5px; line-height:1.6; }
+html .ws-intro p { font-size:clamp(17px,1.8vw,21px); line-height:1.7; }
+html .ws-note { font-size:15px; }
+html .lg-card p { font-size:17px; line-height:1.6; }
+html .fx-tab p { font-size:clamp(15px,1.4vw,17px); }
+html .fx-desc { font-size:16.5px; }
+html .fx-tab .mnum { font-size:13px; }
+html .a3-sub { font-size:15px; }
+html .a3-status { font-size:17px; }
+html .a3-tool { font-size:13px; }
+html .eb-sub { font-size:clamp(17px,1.7vw,20px); line-height:1.65; }
+html .eb-cap p { font-size:16.5px; }
+html .eb-mstep p { font-size:16px; }
+html .contact .head p { font-size:17px; line-height:1.6; }
+html .contact label, html .contact .lbl { font-size:12.5px; }
+html .faq summary { font-size:17px; }
+html .faq .ans { font-size:16.5px; line-height:1.7; }
+html .fork-card p { font-size:16.5px; }
+html .offer p { font-size:14.5px; }
+html .modal-sub { font-size:16.5px; }
+html .calc-bigs { font-size:16px; }
+html .cf-lbl, html .calc2 label { font-size:15.5px; }
+html .rec-pill { font-size:16px; }
+html .lk-tab { font-size:14.5px; }
+html .lk-x { font-size:14px; }
+html .lk-v { font-size:13.5px; }
+html .sc2-foot { font-size:15px; }
+html .sms-consent { font-size:13px; line-height:1.6; }
+html .page-foot { font-size:13px; }
+html .page-foot .legal-links a { font-size:13.5px; }
+html .ent-build .eb-sub { font-size:clamp(17px,1.8vw,20px); line-height:1.65; }
+html .ent-build .eyebrow, html .fork-sec .eyebrow, html .sec-copy .eyebrow { font-size:13px; letter-spacing:0.28em; }
+html .eb-note { font-size:14.5px; }
+html .eb-cta { font-size:15px; }
+html .eb-hint { font-size:13px; }
+html .cap-beta { font-size:11px; }
+html .contact .fineprint { font-size:13px; }
+html .submit-btn { font-size:14px; }
+/* form boxes: bigger typing text, and the "Anything custom?" box was an unstyled white browser default */
+html .field input, html .field select, html .field textarea { width:100%; background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.1); border-radius:11px; padding:13px 15px; font-size:16px; color:#f4ecd2; outline:none; font-family:var(--ns-font); transition:border-color .2s ease; }
+html .field textarea { min-height:96px; resize:vertical; line-height:1.5; }
+html .field input:focus, html .field select:focus, html .field textarea:focus { border-color:var(--gold); }
+html .field input::placeholder, html .field textarea::placeholder { color:rgba(244,236,210,0.42); }
+html #calcSub { font-size:16.5px; }
+html .calc-out .k { font-size:13px; }
+html .calc-brk div { font-size:13px; }
+html .kv .k { font-size:12px; }
+html .cx-insp .ci-wait b { font-size:19px; }
+
+/* plan comparison table (its own inline <style> loads later and uses #plan-matrix, so match it) */
+html #plan-matrix table.mtx { font-size:16px; }
+html #plan-matrix .mtx th { font-size:13px; }
+html #plan-matrix .mtx th .pp { font-size:14.5px; }
+html #plan-matrix .pop { font-size:11px; }
+html #plan-matrix .mtx td { padding-top:12px; padding-bottom:12px; }
+html #plan-matrix a.buy { font-size:12.5px; }
+
+/* ---- 4. dashboards and live demos: lift the tiny labels ---- */
+html .cx-nav { font-size:15px; }
+html .cx-live { font-size:13px; }
+html .cx-k .mk { font-size:12.5px; }
+html .cx-col .col-head { font-size:12.5px; }
+html .cx-card .nm { font-size:16.5px; }
+html .cx-card .mt { font-size:14px; }
+html .cx-card .sc { font-size:13px; }
+html .cx-path li { font-size:14.5px; }
+html .ci-wait { font-size:16.5px; }
+html .ci-sub { font-size:14.5px; }
+html .ci-sig li { font-size:15px; }
+html .ci-fields { font-size:15px; }
+html .ci-run li { font-size:14px; }
+html .ci-tag { font-size:12px; }
+html .lg-lead .n { font-size:clamp(15px,1.5vw,18px); }
+html .lg-lead .s { font-size:clamp(13px,1.2vw,14.5px); }
+html .lg-r .nm { font-size:clamp(15px,1.5vw,18px); }
+html .lg-r .tg { font-size:12px; }
+html .hb, html .fn { font-size:15.5px; }
+html .rs-cap { font-size:15px; }
+html .bc-n { font-size:14px; }
+html .bc-bd { font-size:12px; }
+html .bc-stat { font-size:14px; }
+html .bc-go { font-size:13.5px; }
+html .bc-txt { font-size:16.5px; }
+html .wa-pill { font-size:15px; }
+html .wa-toggle span.tg { font-size:15px; }
+html .wa-gen { font-size:13.5px; }
+html .wa-status { font-size:11px; }
+html .wa-bar .url { font-size:11.5px; }
+html .wa-hero p { font-size:14px; }
+html .wa-cta { font-size:11.5px; }
+html .wa-menu span { font-size:10.5px; }
+
+/* ---- 5. AI TASKS & AGENTS workspace: much bigger words, taller window so every card still fits ---- */
+@media (min-width:761px) { html .ns-ws { max-width:min(1260px, calc(100vw - 96px)); } }   /* the laptop base sticks out 3.5% each side, so leave room */
+html .win-title { font-size:15px; letter-spacing:0.12em; text-transform:uppercase; }
+html .ws-auto { font-size:13.5px; padding:6px 14px; }
+html .ws { grid-template-columns:248px minmax(0,1fr); height:clamp(600px,68vw,900px); }
+html .ws-org { font-size:17px; letter-spacing:0.14em; text-transform:uppercase; }
+html .ws-logo { width:28px; height:28px; font-size:15px; }
+html .ws-group { font-size:12.5px; }
+html .ws-item { font-size:16px; padding:10px 11px; }
+html .ws-item svg { width:18px; height:18px; }
+html .ws-item .cnt { font-size:13.5px; }
+html .ws-item .new { font-size:11px; padding:3px 8px; }
+html .ws-foot { font-size:13px; }
+html .ws-head h4 { font-size:20px; }
+html .ws-head .meta { font-size:14.5px; }
+html .ws-head .hint { font-size:13px; }
+html .col-h { font-size:15px; letter-spacing:0.06em; text-transform:uppercase; }
+html .col-h .n { font-size:13.5px; }
+html .tcard { padding:11px 12px; }
+html .tc-t { font-size:15.5px; line-height:1.3; }
+html .tc-row { margin-top:9px; gap:6px 8px; flex-wrap:wrap; }   /* urgent / AI tags drop under the owner name instead of squeezing it to "Fina..." */
+html .tc-av { width:36px; height:36px; }
+html .tc-own { font-size:13px; }
+html .pill { font-size:11.5px; padding:2px 8px; }
+html .tc-check { font-size:15px; }
+html .sv-row { grid-template-columns:96px minmax(0,1fr) auto; padding:12px 14px; }
+html .sv-time { font-size:15px; }
+html .sv-ttl { font-size:17px; }
+html .sv-sub { font-size:14.5px; }
+html .sv-by { font-size:13.5px; }
+html .tm-n { font-size:16px; }
+html .tm-r { font-size:13.5px; }
+html .tm-b { font-size:11px; padding:3px 9px; }
+html .tm-card { padding:12px; }
+@media (max-width:1100px) and (min-width:761px) { html .col-h { font-size:13.5px; letter-spacing:0.03em; white-space:nowrap; } html .tc-t { font-size:14.5px; } html .col-h .n { margin-left:auto; } }
+@media (max-width:980px) { html .ws { grid-template-columns:200px minmax(0,1fr); } html .ws-item { font-size:15px; } }
+@media (max-width:760px) {
+  html .ws { grid-template-columns:minmax(0,1fr); height:auto; }
+  html .ws-main { min-height:620px; }
+  html .board { grid-template-columns:repeat(4,minmax(214px,1fr)); }
+  html .ws-item { font-size:15px; padding:9px 13px; }
+  html .sv-row { grid-template-columns:78px minmax(0,1fr); }
+}
+
+/* ---- 6. nav room: caps brand is wider, so the text links drop away a little earlier and the brand name goes first on phones ---- */
+@media (max-width:1180px) { html .ns-brand-name { letter-spacing:0.1em; font-size:19px; } }
+@media (min-width:1001px) and (max-width:1180px) {
+  html .ns-links a, html .ns-login { padding:0 14px; font-size:16px; }
+  html .ns-links a::after, html .ns-login::after { left:14px; right:14px; }
+  html .ns-cta { padding:0 22px; font-size:16px; }
+  html .ns-nav { gap:12px; }
+}
+@media (max-width:1000px) { html .ns-links { display:none; } }
+@media (max-width:680px) { html .ns-brand-name { display:none; } }
+/* very small phones: long capital words in the module tiles must not push the page sideways */
+@media (max-width:400px) {
+  html .eb-cap h4 { font-size:11.5px; letter-spacing:0.02em; overflow-wrap:anywhere; }
+  html .eb-cap.open h4 { font-size:14px; }
+  html h3, html h4 { overflow-wrap:break-word; }
+}
+</style>
 </head>
 <body>
   <div class="atmosphere"></div>
@@ -2022,7 +2215,7 @@ button, input, select, textarea { font-family:var(--ns-font); }
         </div>
         <div style="text-align:center;">
           <button class="cta-link" id="enterpriseBtn" style="border:none; cursor:pointer; font-size:14px; padding:16px 34px;">Book a Strategy Call</button>
-          <div style="font-size:12px; color:rgba(244,236,210,0.55); margin-top:12px; letter-spacing:0.04em;">For teams with 50+ employees or high lead volume. We'll scope a custom build on the call.</div>
+          <div style="font-size:15px; color:rgba(244,236,210,0.62); margin-top:12px; letter-spacing:0.04em;">For teams with 50+ employees or high lead volume. We'll scope a custom build on the call.</div>
         </div>
       </section>
 
