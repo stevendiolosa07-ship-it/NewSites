@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Turnover Rescue Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0c0a;--panel:#17150f;--line:#3a321e;--fg:#eee8d8;--mute:#aaa188;--gold:#d4af37;--them:#26221a;--bad:#e0736a;--ok:#86c281;--ink:#14110a}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Sorts Mill Goudy',Georgia,serif;text-transform:uppercase;letter-spacing:.05em;font-weight:400;color:var(--gold);margin:0}
+h1{font-size:30px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:15px}p{max-width:66ch;margin:8px 0}
+button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.board{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding:12px 0}
+.clock{font-family:'Sorts Mill Goudy',Georgia,serif;font-size:30px;font-variant-numeric:tabular-nums}
+.status{border:1px solid currentColor;border-radius:99px;padding:3px 12px;font-weight:600;font-size:13px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;min-width:0;display:flex;flex-direction:column}
+.screen{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.msg{padding:7px 10px;border-radius:12px;background:var(--them);font-size:13.5px;max-width:92%;overflow-wrap:anywhere}
+.msg small{display:block;color:var(--mute);font-size:11px}
+.msg.me{align-self:flex-end;background:var(--gold);color:var(--ink)}.msg.me small{color:var(--ink)}
+.msg.urgent{border:1px solid var(--bad)}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.keys button{padding:5px 8px;font-size:12px}
+.empty{color:var(--mute);font-size:13px}
+</style>
+<main>
+<p><a href="index.html#contact" style="color:#d4af37">Book a demo with NewSites</a></p>
+<h1>Turnover Rescue</h1>
+<p>A cleaner confirms, then never shows. This finds out while there is still time, asks your backups by text, and tells you what is happening.</p>
+<p class="empty">Demo with a sample property: Harbor Loft, checkout 11:00 AM, next guest 3:00 PM on Dec 12. Texts are simulated; none are sent. It runs the same decision code as the service.</p>
+<div class="row" id="scen"></div>
+<div class="row"><button id="play" type="button">Play</button><button id="next" type="button">Next step</button><button id="free" type="button">Take control</button></div>
+<div class="board"><div><div class="clock" id="clock"></div><div class="empty" id="count"></div></div><span class="status" id="status"></span></div>
+<p id="say" aria-live="polite"></p>
+<div class="phones" id="phones"></div>
+<h2>What it needs from you</h2>
+<p>Your Airbnb or Vrbo calendar export link, checkout and check-in times, and your cleaners in the order you want them asked. Each cleaner agrees to receive texts first.</p>
+<h2>What it does not do</h2>
+<p>It cannot see the property. It relies on the cleaner replying STARTED and DONE. It does not find new cleaners, take payments or message your guest; it drafts that message for you.</p>
+</main>
+<script>/* Turnover Rescue engine. Pure: state in, messages out. Times are epoch ms; local rules use cfg.timezone. */
+(function (root) {
+  const MIN = 60000;
+  const DEFAULTS = { askHour: '17:00', confirmWaitMin: 120, offerWaitMin: 20, nudgeAfterMin: 20, noShowAfterMin: 45, finishBufferMin: 60, quietStart: 21, quietEnd: 7 };
+  const HAZARD = /\b(smell(s|ing)? (of )?gas|gas (leak|smell)|carbon monoxide|smoke|on fire|sparking|break[- ]?in|broke into|bleeding|hurt myself|i'?m hurt|police)\b/i;
+
+  function parts(ms, tz) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, hour: +p.hour };
+  }
+  function toMs(date, time, tz) {
+    const want = Date.parse(`${date}T${time}:00Z`);
+    let guess = want;
+    for (let i = 0; i < 3; i++) { const p = parts(guess, tz); guess += want - Date.parse(`${p.date}T${p.time}:00Z`); }
+    return guess;
+  }
+  const addDays = (date, n) => new Date(Date.parse(date + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const clock = (ms, tz) => { const p = parts(ms, tz); const h = p.hour % 12 || 12; return `${h}:${p.time.slice(3)} ${p.hour < 12 ? 'AM' : 'PM'}`; };
+
+  /* Airbnb / Vrbo export calendars. Returns reservations [{in, out}] or null if the text is not a complete calendar. */
+  function parseIcal(text) {
+    const t = String(text).replace(/\r?\n[ \t]/g, '');
+    if (!/BEGIN:VCALENDAR/.test(t) || !/END:VCALENDAR/.test(t)) return null;
+    const d = (b, k) => { const m = b.match(new RegExp(`^${k}[^:\\n]*:(\\d{4})(\\d\\d)(\\d\\d)`, 'm')); return m && `${m[1]}-${m[2]}-${m[3]}`; };
+    return t.split('BEGIN:VEVENT').slice(1).map(b => {
+      const summary = (b.match(/^SUMMARY[^:\n]*:(.*)$/m) || [])[1] || '';
+      if (/not available|blocked|unavailable/i.test(summary) || /^STATUS:CANCELLED/m.test(b)) return null;
+      const i = d(b, 'DTSTART'), o = d(b, 'DTEND');
+      return i && o ? { in: i, out: o } : null;
+    }).filter(Boolean);
+  }
+
+  const newState = () => ({ jobs: {}, optedOut: [], seen: [], seq: 0 });
+  const conf = cfg => Object.assign({}, cfg, { timing: Object.assign({}, DEFAULTS, cfg.timing) });
+  const propOf = (cfg, id) => cfg.properties.find(p => p.id === id);
+  const open = j => !['DONE', 'CANCELLED', 'EXPIRED'].includes(j.status);
+  const day = date => new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '');
+  const label = (cfg, j) => `${propOf(cfg, j.property).name} on ${day(j.date)} [${j.code}]`;
+  const toCleaner = (out, cfg, id, text) => out.push({ to: cfg.cleaners[id].phone, who: id, text: `${cfg.business}: ${text}` });
+  const toHost = (out, cfg, text, urgent) => out.push({ to: cfg.host.phone, who: 'host', text, urgent: !!urgent });
+
+  /* Merge calendar reservations into jobs. Call only with a successfully parsed feed. */
+  function sync(config, state, propertyId, reservations, now) {
+    const cfg = conf(config), s = JSON.parse(JSON.stringify(state || newState())), out = [];
+    const prop = propOf(cfg, propertyId), tz = cfg.timezone, today = parts(now, tz).date;
+    const wanted = new Map(reservations.filter(r => r.out >= today).map(r => [r.out, r]));
+    const arrivals = new Set(reservations.map(r => r.in));
+    for (const [date] of [...wanted].sort()) {
+      const key = `${propertyId}:${date}`;
+      const checkoutAt = toMs(date, prop.checkoutTime, tz);
+      const checkinAt = arrivals.has(date) ? toMs(date, prop.checkinTime, tz) : null;
+      const j = s.jobs[key];
+      if (!j || j.status === 'CANCELLED') {
+        s.seq++;
+        s.jobs[key] = { code: 'T' + s.seq, property: propertyId, date, checkoutAt, checkinAt, status: 'SCHEDULED', assigned: null, offer: null, tried: [], flags: {}, confirmedAt: null };
+      } else if (j.checkinAt !== checkinAt && open(j)) {
+        j.checkinAt = checkinAt; delete j.flags.deadline;
+        toHost(out, cfg, `${label(cfg, j)}: ${checkinAt ? 'a same-day check-in was added. Deadline is now ' + clock(checkinAt, tz) : 'the same-day check-in was removed'}.`, !!checkinAt);
+        if (j.assigned) toCleaner(out, cfg, j.assigned, `${label(cfg, j)}: ${checkinAt ? 'a guest now arrives that day at ' + clock(checkinAt, tz) : 'no guest arrives that day any more'}.`);
+      }
+    }
+    for (const j of Object.values(s.jobs)) {
+      if (j.property !== propertyId || !open(j) || j.date < today || wanted.has(j.date) || j.status === 'ON_SITE') continue;
+      const who = j.assigned || (j.offer && j.offer.cleaner);
+      j.status = 'CANCELLED'; j.offer = null;
+      if (who) toCleaner(out, cfg, who, `${label(cfg, j)} is cancelled. No need to go.`);
+      toHost(out, cfg, `${label(cfg, j)}: booking left the calendar, cleaning cancelled.`);
+    }
+    return { state: s, messages: out };
+  }
+
+  const quiet = (cfg, now) => { const h = parts(now, cfg.timezone).hour; return h >= cfg.timing.quietStart || h < cfg.timing.quietEnd; };
+
+  function offerNext(cfg, s, j, now, out) {
+    if (j.offer) return;
+    const next = propOf(cfg, j.property).cleaners.find(id => !j.tried.includes(id) && !s.optedOut.includes(id));
+    if (!next) {
+      if (j.status !== 'UNCOVERED') {
+        j.status = 'UNCOVERED';
+        toHost(out, cfg, `URGENT ${label(cfg, j)}: nobody on your list can cover. Arrange it yourself.${j.checkinAt ? ' Guest arrives ' + clock(j.checkinAt, cfg.timezone) + '.' : ''}`, true);
+      }
+      return;
+    }
+    if (quiet(cfg, now)) return; // offered at the first check after quiet hours
+    j.offer = { cleaner: next, at: now };
+    if (j.status === 'SCHEDULED') j.status = 'ASKED';
+    const tz = cfg.timezone;
+    toCleaner(out, cfg, next, `Can you clean ${label(cfg, j)}? Out ${clock(j.checkoutAt, tz)}${j.checkinAt ? ', next guest ' + clock(j.checkinAt, tz) : ''}. Reply YES ${j.code} or NO ${j.code}. Reply STOP to opt out.`);
+  }
+
+  function tick(config, state, now) {
+    const cfg = conf(config), t = cfg.timing, tz = cfg.timezone;
+    const s = JSON.parse(JSON.stringify(state || newState())), out = [];
+    for (const j of Object.values(s.jobs).sort((a, b) => a.checkoutAt - b.checkoutAt)) {
+      if (!open(j)) continue;
+      if (parts(now, tz).date > j.date) { toHost(out, cfg, `${label(cfg, j)} was never marked done. Please check the property.`, true); j.status = 'EXPIRED'; j.offer = null; continue; }
+      const askAt = toMs(addDays(j.date, -1), t.askHour, tz);
+      if (now < askAt) continue;
+      const dayOf = parts(now, tz).date === j.date;
+      if (j.checkinAt && now >= j.checkinAt - t.finishBufferMin * MIN && !j.flags.deadline) {
+        j.flags.deadline = true;
+        const p = propOf(cfg, j.property);
+        toHost(out, cfg, `URGENT ${label(cfg, j)}: not marked done and the guest arrives ${clock(j.checkinAt, tz)}. Draft to send your guest: "Hi, the cleaning at ${p.name} is running behind. I will update you before ${clock(j.checkinAt, tz)}. Sorry for the wait."`, true);
+      }
+      if (j.status === 'SCHEDULED') offerNext(cfg, s, j, now, out);
+      else if (j.offer) {
+        const wait = (dayOf ? t.offerWaitMin : t.confirmWaitMin) * MIN;
+        if (now - j.offer.at >= wait) {
+          const who = j.offer.cleaner; j.tried.push(who); j.offer = null;
+          toHost(out, cfg, `${label(cfg, j)}: no answer from ${cfg.cleaners[who].name}. Trying the next cleaner.`, dayOf);
+          offerNext(cfg, s, j, now, out);
+        }
+      } else if (j.status === 'FINDING_BACKUP' || j.status === 'ASKED') offerNext(cfg, s, j, now, out);
+      else if (j.status === 'CONFIRMED') {
+        const from = Math.max(j.checkoutAt, j.confirmedAt);
+        if (now >= from + t.noShowAfterMin * MIN) {
+          const who = j.assigned; if (!j.tried.includes(who)) j.tried.push(who);
+          j.status = 'FINDING_BACKUP';
+          toHost(out, cfg, `URGENT ${label(cfg, j)}: ${cfg.cleaners[who].name} confirmed but has not reported arriving. Asking a backup now.${j.checkinAt ? ` ${Math.round((j.checkinAt - now) / MIN)} minutes until check-in.` : ''}`, true);
+          offerNext(cfg, s, j, now, out);
+        } else if (now >= from + t.nudgeAfterMin * MIN && !j.flags['nudge:' + j.assigned]) {
+          j.flags['nudge:' + j.assigned] = true;
+          toCleaner(out, cfg, j.assigned, `Are you at ${label(cfg, j)}? Reply STARTED ${j.code}.`);
+        }
+      }
+    }
+    return { state: s, messages: out };
+  }
+
+  function reply(config, state, msg, now) {
+    const cfg = conf(config), tz = cfg.timezone;
+    const s = JSON.parse(JSON.stringify(state || newState())), out = [];
+    const done = () => ({ state: s, messages: out });
+    if (msg.id) { if (s.seen.includes(msg.id)) return done(); s.seen.push(msg.id); if (s.seen.length > 500) s.seen.shift(); }
+    const text = String(msg.text || '').trim();
+    const m = text.match(/^(yes|y|no|n|started|here|done)\b[\s,.!]*(t\d+)?[\s.!]*$/i);
+    const verb = m && ({ y: 'YES', n: 'NO', here: 'STARTED' }[m[1].toLowerCase()] || m[1].toUpperCase());
+    const code = m && m[2] && m[2].toUpperCase();
+
+    if (msg.from === cfg.host.phone) {
+      const j = code && Object.values(s.jobs).find(x => x.code === code && open(x));
+      if (verb === 'DONE' && j) { j.status = 'DONE'; j.offer = null; toHost(out, cfg, `${label(cfg, j)} closed by you.`); }
+      else toHost(out, cfg, 'To close a job, reply DONE and its code, for example DONE T1.');
+      return done();
+    }
+    const id = Object.keys(cfg.cleaners).find(k => cfg.cleaners[k].phone === msg.from);
+    if (!id) return done(); // unknown numbers get nothing back
+    const name = cfg.cleaners[id].name;
+
+    if (HAZARD.test(text)) toHost(out, cfg, `SAFETY: ${name} wrote "${text}". Call them now: ${msg.from}. If anyone is in danger call 911.`, true);
+    if (/^(stop|unsubscribe|quit|end|cancel)[\s.!]*$/i.test(text)) {
+      if (!s.optedOut.includes(id)) s.optedOut.push(id);
+      toHost(out, cfg, `${name} opted out of texts. Their jobs are being reassigned. Call them to confirm what they meant.`, true);
+      for (const j of Object.values(s.jobs)) {
+        if (!open(j)) continue;
+        const had = j.assigned === id || (j.offer && j.offer.cleaner === id);
+        if (!had) continue;
+        if (j.offer && j.offer.cleaner === id) j.offer = null;
+        if (j.assigned === id) { j.assigned = null; j.status = 'FINDING_BACKUP'; }
+        offerNext(cfg, s, j, now, out);
+      }
+      return done();
+    }
+    if (/^start[\s.!]*$/i.test(text)) { s.optedOut = s.optedOut.filter(x => x !== id); toCleaner(out, cfg, id, 'You are subscribed again.'); return done(); }
+    if (s.optedOut.includes(id)) { toHost(out, cfg, `${name} (opted out) wrote: "${text}"`); return done(); }
+    if (!verb) { toHost(out, cfg, `${name} wrote: "${text}"`, HAZARD.test(text)); return done(); }
+
+    const today = parts(now, tz).date;
+    const mine = Object.values(s.jobs).filter(j => {
+      if (!open(j)) return false;
+      const offered = j.offer && j.offer.cleaner === id, assigned = j.assigned === id;
+      if (verb === 'YES') return offered;
+      if (verb === 'NO') return offered || (assigned && j.status === 'CONFIRMED');
+      return assigned && j.date === today;
+    }).filter(j => !code || j.code === code);
+
+    if (mine.length > 1) { toCleaner(out, cfg, id, `Which job? Reply ${verb} and a code: ${mine.map(j => label(cfg, j)).join('; ')}`); return done(); }
+    if (!mine.length) {
+      toCleaner(out, cfg, id, 'Nothing open for you matches that reply. The host has been told.');
+      toHost(out, cfg, `${name} replied "${text}" but has no matching open job.`);
+      return done();
+    }
+    const j = mine[0];
+    const release = () => { if (j.offer && j.offer.cleaner !== id) toCleaner(out, cfg, j.offer.cleaner, `${label(cfg, j)} is now covered. No need to answer.`); j.offer = null; };
+
+    if (verb === 'YES') {
+      const prev = j.assigned;
+      j.assigned = id; j.offer = null; j.status = 'CONFIRMED'; j.confirmedAt = now;
+      if (prev && prev !== id) toCleaner(out, cfg, prev, `${label(cfg, j)} has been given to someone else. Please do not go.`);
+      toCleaner(out, cfg, id, `Confirmed: ${label(cfg, j)}. Reply STARTED ${j.code} when you arrive and DONE ${j.code} when finished.`);
+      toHost(out, cfg, `${label(cfg, j)}: ${name} confirmed.`);
+    } else if (verb === 'NO') {
+      if (!j.tried.includes(id)) j.tried.push(id);
+      j.offer = null; if (j.assigned === id) j.assigned = null;
+      j.status = 'FINDING_BACKUP';
+      toHost(out, cfg, `${label(cfg, j)}: ${name} cannot do it. Asking a backup.`, j.date === today);
+      offerNext(cfg, s, j, now, out);
+    } else if (verb === 'STARTED') {
+      release(); j.status = 'ON_SITE';
+      toHost(out, cfg, `${label(cfg, j)}: ${name} is on site.`);
+    } else {
+      release(); j.status = 'DONE';
+      toHost(out, cfg, `${label(cfg, j)}: cleaning done by ${name}.`);
+      toCleaner(out, cfg, id, `Thanks, ${label(cfg, j)} is closed.`);
+    }
+    return done();
+  }
+
+  const api = { parseIcal, sync, tick, reply, newState, toMs, parts, clock, DEFAULTS };
+  if (typeof module !== 'undefined') module.exports = api; else root.Rescue = api;
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>/* One sample business and four days, used by both the tests and the demo page. */
+(function (root) {
+  const CFG = {
+    business: 'Sample Stays', timezone: 'America/New_York',
+    host: { name: 'Host', phone: '+15555550100' },
+    cleaners: { maria: { name: 'Maria', phone: '+15555550101' }, devon: { name: 'Devon', phone: '+15555550102' }, ana: { name: 'Ana', phone: '+15555550103' } },
+    properties: [{ id: 'loft', name: 'Harbor Loft', checkoutTime: '11:00', checkinTime: '15:00', cleaners: ['maria', 'devon', 'ana'], ical: [] }]
+  };
+  const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0',
+    'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20261209', 'DTEND;VALUE=DATE:20261212', 'SUMMARY:Reserved', 'END:VEVENT',
+    'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20261212', 'DTEND;VALUE=DATE:20261214', 'SUMMARY:Reserved', 'END:VEVENT',
+    'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20261220', 'DTEND;VALUE=DATE:20261222', 'SUMMARY:Airbnb (Not available)', 'END:VEVENT',
+    'END:VCALENDAR'].join('\r\n');
+  // Steps: [date, time, cleanerId?, text?]. Without a cleaner the clock just advances to that time.
+  const SCENARIOS = [
+    { key: 'noshow', title: 'Confirms, then does not show', end: 'DONE', who: 'devon', steps: [['11', '17:00'], ['11', '17:08', 'maria', 'YES'], ['12', '11:20'], ['12', '11:45'], ['12', '11:52', 'devon', 'YES'], ['12', '12:15', 'devon', 'STARTED'], ['12', '13:40', 'devon', 'DONE']] },
+    { key: 'decline', title: 'Says no the night before', end: 'DONE', who: 'devon', steps: [['11', '17:00'], ['11', '17:30', 'maria', 'NO'], ['11', '18:02', 'devon', 'YES'], ['12', '11:10', 'devon', 'STARTED'], ['12', '13:00', 'devon', 'DONE']] },
+    { key: 'normal', title: 'Normal day', end: 'DONE', who: 'maria', steps: [['11', '17:00'], ['11', '17:08', 'maria', 'YES'], ['12', '11:05', 'maria', 'STARTED'], ['12', '13:00', 'maria', 'DONE']] },
+    { key: 'nobody', title: 'Nobody can cover', end: 'UNCOVERED', who: null, steps: [['11', '17:00'], ['11', '19:00'], ['11', '19:10', 'devon', 'NO'], ['11', '21:10'], ['12', '07:00'], ['12', '14:00']] }
+  ];
+  function start(R) {
+    const now = R.toMs('2026-12-11', '12:00', CFG.timezone);
+    return R.sync(CFG, R.newState(), 'loft', R.parseIcal(ICS), now).state;
+  }
+  // Runs the clock minute by minute up to each step, as the live service does.
+  function play(R, sc) {
+    let state = start(R), now = R.toMs('2026-12-11', '16:59', CFG.timezone);
+    const frames = [];
+    for (const [d, time, who, text] of sc.steps) {
+      const target = R.toMs('2026-12-' + d, time, CFG.timezone);
+      while (now < target) {
+        now += 60000;
+        const r = R.tick(CFG, state, now); state = r.state;
+        if (r.messages.length) frames.push({ now, messages: r.messages, job: state.jobs['loft:2026-12-12'].status });
+      }
+      if (who) {
+        const r = R.reply(CFG, state, { from: CFG.cleaners[who].phone, text }, now); state = r.state;
+        frames.push({ now, from: who, text, messages: r.messages, job: state.jobs['loft:2026-12-12'].status });
+      }
+    }
+    return { state, frames, now, job: state.jobs['loft:2026-12-12'] };
+  }
+  const api = { CFG, ICS, SCENARIOS, start, play };
+  if (typeof module !== 'undefined') module.exports = api; else root.RescueDemo = api;
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+const R=window.Rescue,D=window.RescueDemo,C=D.CFG,tz=C.timezone,$=id=>document.getElementById(id),KEY='loft:2026-12-12';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const PEOPLE=[['host','Your phone'],...Object.entries(C.cleaners).map(([k,v])=>[k,v.name+(k==='maria'?' (first choice)':' (backup)')])];
+const NAMES={SCHEDULED:['Scheduled','mute'],ASKED:['Waiting for a yes','gold'],CONFIRMED:['Confirmed','gold'],ON_SITE:['Cleaner on site','ok'],DONE:['Clean finished','ok'],FINDING_BACKUP:['Finding a backup','bad'],UNCOVERED:['Not covered','bad']};
+let sc,frames,i,now,state,timer,free=false;
+const screens={},keys=[];
+for(const[id,name]of PEOPLE){
+  const p=el('div','phone');p.append(el('h3',null,name));screens[id]=el('div','screen');p.append(screens[id]);
+  if(id!=='host'){const k=el('div','keys');for(const v of['YES','NO','STARTED','DONE','STOP']){const b=el('button',null,v);b.type='button';b.onclick=()=>manual(id,v);k.append(b);keys.push(b)}p.append(k)}
+  $('phones').append(p);
+}
+function bubble(who,text,cls){const s=screens[who];s.querySelector('.empty')?.remove();const m=el('div','msg '+(cls||''));m.append(el('small',null,`Dec ${+R.parts(now,tz).date.slice(8)}, ${R.clock(now,tz)}`),text);s.append(m);s.scrollTop=s.scrollHeight}
+function paint(job){
+  const j=state.jobs[KEY],st=job||j.status,[label,col]=NAMES[st]||[st,'mute'];
+  const p=R.parts(now,tz);$('clock').textContent=`Dec ${+p.date.slice(8)} · ${R.clock(now,tz)}`;
+  const left=Math.round((j.checkinAt-now)/60000);
+  $('count').textContent=p.date===j.date&&left>0?`${Math.floor(left/60)} h ${left%60} min until the next guest`:'Next guest: Dec 12, 3:00 PM';
+  $('status').textContent=label;$('status').style.color=`var(--${col})`;
+}
+function clear(){for(const[id]of PEOPLE)screens[id].replaceChildren(el('div','empty','No messages yet'))}
+function show(f){
+  now=f.now;if(f.from)bubble(f.from,f.text,'me');
+  for(const m of f.messages)bubble(m.who,m.text.replace(C.business+': ',''),m.urgent?'urgent':'');
+  paint(f.job);
+}
+const describe=f=>f.from?`${C.cleaners[f.from].name} replies ${f.text}.`:f.messages.some(m=>m.urgent)?'The service raises an urgent alert.':'The service sends a text on its own.';
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function step(){
+  if(i>=frames.length){stop();$('next').disabled=true;$('play').textContent='Replay';return}
+  const f=frames[i++];show(f);$('say').textContent=describe(f);
+  if(i>=frames.length){stop();$('next').disabled=true;$('play').textContent='Replay';const j=D.play(R,sc).job;$('say').textContent=j.status==='DONE'?`Finished: ${C.cleaners[j.assigned].name} did the clean.`:'Finished: nobody could cover. You were told, with a guest message ready to send.'}
+}
+function load(s){
+  stop();sc=s;free=false;frames=D.play(R,s).frames;i=0;state=D.start(R);now=R.toMs('2026-12-11','16:59',tz);clear();paint('SCHEDULED');
+  keys.forEach(b=>b.disabled=true);$('next').disabled=false;$('free').textContent='Take control';
+  $('say').textContent='Press Play.';[...$('scen').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s.key));
+}
+function advance(min){const end=now+min*60000;while(now<end){now+=60000;const r=R.tick(C,state,now);state=r.state;for(const m of r.messages)bubble(m.who,m.text.replace(C.business+': ',''),m.urgent?'urgent':'')}paint()}
+function manual(who,text){bubble(who,text,'me');const r=R.reply(C,state,{from:C.cleaners[who].phone,text},now);state=r.state;for(const m of r.messages)bubble(m.who,m.text.replace(C.business+': ',''),m.urgent?'urgent':'');paint()}
+for(const s of D.SCENARIOS){const b=el('button',null,s.title);b.type='button';b.dataset.k=s.key;b.onclick=()=>{load(s);play()};$('scen').append(b)}
+function play(){if(timer){stop();return}if(i>=frames.length)load(sc);$('play').textContent='Pause';step();if(i<frames.length)timer=setInterval(step,2200)}
+$('play').onclick=play;$('next').onclick=()=>{stop();step()};
+$('free').onclick=()=>{
+  if(free){advance(15);return}
+  load(sc);free=true;now=R.toMs('2026-12-11','16:59',tz);keys.forEach(b=>b.disabled=false);$('next').disabled=true;
+  $('free').textContent='Skip ahead 15 minutes';$('say').textContent='You are the cleaners. Answer with the buttons, or skip ahead and stay silent.';advance(1);
+};
+load(D.SCENARIOS[0]);
+</script>
+
+</html>
