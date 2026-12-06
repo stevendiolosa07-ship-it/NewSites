@@ -1632,6 +1632,31 @@ html .tm-card { padding:12px; }
   .cap-viz .vn-fun { flex-wrap:wrap; } .cap-viz .vn-fun span { flex:1 1 40%; font-size:12.5px; letter-spacing:.04em; }
   .cap-viz .vf-flag .cv-btn, .cap-viz .vf-flag button { white-space:normal; text-align:center; }
 }
+
+/* Dec 6 r2: top links leave once the page scrolls; logo, Client Login and Get Started stay */
+.ns-links { transition:opacity .3s ease, visibility .3s ease; }
+.ns-nav.scrolled .ns-links { opacity:0; visibility:hidden; pointer-events:none; }
+.ns-uni-more { display:flex; justify-content:center; width:100%; text-align:center; margin:28px auto 0; }
+.ns-uni-more a { margin:0 auto; }
+/* Dec 6 r2: Audit / Invert / Integrate readable at a glance */
+.aii { max-width:1280px; }
+.a3-grid { grid-template-columns:repeat(3,minmax(0,390px)); }
+.aii .a3-lbl { font-size:clamp(20px,2.3vw,28px); }
+.aii .a3-lbl .l-b { font-size:clamp(17px,1.9vw,23px); }
+html .a3-sub { font-size:clamp(16px,1.5vw,19px); line-height:1.45; color:rgba(244,236,210,0.9); }
+html .a3-status { font-size:clamp(18px,1.7vw,22px); color:#f6efd6; max-width:820px; }
+html .a3-tool { font-size:15px; padding:7px 13px; opacity:.9; }
+.aii.p3 .a3-tool { opacity:.9; }
+.a3-head text { font-size:7.6px; }
+.a3-rl { font-size:8px; fill:#fbf4dc; font-weight:700; } .a3-rv0, .a3-rv1 { font-size:8px; } .a3-rv0 { fill:rgba(244,236,210,.78); }
+.a3-bd text { font-size:6.4px; letter-spacing:.02em; fill:#fff0b8; }
+.a3-stream text { font-size:6px; opacity:.5; }
+.a3-st { opacity:.55; }
+.a3-num { font-size:clamp(16px,1.6vw,20px); }
+@media (max-width:979px){ .a3-grid { grid-template-columns:minmax(0,420px); } html .a3-tool { font-size:13px; padding:5px 10px; } }
+
+/* Dec 6 r2: skill tree, bigger labels */
+.vt-n .lb{font-size:10px !important;font-weight:800;fill:rgba(244,236,210,.92)} .vt-n .ic{font-size:12px !important} .vt-svg{max-width:780px;margin:0 auto} .vt-tip{font-size:15px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -2040,8 +2065,9 @@ html .tm-card { padding:12px; }
           <div class="eb-cap" id="cap-u10"><span class="cd"></span><div class="cap-body"><h4><span class="cap-n">25</span>Order and Job Status Updates</h4><p>Turns a status change into a customer update, so they do not have to call and ask.</p></div></div>
           <div class="eb-cap" id="cap-u11"><span class="cd"></span><div class="cap-body"><h4><span class="cap-n">26</span>Change and Approval Sign-Off</h4><p>Holds extra work until the customer approves the new price in writing.</p></div></div>
           <div class="eb-cap" id="cap-u12"><span class="cd"></span><div class="cap-body"><h4><span class="cap-n">27</span>Renewal and Deadline Reminders</h4><p>Watches permits, policies and plans and warns you before they lapse.</p></div></div>
+          <div class="eb-cap" id="cap-u13"><span class="cd"></span><div class="cap-body"><h4><span class="cap-n">28</span>Turnover Rescue</h4><p>Asks your cleaner to confirm each turnover, notices when a clean does not start, and brings in the backup before the next guest arrives.</p></div></div>
         </div>
-      <div class="ns-uni-more"><a href="agents.html">See agents for your industry</a><a href="turnover-rescue.html">Rental turnover demo</a></div>
+      <div class="ns-uni-more"><a href="agents.html">See agents for your industry</a></div>
       </section>
 
       <!-- Audit. Invert. Integrate. (no container box) -->
@@ -3216,6 +3242,56 @@ html .tm-card { padding:12px; }
     }
   });
 
+
+  /* 13 Turnover Rescue: a cleaner no-shows, the backup is asked, the owner is told */
+  var TR = [
+    ['Needs a cleaner', 'warn', 'Guest checks out Dec 12, 11:00. Next guest arrives 3:00 PM.'],
+    ['Asked Maria', 'warn', 'The first cleaner on the list is asked by text.'],
+    ['Confirmed: Maria', 'ok', 'Maria replied YES. The job is covered.'],
+    ['Not started', 'bad', 'It is 11:20 and Maria has not reported starting.'],
+    ['Asking backup: Devon', 'warn', 'Maria did not answer a check-in. Devon is asked next.'],
+    ['Covered: Devon', 'ok', 'Devon replied YES. You were told. Check-in at 3:00 PM is safe.']
+  ];
+  var TRM = [null,
+    [['out', 'Maria, can you clean Harbor Loft on Dec 12 at 11:00? Reply YES or NO. Reply STOP to opt out.']],
+    [['in', 'YES']],
+    [['sys', 'Dec 12, 11:20 &middot; no start reported']],
+    [['out', 'Maria, are you on your way to Harbor Loft?'], ['sys', 'No reply for 25 minutes'], ['out', 'Devon, Harbor Loft needs a clean today by 3:00 PM. Can you take it? Reply YES or NO.']],
+    [['in', 'YES'], ['sys', 'You were told: Devon is covering Harbor Loft.']]];
+  D.u13 = demo('Turnover Rescue', {
+    tour: [[1800, null, 'A guest is checking out. The turnover clean needs a cleaner.', undefined, true], [900, 'go', 'The agent texts the first cleaner.'], [2000, 'go', 'Maria confirms.'], [2400, 'go', 'The clean does not start. The agent notices.'], [2000, 'go', 'No answer, so it asks the backup cleaner and tells you.'], [2400, 'go', 'The clean is covered before the next guest arrives.'], [3600, null, 'You did not have to chase anyone.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { if (s.n < 5) s.n++; },
+    draw: function (s) {
+      var T = TR[s.n], h = '<div class="ux-box" style="margin-bottom:9px"><b>Harbor Loft<\/b><small>Dec 12 turnover<\/small><\/div>';
+      h += row(T[0], T[2], s.n < 2 ? 'Open' : s.n === 2 || s.n === 5 ? 'Covered' : 'At risk', T[1]);
+      for (var i = 1; i <= s.n; i++) (TRM[i] || []).forEach(function (m) { h += m[0] === 'sys' ? sys(m[1], i === 3 ? 'bad' : '') : msg(m[0], m[1]); });
+      if (s.n < 5) h += '<div class="ux-bar">' + btn('go', ['Find a cleaner', 'Maria replies YES', 'Clock reaches 11:20', 'Ask the backup', 'Devon replies YES'][s.n], 'g') + '<\/div>';
+      return h;
+    }
+  });
+
+  /* industry agents: one generic walkthrough built from the agent's own trigger, inputs, steps and approval */
+  function fillMsg(t, a) { return String(t || '').replace(/\{(name|1|2|3)\}/g, function (_, k) { return k === 'name' ? 'Alex' : (a.sample[+k - 1] || ''); }); }
+  D.industry = function (a) {
+    var N = a.actions.length;
+    return demo(a.name, {
+      tour: [[1700, null, 'Starts when: ' + a.trigger.toLowerCase() + '.', undefined, true]].concat(a.actions.map(function (x, i) { return [i ? 2300 : 1100, 'go', x + '.']; })).concat([[2300, 'go', 'You decide: ' + a.human], [3600, null, 'Nothing goes out without your say where it matters.']]),
+      init: function () { return { n: 0 }; },
+      act: function (x, s) { if (s.n < N + 1) s.n++; },
+      draw: function (s) {
+        var h = '<div class="ux-box" style="margin-bottom:8px"><small>Trigger<\/small><b>' + a.trigger + '<\/b><\/div>';
+        h += '<div class="ux-two" style="margin-bottom:8px">' + a.inputs.map(function (k, i) { return '<div class="ux-box"><small>' + k + '<\/small><b>' + (a.sample[i] || '') + '<\/b><\/div>'; }).join('') + '<\/div>';
+        h += a.actions.map(function (x, i) { var st = i < s.n ? ['Done', 'ok'] : i === s.n ? ['Next', 'warn'] : ['Waiting', '']; return row(x, '', st[0], st[1]); }).join('');
+        var showMsg = s.n >= 1 && a.message;
+        if (showMsg) h += msg('out', fillMsg(a.message, a));
+        if (s.n > N) h += '<div class="ux-box ok" style="margin-top:6px"><b>Your call:<\/b> ' + a.human + '<\/div>';
+        if (s.n <= N) h += '<div class="ux-bar">' + btn('go', s.n < N ? 'Run step ' + (s.n + 1) : 'Hand to your team', 'g') + '<\/div>';
+        return h;
+      }
+    });
+  };
+
   root.NSUniDemos = D;
 })(window);
 </script>
@@ -3372,7 +3448,7 @@ html .tm-card { padding:12px; }
 
     var VIZ = {};
     /* 16+ universal agents: each has its own preview. Sample data only; nothing is sent. */
-    Object.keys(window.NSUniDemos || {}).forEach(function(id){ VIZ['cap-' + id] = window.NSUniDemos[id]; });
+    Object.keys(window.NSUniDemos || {}).filter(function(id){ return /^u\d+$/.test(id); }).forEach(function(id){ VIZ['cap-' + id] = window.NSUniDemos[id]; });
 
     /* 01 Dynamic Cost-Arbitrage Engine: tasks are routed to the cheapest model that can do the job; live spend graph */
     VIZ['cap-cost'] = function(host, U){
@@ -3450,25 +3526,36 @@ html .tm-card { padding:12px; }
     /* 03 Interactive Operational Skill Tree */
     VIZ['cap-tree'] = function(host, U){
       var N = [
-        { id: 'core', x: 34, y: 100, l: 'AI Core', ic: '✦', s: 'known', d: 'The engine that every skill plugs into.' },
-        { id: 'calls', x: 128, y: 40, l: 'Answer calls', ic: '☎', s: 'known', p: 'core', d: 'Picks up 24/7, understands the request, never puts anyone on hold.' },
-        { id: 'book', x: 128, y: 100, l: 'Book visits', ic: '▦', s: 'known', p: 'core', d: 'Reads your calendar, books and confirms in under 10 seconds.' },
-        { id: 'score', x: 128, y: 160, l: 'Score leads', ic: '★', s: 'known', p: 'core', d: 'Grades every lead by buying intent so the hottest rise to the top.' },
-        { id: 'nur', x: 232, y: 40, l: 'Nurture', ic: '✉', s: 'learn', p: 'calls', d: 'Learning now: personalised follow-ups that keep prospects warm.' },
-        { id: 'up', x: 232, y: 100, l: 'Upsell', ic: '↑', s: 'lock', p: 'book', d: 'Unlocks next: spots the moment a customer is ready for a bigger plan.' },
-        { id: 'fc', x: 232, y: 160, l: 'Forecast', ic: '↗', s: 'lock', p: 'score', d: 'Unlocks next: projects revenue weeks ahead from live pipeline data.' },
-        { id: 'multi', x: 336, y: 100, l: 'Multi-site', ic: '❖', s: 'lock', p: 'up', d: 'Unlocks as you scale: one engine running every location.' }
+      { id: 'core', x: 34, y: 150, l: 'AI Core', ic: '✦', s: 'known', d: 'The engine that every skill plugs into.' },
+      { id: 'calls', x: 140, y: 60, l: 'Answer calls', ic: '☎', s: 'known', p: 'core', d: 'Picks up 24/7, understands the request, never puts anyone on hold.' },
+      { id: 'book', x: 140, y: 150, l: 'Book visits', ic: '▦', s: 'known', p: 'core', d: 'Reads your calendar, books and confirms in under 10 seconds.' },
+      { id: 'score', x: 140, y: 240, l: 'Score leads', ic: '★', s: 'known', p: 'core', d: 'Grades every lead by buying intent so the hottest rise to the top.' },
+      { id: 'miss', x: 246, y: 30, l: 'Missed calls', ic: '✆', s: 'known', p: 'calls', d: 'Texts back anyone you could not answer and logs the call.' },
+      { id: 'nur', x: 246, y: 90, l: 'Nurture', ic: '✉', s: 'learn', p: 'calls', d: 'Learning now: personalised follow-ups that keep prospects warm.' },
+      { id: 'confirm', x: 246, y: 150, l: 'Confirm visits', ic: '✓', s: 'known', p: 'book', d: 'Learned: confirms appointments and fills the slot when someone cancels.' },
+      { id: 'quote', x: 246, y: 210, l: 'Quote chasing', ic: '$', s: 'known', p: 'score', d: 'Learned: follows up on quotes that have gone quiet and hands you any reply.' },
+      { id: 'fc', x: 246, y: 270, l: 'Forecast', ic: '↗', s: 'lock', p: 'score', d: 'Unlocks next: projects revenue weeks ahead from live pipeline data.' },
+      { id: 'review', x: 352, y: 30, l: 'Reviews', ic: '☆', s: 'lock', p: 'nur', d: 'Unlocks next: asks every finished job for an honest review and flags complaints.' },
+      { id: 'win', x: 352, y: 90, l: 'Win-back', ic: '↺', s: 'lock', p: 'nur', d: 'Unlocks next: invites customers who went quiet to come back.' },
+      { id: 'up', x: 352, y: 150, l: 'Upsell', ic: '↑', s: 'lock', p: 'confirm', d: 'Unlocks next: spots the moment a customer is ready for a bigger plan.' },
+      { id: 'pay', x: 352, y: 210, l: 'Payments', ic: '¤', s: 'lock', p: 'quote', d: 'Unlocks next: reminds customers about overdue invoices and stops when one is disputed.' },
+      { id: 'deadline', x: 352, y: 270, l: 'Deadlines', ic: '◷', s: 'lock', p: 'fc', d: 'Unlocks next: warns you before permits, policies and plans lapse.' },
+      { id: 'status', x: 458, y: 30, l: 'Job updates', ic: '▤', s: 'lock', p: 'review', d: 'Unlocks as you scale: tells customers about each status change so they stop calling.' },
+      { id: 'docs', x: 458, y: 90, l: 'Documents', ic: '▣', s: 'lock', p: 'win', d: 'Unlocks as you scale: collects forms and photos and tracks what is still missing.' },
+      { id: 'change', x: 458, y: 150, l: 'Approvals', ic: '✎', s: 'lock', p: 'up', d: 'Unlocks as you scale: holds extra work until the customer approves the price in writing.' },
+      { id: 'turn', x: 458, y: 210, l: 'Turnovers', ic: '⌂', s: 'lock', p: 'pay', d: 'Unlocks as you scale: covers a cleaner no-show before the next guest arrives.' },
+      { id: 'multi', x: 458, y: 270, l: 'Multi-site', ic: '❖', s: 'lock', p: 'deadline', d: 'Unlocks as you scale: one engine running every location.' }
       ], byId = {};
       N.forEach(function(n){ byId[n.id] = n; });
       var edges = N.filter(function(n){ return n.p; }).map(function(n){ var a = byId[n.p]; return '<path class="ed" data-to="' + n.id + '" d="M' + (a.x + 15) + ',' + a.y + ' C' + (a.x + 50) + ',' + a.y + ' ' + (n.x - 50) + ',' + n.y + ' ' + (n.x - 15) + ',' + n.y + '"/>'; }).join('');
       var nodes = N.map(function(n){ return '<g class="vt-n ' + n.s + '" data-id="' + n.id + '" transform="translate(' + n.x + ' ' + n.y + ')" tabindex="0" role="button" aria-label="' + n.l + '"><circle class="rg" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/><circle class="b" r="15"/><text class="ic">' + n.ic + '</text><text class="lb" y="30">' + n.l + '</text></g>'; }).join('');
-      host.innerHTML = '<div class="cv-top"><span class="cv-live">Skills, live</span><span>Learning new skills</span></div><svg class="vt-svg" viewBox="0 0 370 196" aria-hidden="false">' + edges + nodes + '</svg><div class="vt-tip" aria-live="polite"><b>AI Core</b> &middot; The engine that every skill plugs into.</div>' +
+      host.innerHTML = '<div class="cv-top"><span class="cv-live">Skills, live</span><span>Learning new skills</span></div><svg class="vt-svg" viewBox="0 0 492 312" aria-hidden="false">' + edges + nodes + '</svg><div class="vt-tip" aria-live="polite"><b>AI Core</b> &middot; The engine that every skill plugs into.</div>' +
         '<div class="vt-leg"><span class="k"><i></i>Knows now</span><span class="l"><i></i>Learning</span><span class="n"><i></i>Unlocks next</span></div>';
       var tip = q1(host, '.vt-tip');
       function el(id){ return q1(host, '.vt-n[data-id=' + id + ']'); }
       function say(id){ var n = byId[id], st = el(id).classList.contains('known') ? 'Knows this now' : el(id).classList.contains('learn') ? 'Learning' : 'Locked'; tip.innerHTML = '<b>' + n.l + '</b> &middot; ' + st + '. ' + n.d.replace(/^(Learning now|Unlocks next|Unlocks as you scale): ?/, ''); }
       qa2(host, '.vt-n').forEach(function(g){ var id = g.getAttribute('data-id'); g.addEventListener('click', function(){ say(id); }); g.addEventListener('focus', function(){ say(id); }); g.addEventListener('mouseenter', function(){ say(id); }); });
-      var order = ['nur', 'up', 'fc', 'multi'], idx = 0;
+      var order = ['nur', 'review', 'win', 'pay', 'up', 'change', 'status', 'docs', 'deadline', 'fc', 'turn', 'multi'], idx = 0;
       function setState(id, s){ var g = el(id); g.classList.remove('known', 'learn', 'lock'); g.classList.add(s); }
       function learn(){
         if(idx >= order.length){ U.later(2400, function(){ order.forEach(function(id){ setState(id, 'lock'); var e = q1(host, '.ed[data-to=' + id + ']'); if(e) e.classList.remove('lit'); q1(el(id), '.rg').style.strokeDashoffset = '119.4'; }); setState('nur', 'learn'); idx = 0; learn(); }); return; }
@@ -3815,7 +3902,8 @@ html .tm-card { padding:12px; }
       { id:24, t:"Customer Win-Back", o:"revenue", c:0 },
       { id:25, t:"Order and Job Status Updates", o:"sms", c:1 },
       { id:26, t:"Change and Approval Sign-Off", o:"guard", c:2 },
-      { id:27, t:"Renewal and Deadline Reminders", o:"concierge", c:3 }
+      { id:27, t:"Renewal and Deadline Reminders", o:"concierge", c:3 },
+      { id:28, t:"Turnover Rescue", o:"sms", c:1 }
     ];
     var seqN = 0, done = 0, view = "company", auto = !reduce, userPaused = false, inView = false, lastId = 0, resumeT = 0, stepT = 0;
     var els = {}, byId = {};
@@ -4910,9 +4998,9 @@ html .tm-card { padding:12px; }
     function setPre(list, ctx){
       if(!ALL.some(has) && !list.length) return 0;
       if(reduce){ apply(list); return 0; }
-      aii.classList.add("swap");
-      ctx.T(400, function(){ apply(list); aii.classList.remove("swap"); });
-      return 440;
+      /* smooth hand-over: classes change with transitions, nothing fades to black */
+      ALL.forEach(function(c){ aii.classList.toggle(c, list.indexOf(c) > -1); }); sync();
+      return 60;
     }
     function add(c, ms, ctx, fn){ ctx.T(ms, function(){ aii.classList.add(c); sync(); if(fn) fn(); }); }
     var scenes = [

@@ -213,7 +213,7 @@ section{margin-bottom:56px}
 /* ---- The office: first thing on the page under the header. Its height is capped so the agent list starts on the first screen; the office fills the panel up to 960px wide (1000x940 canvas ratio) ---- */
 #network.hero{--cap:max(380px,calc(100vh - var(--stick-h,0px) - 190px));margin-bottom:44px}
 .office-hero{display:flex;justify-content:center;padding:6px;border:1px solid var(--border);border-radius:var(--radius);background:#0d0b11}
-.office-stage{position:relative;width:min(100%,960px)}
+.office-stage{position:relative;width:min(100%,1180px)}
 #officeCanvas{width:100%;height:auto;display:block;border-radius:8px;background:#141019}
 
 /* ---- Vertical agent list: header (title, live queue status, route button) + a scroll box showing ~4.6 rows ---- */
@@ -1253,6 +1253,22 @@ body{overflow-x:hidden}
   .lw .lw-bar i,.lw .ws,.lw .lw-sw::after{transition:none!important}
 }
 
+
+/* Dec 6 r2: skill tree, bigger labels */
+.vt-n .lb{font-size:10px !important;font-weight:800;fill:rgba(244,236,210,.92)} .vt-n .ic{font-size:12px !important} .vt-svg{max-width:780px;margin:0 auto} .vt-tip{font-size:15px;line-height:1.45}
+
+/* Dec 6 r2: forecast graphs */
+.lw .lw-chart{margin-top:8px;overflow-x:auto}
+.lw .lw-chart svg{max-height:none;width:100%;height:auto}
+.lw .lw-chart text{font-size:13px;fill:rgba(244,236,210,.78)} .lw .lw-chart .ax{font-size:13px;font-weight:700} .lw .lw-chart .v{font-size:16px;font-weight:800;fill:#fbf4dc}
+.lw .lw-ch{font-family:'Manrope',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D4AF37;margin:22px 0 4px;font-weight:800}
+.lw .lw-sb{display:grid;gap:10px;margin-top:10px}
+.lw .lw-sr{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(86px,auto);gap:12px;align-items:center}
+.lw .lw-sn{font-size:15px;font-weight:700;color:#f4ecd2;overflow-wrap:anywhere}
+.lw .lw-st{height:16px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.lw .lw-st i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8a6d1f,#F2D479)} .lw .lw-st i.won{background:linear-gradient(90deg,#2d8a5b,#52d28c)}
+.lw .lw-sv{text-align:right;font-size:15px;line-height:1.2} .lw .lw-sv b{display:block;color:#fbf4dc} .lw .lw-sv small{font-size:12.5px;color:rgba(244,236,210,.6)}
+@media(max-width:560px){.lw .lw-sr{grid-template-columns:minmax(0,1fr) auto}.lw .lw-st{grid-column:1/-1;order:3}}
 </style>
 </head>
 <body>
@@ -1438,7 +1454,7 @@ body{overflow-x:hidden}
     <h2 class="ov-live-h" id="heroTitle">Your bot team</h2>
     <div class="office-hero">
       <div class="office-stage">
-        <canvas id="officeCanvas" width="1000" height="940" role="img" aria-label="Pixel-art office: eight rooms, one per agent pod, with the gateway agent routing requests to each desk"></canvas>
+        <canvas id="officeCanvas" width="1290" height="1020" role="img" aria-label="Pixel-art office: ten rooms, one per agent pod, with the gateway agent routing requests to each desk"></canvas>
         <div class="office-banner glass" id="officeBanner" role="status" aria-live="polite">
           <span class="ob-logo" id="obLogo"></span>
           <span class="ob-text"><b class="ob-name" id="obName"></b><span class="ob-model" id="obModel"></span></span>
@@ -1483,6 +1499,561 @@ body{overflow-x:hidden}
 
 
 
+
+<script>/* NewSites: one purpose-built preview per universal agent. Sample data only; nothing is sent. */
+(function (root) {
+  var CSS = [
+    '.ux{font-size:16px;line-height:1.45;color:rgba(244,236,210,.86);text-align:left;cursor:default}.ux *{box-sizing:border-box;min-width:0}',
+    '.ux-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,210,.58)}',
+    '.ux-body{min-height:300px}',
+    '.ux button{font:inherit;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.1);color:#F2D479;cursor:pointer}',
+    '.ux button:hover:not(:disabled){background:#F2D479;color:#14100a}.ux button:disabled{opacity:.35;cursor:default}',
+    '.ux button.g{border-color:rgba(82,210,140,.6);background:rgba(82,210,140,.13);color:#8de0ad}.ux button.r{border-color:rgba(229,72,60,.55);background:rgba(229,72,60,.1);color:#ff9a92}',
+    '.ux button.g:hover:not(:disabled){background:#52d28c;color:#06210f}.ux button.r:hover:not(:disabled){background:#e5483c;color:#fff}',
+    '.ux-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}',
+    '.ux-box{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:10px;padding:8px 10px}',
+    '.ux-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:9px;padding:7px 10px;margin-bottom:6px}',
+    '.ux-row b,.ux-box b{color:#fbf4dc}.ux small{display:block;font-size:15px;color:rgba(244,236,210,.56)}',
+    '.ux .ok{color:#8de0ad}.ux .warn{color:#f0b24a}.ux .bad{color:#ff9a92}',
+    '.ux-row.ok{border-color:rgba(82,210,140,.55)}.ux-row.warn{border-color:rgba(240,178,74,.65)}.ux-row.bad{border-color:rgba(229,72,60,.6)}.ux-row.ok,.ux-row.warn,.ux-row.bad{color:inherit}',
+    '.ux-tag{flex:none;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:right}',
+    '.ux-msg{max-width:86%;border-radius:13px;padding:8px 11px;margin:0 0 7px}.ux-msg.out{margin-left:auto;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.45);border-bottom-right-radius:3px}.ux-msg.in{background:rgba(255,255,255,.07);border-bottom-left-radius:3px}.ux-msg.draft{border-style:dashed;opacity:.85}',
+    '.ux-sys{text-align:center;font-size:15px;color:rgba(244,236,210,.6);margin:0 0 7px}',
+    '@keyframes uxIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}',
+    '.ux-phone{max-width:400px;margin:0 auto;border:1px solid rgba(244,236,210,.2);border-radius:22px;padding:12px;min-height:218px;background:#0b0d14}',
+    '.ux-ring{text-align:center;padding:34px 0}.ux-ring i{display:block;margin:0 auto 12px;width:56px;height:56px;border-radius:50%;background:#52d28c;animation:uxRing 1s ease-in-out infinite}@keyframes uxRing{50%{box-shadow:0 0 0 14px rgba(82,210,140,.12)}}',
+    '.ux-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}',
+    '.ux-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ux-col{border-radius:10px;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.12);padding:7px;min-height:176px}.ux-col>small{text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:800}',
+    '.ux-card{border:1px solid rgba(212,175,55,.35);background:#151824;border-radius:8px;padding:7px 8px;margin-bottom:6px}',
+    '.ux-meter{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0 10px}.ux-meter i{display:block;height:100%;background:#52d28c;transition:width .5s ease}',
+    '.ux input[type=range]{display:block;width:100%;margin:4px 0 10px;padding:0;border:0;background:transparent;accent-color:#d4af37}',
+    '.ux-steps{display:flex;margin:4px 0 14px}.ux-step{flex:1;text-align:center;font-size:13px;text-transform:uppercase;letter-spacing:.04em;position:relative;color:rgba(244,236,210,.45)}.ux-step i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 5px;background:#1b1e2b;border:2px solid rgba(255,255,255,.2);position:relative;z-index:1}.ux-step+.ux-step:before{content:"";position:absolute;top:7px;right:50%;width:100%;height:2px;background:rgba(255,255,255,.12)}.ux-step.on{color:#F2D479}.ux-step.on i{background:#F2D479;border-color:#F2D479}.ux-step.on:before{background:#F2D479}.ux-step.late i{background:#f0b24a;border-color:#f0b24a}.ux-step.late{color:#f0b24a}',
+    '@media(max-width:520px){.ux-two,.ux-cols{grid-template-columns:minmax(0,1fr)}.ux-col{min-height:0}.ux-step{font-size:12.5px}}',
+    '.ux{position:relative;pointer-events:none;-webkit-user-select:none;user-select:none}.ux.manual{pointer-events:auto}.ux-live{color:#8de0ad;letter-spacing:.1em;white-space:nowrap;flex:none}.ux-how{display:flex;gap:9px;align-items:center;min-height:44px;margin:0 0 10px;padding:7px 10px;border-radius:10px;background:rgba(212,175,55,.09);border:1px solid rgba(212,175,55,.3)}.ux-how i{flex:none;width:8px;height:8px;border-radius:50%;background:#F2D479;animation:uxDot 1s ease-in-out infinite}.ux-how span{flex:1;color:#fbf4dc;font-size:16px}.ux-how.off i{animation:none;opacity:.4}.ux-prog{height:3px;margin:-7px 6px 10px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}.ux-prog b{display:block;height:100%;width:0;background:#F2D479;transition:width .6s ease}@keyframes uxDot{50%{opacity:.25;transform:scale(.6)}}',
+    '.ux-new{animation:uxNew .75s cubic-bezier(.2,1.3,.4,1) both}@keyframes uxNew{0%{opacity:0;transform:translateX(-22px) scale(.97)}60%{opacity:1;box-shadow:0 0 18px rgba(242,212,121,.55)}100%{opacity:1;transform:none;box-shadow:none}}.ux-msg.out.ux-new{animation-name:uxOut}@keyframes uxOut{0%{opacity:0;transform:translateY(16px) scale(.9)}100%{opacity:1;transform:none}}',
+    '.ux-cur{position:absolute;left:0;top:0;width:22px;height:22px;z-index:5;pointer-events:none;opacity:0;transition:transform .75s cubic-bezier(.45,0,.2,1),opacity .3s ease;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}.ux-cur.on{opacity:1}.ux-hit{position:absolute;z-index:4;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #F2D479;pointer-events:none;animation:uxHit .55s ease-out forwards}@keyframes uxHit{to{transform:scale(4);opacity:0}}.ux button.press{transform:scale(.9);background:#F2D479;color:#14100a}',
+    '.ux-fly{position:absolute;z-index:4;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#F2D479;box-shadow:0 0 12px 3px rgba(242,212,121,.8);pointer-events:none}',
+    '.ux-scan{position:absolute;left:0;right:0;height:34px;z-index:3;pointer-events:none;background:linear-gradient(transparent,rgba(242,212,121,.28),transparent);border-bottom:1px solid rgba(242,212,121,.8)}',
+    '.ux-row.warn{animation:uxGlow 1.6s ease-in-out infinite}@keyframes uxGlow{50%{box-shadow:0 0 13px rgba(240,178,74,.4)}}.ux-row.warn.ux-new{animation:uxNew .75s cubic-bezier(.2,1.3,.4,1) both}.ux-msg.draft{animation:uxWait 1.3s ease-in-out infinite}@keyframes uxWait{50%{opacity:.6}}.ux-step.now i{animation:uxPulse 1.1s ease-out infinite}@keyframes uxPulse{0%{box-shadow:0 0 0 0 rgba(242,212,121,.8)}100%{box-shadow:0 0 0 11px rgba(242,212,121,0)}}.ux-shake{animation:uxShake .5s linear infinite}@keyframes uxShake{20%{transform:translateX(-3px) rotate(-.6deg)}60%{transform:translateX(3px) rotate(.6deg)}}',
+    '@media(prefers-reduced-motion:reduce){.ux *{animation:none!important;transition:none!important}}'
+  ].join('');
+  function style() {
+    if (document.getElementById('ux-css')) return;
+    var s = document.createElement('style'); s.id = 'ux-css'; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+  /* shared shell. init() = fresh state, draw(s) = markup, act(name, s, api) = a click, play = opening chain,
+     tour = the self-running walkthrough: [wait ms, button or null, caption, slider target, scan] */
+  var CURSOR = '<svg class="ux-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7 1.7L10 20z" fill="#fff" stroke="#14100a" stroke-width="1.4"/><\/svg>';
+  function demo(title, def) {
+    return function (host, U) {
+      style();
+      host.innerHTML = '<div class="ux"><div class="ux-top"><span>' + title + ' &middot; sample data, nothing is sent<\/span><span class="ux-live">&#9679; Playing<\/span><\/div>' +
+        '<div class="ux-how"><i><\/i><span aria-live="polite"><\/span><\/div><div class="ux-prog"><b><\/b><\/div><div class="ux-body"><\/div>' + CURSOR + '<\/div>';
+      var wrap = host.querySelector('.ux'), body = host.querySelector('.ux-body'), cur = host.querySelector('.ux-cur'), how = host.querySelector('.ux-how'),
+        cap = how.querySelector('span'), bar = host.querySelector('.ux-prog b'), pauseBtn = document.createElement('span');
+      var s, token = 0, tour = 0, playing = false, seen = {}, spot = {}, meter = 0, num = {}, tall = 0, from = null;
+      var move = !U.reduce && !!body.animate;
+      function rel(el) { var r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(); return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2 }; }
+      function fx(cls, p) { var d = document.createElement('i'); d.className = cls; d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; wrap.appendChild(d); return d; }
+      function drop(d) { if (d.parentNode) d.parentNode.removeChild(d); }
+      function typeOut(el) {
+        var full = el.textContent, i = 0;
+        (function step() {
+          if (!el.isConnected) return;
+          i = Math.min(full.length, i + 3);
+          el.textContent = full.slice(0, i);
+          var rest = document.createElement('span'); rest.style.visibility = 'hidden'; rest.textContent = full.slice(i); el.appendChild(rest);
+          if (i < full.length) U.T(28, step);
+        })();
+      }
+      /* after each render: animate only what changed, slide moved cards, roll numbers, send sparks from the pressed button */
+      function motion() {
+        var next = {}, fresh = [], now = {};
+        [].forEach.call(body.querySelectorAll('.ux-row,.ux-msg,.ux-sys,.ux-card'), function (el) {
+          var k = el.className + '|' + el.textContent; next[k] = (next[k] || 0) + 1;
+          if ((seen[k] || 0) < next[k]) fresh.push(el);
+        });
+        seen = next;
+        [].forEach.call(body.querySelectorAll('[data-k]'), function (el) {
+          var k = el.getAttribute('data-k'), p = rel(el), o = spot[k]; now[k] = p;
+          if (move && o && (Math.abs(o.x - p.x) > 4 || Math.abs(o.y - p.y) > 4)) {
+            fresh = fresh.filter(function (f) { return f !== el; });
+            el.animate([{ transform: 'translate(' + (o.x - p.x) + 'px,' + (o.y - p.y) + 'px)', boxShadow: '0 0 22px rgba(242,212,121,.8)' }, { transform: 'none', boxShadow: '0 0 0 rgba(242,212,121,0)' }], { duration: 900, easing: 'cubic-bezier(.45,0,.2,1)' });
+          }
+        });
+        spot = now;
+        if (!move) return;
+        fresh.forEach(function (el, i) {
+          el.style.animationDelay = (i * 110) + 'ms'; el.classList.add('ux-new');
+          el.addEventListener('animationend', function done(e) { if (e.animationName === 'uxNew' || e.animationName === 'uxOut') { el.classList.remove('ux-new'); el.style.animationDelay = ''; el.removeEventListener('animationend', done); } });
+          if (el.classList.contains('out') && !el.children.length) typeOut(el);
+          if (from && i < 4) {
+            var to = rel(el), d = fx('ux-fly', from);
+            d.animate([{ left: from.x + 'px', top: from.y + 'px', opacity: 1 }, { left: to.x + 'px', top: to.y + 'px', opacity: .2 }], { duration: 520, delay: i * 110, easing: 'ease-in', fill: 'both' }).onfinish = function () { drop(d); };
+          }
+        });
+        from = null;
+        var m = body.querySelector('.ux-meter i');
+        if (m) { var w = parseFloat(m.style.width) || 0; if (w !== meter) m.animate([{ width: meter + '%' }, { width: w + '%' }], { duration: 700, easing: 'ease-out' }); meter = w; }
+        [].forEach.call(body.querySelectorAll('[data-n]'), function (el, i) {
+          var to = +el.getAttribute('data-n'), was = num[i] === undefined ? to : num[i]; num[i] = to;
+          if (was === to) return;
+          var t0 = performance.now();
+          (function f(t) { if (!el.isConnected) return; var k = Math.min(1, (t - t0) / 800); el.textContent = '$' + Math.round(was + (to - was) * k).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(f); })(t0);
+        });
+      }
+      function settle() { var h = body.offsetHeight; if (h > tall) { tall = h; body.style.minHeight = h + 'px'; } }
+      var api = {
+        draw: function () {
+          var f = document.activeElement, key = f && body.contains(f) ? f.getAttribute('data-a') : null;
+          body.innerHTML = def.draw(s);
+          if (key) { var n = body.querySelector('[data-a="' + key + '"]'); if (n) n.focus({ preventScroll: true }); }
+          motion(); settle();
+        },
+        at: function (ms, fn) { var tk = token; U.T(ms, function () { if (tk === token) { fn(s); api.draw(); } }); },
+        cancel: function () { token++; }
+      };
+      /* slider changes keep the slider node alive and refresh only what follows it */
+      function slide(a, v) {
+        def.act(a, s, api, v);
+        var next = document.createElement('div'); next.innerHTML = def.draw(s);
+        var keep = body.firstElementChild;
+        keep.querySelector('b').textContent = next.firstElementChild.querySelector('b').textContent;
+        while (keep.nextSibling) body.removeChild(keep.nextSibling);
+        next.removeChild(next.firstElementChild);
+        while (next.firstChild) body.appendChild(next.firstChild);
+        motion(); settle();
+      }
+      function say(text) { cap.textContent = text; }
+      function halt(text) {
+        playing = false; tour++; cur.classList.remove('on'); how.classList.add('off'); pauseBtn.textContent = 'Play';
+        if (text) say(text);
+      }
+      function runTour() {
+        var tk = ++tour, i = 0;
+        function later(ms, fn) { U.T(ms, function () { if (tk === tour) fn(); }); }
+        function point(p) { cur.classList.add('on'); cur.style.transform = 'translate(' + (p.x - 4) + 'px,' + (p.y - 3) + 'px)'; }
+        function next() {
+          if (i >= def.tour.length) { cur.classList.remove('on'); later(4200, run); return; }
+          var st = def.tour[i++], wait = st[0], a = st[1];
+          bar.style.width = (i / def.tour.length * 100) + '%';
+          if (st[2]) say(st[2]);
+          if (st[4]) { var sc = fx('ux-scan', { x: 0, y: 0 }), top = body.offsetTop; sc.style.left = '0'; sc.animate([{ top: top + 'px' }, { top: (top + body.offsetHeight - 34) + 'px' }], { duration: 1300, easing: 'ease-in-out' }).onfinish = function () { drop(sc); }; }
+          later(wait, function () {
+            if (!a) { next(); return; }
+            var el = body.querySelector('[data-a="' + a + '"]');
+            if (!el || el.disabled) { if (window.__uxLog) window.__uxLog.push(a); next(); return; }
+            if (st[3] !== undefined) {
+              var start = +el.value, end = st[3], n = 0, steps = Math.max(1, Math.abs(end - start));
+              var thumb = function (v) { var r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(), k = (v - +el.min) / (+el.max - +el.min); return { x: r.left - w.left + 8 + (r.width - 16) * k, y: r.top - w.top + r.height / 2 }; };
+              point(thumb(start));
+              later(800, function step() {
+                n++; var v = Math.round(start + (end - start) * n / steps);
+                el.value = v; slide(a, v); cur.style.transitionDuration = '.1s'; point(thumb(v));
+                if (n < steps) later(Math.max(45, 1100 / steps), step); else { cur.style.transitionDuration = ''; later(500, next); }
+              });
+              return;
+            }
+            point(rel(el));
+            later(850, function () {
+              var live = body.querySelector('[data-a="' + a + '"]');
+              if (!live || live.disabled) { if (window.__uxLog) window.__uxLog.push(a); next(); return; }
+              from = rel(live); point(from); live.classList.add('press');
+              var ring = fx('ux-hit', from); U.T(600, function () { drop(ring); });
+              later(220, function () { def.act(a, s, api); api.draw(); next(); });
+            });
+          });
+        }
+        next();
+      }
+      function run() {
+        token++; tour++; seen = {}; spot = {}; meter = 0; num = {}; from = null; s = def.init(); api.draw();
+        if (def.play) def.play(s, api);
+        if (move) { playing = true; how.classList.remove('off'); pauseBtn.textContent = 'Pause'; bar.style.width = '0'; runTour(); }
+        else { wrap.classList.add('manual'); how.classList.add('off'); say('Use the buttons to step through it.'); }
+      }
+      host.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button') : null; if (!b || b.disabled) return;
+        var ctl = b.getAttribute('data-ctl');
+        if (ctl === 'replay') { run(); return; }
+        if (ctl === 'pause') { if (playing) { api.cancel(); halt('Paused. Press Play to watch from the start.'); } else run(); return; }
+        var a = b.getAttribute('data-a'); if (!a) return;
+        if (playing) halt('Your turn: keep clicking, or press Play to watch again.');
+        from = move ? rel(b) : null; api.cancel(); def.act(a, s, api); api.draw();
+      });
+      host.addEventListener('input', function (e) {
+        var a = e.target.getAttribute('data-a'); if (!a) return;
+        if (playing) halt('Your turn: keep dragging, or press Play to watch again.');
+        api.cancel(); slide(a, +e.target.value);
+      });
+      run();
+    };
+  }
+  function btn(a, label, cls, off) { return '<button type="button" data-a="' + a + '" class="' + (cls || '') + '"' + (off ? ' disabled' : '') + '>' + label + '<\/button>'; }
+  function msg(dir, text) { return '<div class="ux-msg ' + dir + '">' + text + '<\/div>'; }
+  function sys(text, cls) { return '<div class="ux-sys ' + (cls || '') + '">' + text + '<\/div>'; }
+  function row(title, sub, tag, cls) { return '<div class="ux-row ' + (cls || '') + '"><div><b>' + title + '<\/b><small>' + sub + '<\/small><\/div><span class="ux-tag ' + (cls || '') + '">' + tag + '<\/span><\/div>'; }
+
+  var D = {};
+
+  /* 01 enquiries from different channels, one first reply with one question, then a person */
+  var CH = {
+    form: ['Web form', 'Alex Rivera', 'Need a quote for a repair.', 'Hi Alex, thanks for reaching out about a repair quote. What day works for a quick call?', 'Thursday morning'],
+    text: ['Text', 'Dana Cole', 'Do you do weekend installs?', 'Hi Dana, thanks for asking about a weekend install. Which weekend are you looking at?', 'The 19th'],
+    mail: ['Email', 'Sam Ortiz', 'Looking for monthly service.', 'Hi Sam, thanks for reaching out about monthly service. What is the best number to reach you?', '555-0190']
+  };
+  function lead(s, api, k) {
+    s.k = k; s.n = 1;
+    api.at(900, function (x) { x.n = 2; });
+  }
+  D.u01 = demo('Lead inbox', {
+    tour: [[2300, null, 'An enquiry arrives from your web form and is logged.'], [900, 'send', 'A first reply with one question is drafted. You approve it.'], [2600, null, 'The lead answers, and your team takes over.'], [900, 'text', 'A text enquiry gets the same treatment.'], [2300, 'send', 'Drafted, then approved by you.'], [3000, null, 'No enquiry is left waiting in a pile.']],
+    init: function () { return { k: 'form', n: 0 }; },
+    play: function (s, api) { lead(s, api, 'form'); },
+    act: function (a, s, api) {
+      if (a === 'send') { s.n = 3; api.at(1100, function (x) { x.n = 4; }); }
+      else lead(s, api, a);
+    },
+    draw: function (s) {
+      var c = CH[s.k], h = '<div class="ux-bar" style="margin:0 0 10px">';
+      for (var k in CH) h += btn(k, 'New ' + CH[k][0], s.k === k ? 'g' : '');
+      h += '<\/div>';
+      if (s.n >= 1) h += sys(c[0] + ' enquiry from <b>' + c[1] + '<\/b> &middot; logged') + msg('in', c[2]);
+      if (s.n >= 2) h += msg('out' + (s.n < 3 ? ' draft' : ''), c[3] + ' Reply STOP to opt out.');
+      if (s.n === 2) h += '<div class="ux-bar" style="justify-content:flex-end">' + btn('send', 'Approve and send', 'g') + '<\/div>';
+      if (s.n >= 4) h += msg('in', c[4]) + sys('Your team is alerted and takes over from here', 'ok');
+      return h;
+    }
+  });
+
+  /* 02 a phone: ring, miss, text back, callback task */
+  function ring(s, api) {
+    s.n = 0; s.task = false;
+    api.at(1500, function (x) { x.n = 1; });
+    api.at(2600, function (x) { x.n = 2; x.task = true; });
+  }
+  D.u02 = demo('Missed call', {
+    tour: [[1300, null, 'A call comes in while you are busy.'], [2000, null, 'It goes unanswered. A text back is drafted.'], [800, 'send', 'You approve the text.'], [2600, 'reply', 'The caller says what they need.'], [3000, null, 'It lands on your callback list for a person to ring back.']],
+    init: function () { return { n: 0, task: false, done: false }; },
+    play: ring,
+    act: function (a, s, api) {
+      if (a === 'again') ring(s, api);
+      else if (a === 'send') s.n = 3;
+      else if (a === 'reply') s.n = 4;
+      else if (a === 'stop') { s.n = 5; s.task = true; }
+    },
+    draw: function (s) {
+      var h = '<div class="ux-phone' + (s.n === 0 ? ' ux-shake' : '') + '">';
+      if (s.n === 0) h += '<div class="ux-ring"><i><\/i><b>555-0155<\/b><small>Incoming call &middot; 2:10 PM<\/small><\/div>';
+      else {
+        h += sys('Missed call &middot; 2:10 PM', 'bad');
+        if (s.n >= 2) h += msg('out' + (s.n < 3 ? ' draft' : ''), 'Sorry we missed you at 2:10 PM. We will call back today before 5 PM. Reply with what you need. Reply STOP to opt out.');
+        if (s.n === 4) h += msg('in', 'My water heater is leaking') + sys('Added to your callback task', 'ok');
+        if (s.n === 5) h += msg('in', 'STOP') + sys('Opted out. No more texts to this number.', 'warn');
+      }
+      h += '<\/div><div class="ux-bar">';
+      if (s.n === 2) h += btn('send', 'Approve text', 'g');
+      if (s.n === 3) h += btn('reply', 'Caller replies', 'g') + btn('stop', 'Caller replies STOP', 'r');
+      h += btn('again', 'Miss another call') + (s.task ? '<span class="warn">&#9744; Callback due by 5 PM<\/span>' : '') + '<\/div>';
+      return h;
+    }
+  });
+
+  /* 03 a day sheet that gets confirmed row by row */
+  var AP = [['9:00', 'Rivera', 'Tune-up'], ['10:30', 'Cole', 'Estimate'], ['1:00', 'Ortiz', 'Install'], ['3:30', 'Nguyen', 'Repair']];
+  D.u03 = demo('Tomorrow&rsquo;s schedule', {
+    tour: [[1400, null, 'Tomorrow has four appointments.', undefined, true], [600, 'ask', 'You approve one confirmation round.'], [3800, null, 'Answers come back one by one.'], [1200, 'c1', 'Anyone silent gets a call from your desk.'], [2600, null, 'You know the day before who is coming.']],
+    init: function () { return { st: [0, 0, 0, 0], asked: false }; },
+    act: function (a, s, api) {
+      if (a === 'ask') {
+        s.asked = true; s.st = [1, 1, 1, 1];
+        api.at(900, function (x) { x.st[0] = 2; }); api.at(1700, function (x) { x.st[2] = 2; }); api.at(2500, function (x) { x.st[3] = 3; });
+        api.at(3300, function (x) { x.st[1] = 4; });
+      } else if (a.charAt(0) === 'c') s.st[+a.slice(1)] = 2;
+    },
+    draw: function (s) {
+      var T = [['Not asked', ''], ['Waiting', ''], ['Confirmed', 'ok'], ['Wants new time', 'warn'], ['No answer', 'bad']];
+      var h = AP.map(function (a, i) {
+        var t = T[s.st[i]];
+        return row(a[0] + ' &middot; ' + a[1], a[2], t[0] + (s.st[i] === 4 ? '<br>' + btn('c' + i, 'Desk called', 'g') : ''), t[1]);
+      }).join('');
+      var done = s.st.filter(function (x) { return x === 2; }).length;
+      return h + '<div class="ux-bar">' + btn('ask', 'Approve confirmations', 'g', s.asked) + '<span>' + done + ' of 4 confirmed<\/span><\/div>';
+    }
+  });
+
+  /* 04 a cancellation, then the waitlist in order */
+  var WL = ['Jordan Lee', 'Priya Shah', 'Marcus Hale'];
+  D.u04 = demo('Open slot', {
+    tour: [[1500, null, 'A customer cancels the 3:00.'], [1900, 'pass', 'The first person waiting is offered it, and passes.'], [1900, 'yes', 'The next person says yes.'], [3000, null, 'The slot is filled. Your desk confirms it.']],
+    init: function () { return { gap: false, i: 0, taken: null, log: [] }; },
+    play: function (s, api) { api.at(1100, function (x) { x.gap = true; }); },
+    act: function (a, s) {
+      if (a === 'cancel') s.gap = true;
+      else if (a === 'yes') s.taken = WL[s.i];
+      else if (a === 'pass') { s.log.push(WL[s.i] + ' passed'); s.i++; }
+    },
+    draw: function (s) {
+      var slots = [['1:00', 'Ortiz'], ['2:00', 'Cole'], ['3:00', 'Rivera'], ['4:00', 'Nguyen']];
+      var h = '<div class="ux-two"><div>' + slots.map(function (x, i) {
+        if (i !== 2) return row(x[0], x[1], 'Booked');
+        if (s.taken) return row(x[0], s.taken, 'Filled', 'ok');
+        return s.gap ? row(x[0], 'Rivera cancelled', 'Open', 'bad') : row(x[0], x[1], 'Booked');
+      }).join('') + '<\/div><div class="ux-box"><b>Waitlist<\/b>' + WL.map(function (n, i) {
+        var st = s.taken === n ? '<span class="ok">said yes<\/span>' : i < s.i ? 'passed' : (s.gap && i === s.i && !s.taken ? '<span class="warn">offered now<\/span>' : 'waiting');
+        return '<small>' + (i + 1) + '. ' + n + ' &middot; ' + st + '<\/small>';
+      }).join('') + '<\/div><\/div><div class="ux-bar">';
+      if (!s.gap) h += btn('cancel', 'Cancel the 3:00', 'r');
+      else if (s.taken) h += '<span class="ok">Your desk confirms the booking for ' + s.taken + '.<\/span>';
+      else if (s.i < WL.length) h += '<span>' + WL[s.i] + ' replies:<\/span>' + btn('yes', 'Yes', 'g') + btn('pass', 'Pass', 'r');
+      else h += '<span class="warn">Waitlist used up. Your desk is told the slot is still open.<\/span>';
+      return h + '<\/div>';
+    }
+  });
+
+  /* 05 quotes moving across a board */
+  D.u05 = demo('Quote board', {
+    tour: [[1400, null, 'Three quotes are out with no answer.', undefined, true], [700, 'due', 'Three days pass. Follow-ups are drafted.'], [2000, 'ok', 'You approve them.'], [2200, 'ans', 'One customer writes back about price.'], [3000, null, 'That quote moves to your sales person.']],
+    init: function () { return { q: [['Q-1042', 'Rivera', 2400, 0], ['Q-1043', 'Cole', 860, 0], ['Q-1044', 'Ortiz', 5100, 0]], day: 1, note: 'Three quotes sent, no answer yet.' }; },
+    act: function (a, s) {
+      if (a === 'due') { s.day = 4; s.note = '3 follow-ups drafted. Waiting for your approval.'; s.q.forEach(function (q) { q[3] = 1; }); s.draft = true; }
+      else if (a === 'ok') { s.draft = false; s.sent = true; s.note = 'Follow-ups approved and sent (demo).'; }
+      else if (a === 'ans') { s.q[2][3] = 2; s.answered = true; s.note = 'Ortiz asked about price. Handed to your sales person.'; }
+    },
+    draw: function (s) {
+      var names = ['Sent, quiet', 'Followed up', 'With sales'];
+      var h = '<div class="ux-cols">' + names.map(function (n, c) {
+        var cards = s.q.filter(function (q) { return q[3] === c; });
+        return '<div class="ux-col"><small>' + n + '<\/small>' + cards.map(function (q) {
+          return '<div class="ux-card" data-k="' + q[0] + '"><b>$' + q[2].toLocaleString('en-US') + '<\/b><small>' + q[0] + ' &middot; ' + q[1] + '<\/small>' + (c === 1 && s.draft ? '<small class="warn">draft ready<\/small>' : '') + '<\/div>';
+        }).join('') + '<\/div>';
+      }).join('') + '<\/div><div class="ux-bar">';
+      if (s.day === 1) h += btn('due', 'Skip ahead 3 days');
+      else if (s.draft) h += btn('ok', 'Approve follow-ups', 'g');
+      else if (!s.answered) h += btn('ans', 'Ortiz replies', 'g');
+      return h + '<span>' + s.note + '<\/span><\/div>';
+    }
+  });
+
+  /* 06 an invoice ledger */
+  D.u06 = demo('Invoices', {
+    tour: [[1500, null, 'It checks every invoice against its due date.', undefined, true], [700, 'send', 'Two are overdue. You approve the reminders.'], [2200, 'paid', 'One customer pays, and the balance drops.'], [2200, 'disp', 'Another disputes. Reminders stop and it comes to you.'], [3000, null, 'Nothing is chased that should not be.']],
+    init: function () { return { v: [['INV-318', 'Rivera', 640, 15, 'late'], ['INV-322', 'Cole', 1180, 6, 'late'], ['INV-327', 'Ortiz', 310, 0, 'cur']] }; },
+    act: function (a, s) {
+      if (a === 'send') s.v.forEach(function (v) { if (v[4] === 'late') v[4] = 'sent'; });
+      else if (a === 'paid') s.v[0][4] = 'paid';
+      else if (a === 'disp') s.v[1][4] = 'disp';
+    },
+    draw: function (s) {
+      var T = { late: ['Overdue', 'warn'], cur: ['Not due', ''], sent: ['Reminded', 'warn'], paid: ['Paid', 'ok'], disp: ['Disputed &middot; yours', 'bad'] };
+      var open = s.v.reduce(function (n, v) { return n + (v[4] === 'paid' ? 0 : v[2]); }, 0);
+      var h = s.v.map(function (v) {
+        return row(v[0] + ' &middot; $' + v[2].toLocaleString('en-US'), v[1] + (v[3] ? ' &middot; ' + v[3] + ' days past due' : ' &middot; due next week'), T[v[4]][0], T[v[4]][1]);
+      }).join('');
+      var late = s.v.some(function (v) { return v[4] === 'late'; });
+      h += '<div class="ux-box"><small>Open balance<\/small><b data-n="' + open + '" style="font-size:17px">$' + open.toLocaleString('en-US') + '<\/b>';
+      if (s.v[1][4] === 'disp') h += '<small class="bad">Reminders to Cole stopped. You handle the dispute.<\/small>';
+      h += '<\/div><div class="ux-bar">';
+      if (late) h += btn('send', 'Approve reminders', 'g') + '<span>Only overdue invoices are included.<\/span>';
+      else h += btn('paid', 'Rivera pays', 'g', s.v[0][4] !== 'sent') + btn('disp', 'Cole disputes', 'r', s.v[1][4] !== 'sent');
+      return h + '<\/div>';
+    }
+  });
+
+  /* 07 a file checklist filling up */
+  var DOCS = ['Signed form', 'Photo of the front', 'Photo of the meter'];
+  D.u07 = demo('Job file F-77', {
+    tour: [[1400, null, 'It finds what this job is still missing.', undefined, true], [600, 'ask', 'You approve one request with an upload link.'], [1000, 'u0', 'Files arrive from the customer.'], [500, 'u1', null], [500, 'u2', null], [1100, 'k0', 'Your team checks each one.'], [300, 'k1', null], [300, 'k2', null], [2800, null, 'The file is complete and the job can move.']],
+    init: function () { return { st: [0, 0, 0], asked: false }; },
+    act: function (a, s, api) {
+      if (a === 'ask') s.asked = true;
+      else if (a.charAt(0) === 'u') { s.st[+a.slice(1)] = 1; }
+      else if (a.charAt(0) === 'k') s.st[+a.slice(1)] = 2;
+    },
+    draw: function (s) {
+      var got = s.st.filter(function (x) { return x > 0; }).length, checked = s.st.filter(function (x) { return x === 2; }).length;
+      var h = '<small>' + got + ' of 3 received &middot; ' + checked + ' checked by your team<\/small><div class="ux-meter"><i style="width:' + (got / 3 * 100) + '%"><\/i><\/div>';
+      h += DOCS.map(function (d, i) {
+        var st = s.st[i], right = st === 2 ? 'Checked' : st === 1 ? btn('k' + i, 'Team checks it', 'g') : s.asked ? btn('u' + i, 'Customer uploads') : 'Missing';
+        return row((st ? '&#128206; ' : '&#9744; ') + d, st === 0 ? 'missing' : st === 1 ? 'received, not checked' : 'accepted', right, st === 2 ? 'ok' : st === 1 ? 'warn' : '');
+      }).join('');
+      if (!s.asked) h += '<div class="ux-bar">' + btn('ask', 'Approve request', 'g') + '<span>Asks only for what is missing, with an upload link.<\/span><\/div>';
+      else if (checked === 3) h += '<div class="ux-bar ok">File complete. The job can move forward.<\/div>';
+      else h += '<div class="ux-bar"><span>Request sent (demo).<\/span><\/div>';
+      return h;
+    }
+  });
+
+  /* 08 same review link for everyone; complaints come to the owner */
+  D.u08 = demo('Finished jobs', {
+    tour: [[1200, null, 'Two jobs were just finished.'], [600, 'ask', 'You approve review requests. Everyone gets the same link.'], [2400, 'praise', 'One customer posts a review.'], [2200, 'gripe', 'Another reports a problem.'], [3000, null, 'The complaint comes to you to answer.']],
+    init: function () { return { n: 0, praise: false, gripe: false }; },
+    act: function (a, s) {
+      if (a === 'ask') s.n = 1;
+      else if (a === 'praise') s.praise = true;
+      else if (a === 'gripe') s.gripe = true;
+    },
+    draw: function (s) {
+      var h = '<div class="ux-two"><div>' +
+        row('J-905 &middot; Rivera', 'Installation done', s.praise ? 'Reviewed &#9733;' : s.n ? 'Asked' : 'Complete', s.praise ? 'ok' : '') +
+        row('J-906 &middot; Cole', 'Repair done', s.gripe ? 'Complaint' : s.n ? 'Asked' : 'Complete', s.gripe ? 'bad' : '') +
+        (s.n ? msg('out', 'Thanks for choosing us. We would value your honest review: <u>review link<\/u>. Reply STOP to opt out.') + '<small>Everyone gets the same link, happy or not.<\/small>' : '') +
+        '<\/div><div class="ux-box"><b>Your inbox<\/b>';
+      if (s.gripe) h += msg('in', 'The unit is still making noise.') + '<small class="bad">Sent to you to answer personally.<\/small>';
+      else h += '<small>No complaints.<\/small>';
+      h += '<\/div><\/div><div class="ux-bar">';
+      if (!s.n) h += btn('ask', 'Approve review requests', 'g');
+      else h += btn('praise', 'Rivera posts a review', 'g', s.praise) + btn('gripe', 'Cole reports a problem', 'r', s.gripe);
+      return h + '<\/div>';
+    }
+  });
+
+  /* 09 a quiet-after slider over past customers */
+  var PAST = [['Rivera', 14, 'Annual service'], ['Cole', 9, 'Repair'], ['Ortiz', 5, 'Install'], ['Nguyen', 2, 'Tune-up']];
+  D.u09 = demo('Past customers', {
+    tour: [[1000, null, 'These customers have not been in for a while.', undefined, true], [600, 'months', 'You choose how long counts as gone quiet.', 8], [1200, 'send', 'You approve check-ins for everyone due.'], [2000, 'book', 'One replies yes.'], [3000, null, 'Your team gets a task to book the visit.']],
+    init: function () { return { m: 12, n: 0 }; },
+    act: function (a, s, api, v) {
+      if (a === 'months') { s.m = v; s.n = 0; }
+      else if (a === 'send') s.n = 1;
+      else if (a === 'book') s.n = 2;
+    },
+    draw: function (s) {
+      var due = PAST.filter(function (p) { return p[1] >= s.m; });
+      var h = '<label>Check in after <b>' + s.m + ' months<\/b> quiet<input type="range" data-a="months" min="3" max="15" value="' + s.m + '"><\/label>';
+      h += PAST.map(function (p) {
+        var on = p[1] >= s.m, first = on && due[0] === p;
+        var tag = !on ? 'Recent' : s.n === 0 ? 'Due' : s.n === 2 && first ? 'Wants a visit' : 'Checked in';
+        return row(p[0], p[2] + ' &middot; ' + p[1] + ' months ago', tag, !on ? '' : s.n === 2 && first ? 'ok' : 'warn');
+      }).join('') + '<div class="ux-bar">';
+      if (s.n === 0) h += btn('send', 'Approve ' + due.length + ' check-in' + (due.length === 1 ? '' : 's'), 'g', !due.length);
+      else if (s.n === 1) h += btn('book', due[0][0] + ' replies yes', 'g');
+      else h += '<span class="ok">Task created: your team books ' + due[0][0] + '.<\/span>';
+      return h + '<\/div>';
+    }
+  });
+
+  /* 10 a tracking stepper that produces updates */
+  var STEPS = ['Received', 'Parts', 'In work', 'Ready'];
+  var UPD = { parts: [1, 'parts ordered', 'Dec 8'], delay: [1, 'a part is delayed', 'Dec 9'], work: [2, 'work has started', 'Dec 10'], ready: [3, 'ready for pickup', 'today'] };
+  D.u10 = demo('Order #5521', {
+    tour: [[1800, null, 'The status changes and an update is drafted.'], [700, 'ok', 'You approve it.'], [1700, 'delay', 'A part is delayed.'], [2300, 'ok', 'The customer is told before they have to ask.'], [1700, 'ready', 'The job is ready.'], [2300, 'ok', 'Pickup message approved.'], [2500, null, 'Every change is recorded.']],
+    init: function () { return { k: null, sent: false }; },
+    play: function (s, api) { api.at(900, function (x) { x.k = 'parts'; }); },
+    act: function (a, s) {
+      if (a === 'ok') s.sent = true; else { s.k = a; s.sent = false; }
+    },
+    draw: function (s) {
+      var u = s.k && UPD[s.k], at = u ? u[0] : 0;
+      var h = '<div class="ux-steps">' + STEPS.map(function (n, i) {
+        var cls = i < at ? 'on' : i === at ? (s.k === 'delay' ? 'on late now' : 'on now') : '';
+        return '<div class="ux-step ' + cls + '"><i><\/i>' + n + '<\/div>';
+      }).join('') + '<\/div><small>Your team changes the status:<\/small><div class="ux-bar" style="margin:6px 0 12px">' +
+        btn('delay', 'Part delayed', 'r') + btn('work', 'Work started') + btn('ready', 'Ready', 'g') + '<\/div>';
+      if (u) h += msg('out' + (s.sent ? '' : ' draft'), 'Update on #5521: ' + u[1] + '. ' + (s.k === 'ready' ? 'Reply to arrange pickup.' : 'Next update by ' + u[2] + '.') + ' Reply STOP to opt out.') +
+        '<div class="ux-bar" style="justify-content:flex-end">' + (s.sent ? '<span class="ok">Sent (demo) &middot; change recorded<\/span>' : btn('ok', 'Approve update', 'g')) + '<\/div>';
+      return h;
+    }
+  });
+
+  /* 11 a scope sheet with the extra work locked until a recorded yes */
+  D.u11 = demo('Change order', {
+    tour: [[1700, null, 'Extra work is requested. It is held.', undefined, true], [600, 'ask', 'You approve a written sign-off request.'], [2800, 'yes', 'The customer replies APPROVE.'], [3400, null, 'Approval is on record before any work starts.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { s.n = { ask: 1, yes: 2, no: 3 }[a]; },
+    draw: function (s) {
+      var total = s.n === 2 ? 2150 : 1500;
+      var h = row('Agreed work', 'Paint living room', '$1,500', 'ok');
+      var T = [['Not approved &middot; held', 'warn'], ['Asked &middot; held', 'warn'], ['Approved', 'ok'], ['Declined', 'bad']][s.n];
+      h += row('+ Added: paint second room', '$650 extra &middot; ' + (s.n === 2 ? 'work may start' : s.n === 3 ? 'will not be done' : '&#128274; do not start'), T[0], T[1]);
+      h += '<div class="ux-box"><small>Approved total<\/small><b data-n="' + total + '" style="font-size:17px">$' + total.toLocaleString('en-US') + '<\/b><\/div>';
+      if (s.n === 1) h += '<div style="margin-top:8px">' + msg('out', 'The work changed: add a second room, $650. Reply APPROVE or DECLINE. Reply STOP to opt out.') + '<\/div>';
+      if (s.n === 2) h += '<div class="ux-box ok" style="margin-top:8px">Written approval on record: &ldquo;APPROVE&rdquo; &middot; Dec 4, 10:12 AM<\/div>';
+      if (s.n === 3) h += '<div class="ux-box bad" style="margin-top:8px">Decline recorded. The bill stays at the agreed amount.<\/div>';
+      h += '<div class="ux-bar">';
+      if (s.n === 0) h += btn('ask', 'Approve sign-off request', 'g');
+      if (s.n === 1) h += '<span>Customer replies:<\/span>' + btn('yes', 'Approve', 'g') + btn('no', 'Decline', 'r');
+      return h + '<\/div>';
+    }
+  });
+
+  /* 12 drag time forward and watch deadlines approach */
+  var DL = [['City permit', 18], ['Insurance policy', 41], ['Service plan', 66]];
+  D.u12 = demo('Deadline watch', {
+    tour: [[1400, null, 'It watches every expiry date.', undefined, true], [500, 'days', 'As dates get close, reminders are drafted.', 15], [2000, 'r1', 'Your team records a renewal.'], [1600, 'days', 'Anything ignored turns red.', 45], [3200, null, 'Nothing lapses without you seeing it coming.']],
+    init: function () { return { d: 0, done: {} }; },
+    act: function (a, s, api, v) {
+      if (a === 'days') s.d = v;
+      else s.done[+a.slice(1)] = s.d;
+    },
+    draw: function (s) {
+      var h = '<label>Move forward in time: <b>' + (s.d ? '+' + s.d + ' days' : 'today') + '<\/b><input type="range" data-a="days" min="0" max="70" value="' + s.d + '"><\/label>';
+      h += DL.map(function (x, i) {
+        var left = x[1] - s.d, renewed = s.done[i] !== undefined && s.d >= s.done[i];
+        if (renewed) return row(x[0], 'Renewal recorded by your team', 'Done', 'ok');
+        if (left < 0) return row(x[0], 'Expired ' + (-left) + ' days ago', 'Lapsed<br>' + btn('r' + i, 'Mark renewed', 'g'), 'bad');
+        var cls = left <= 7 ? 'bad' : left <= 30 ? 'warn' : '';
+        var tag = left <= 7 ? 'Team alerted' : left <= 30 ? 'Reminder drafted' : 'Watching';
+        return row(x[0], left + ' days left', tag + (left <= 30 ? '<br>' + btn('r' + i, 'Mark renewed', 'g') : ''), cls);
+      }).join('');
+      return h + '<small>Reminder drafted at 30 days, team alert at 7. You approve before anything is sent.<\/small>';
+    }
+  });
+
+
+  /* 13 Turnover Rescue: a cleaner no-shows, the backup is asked, the owner is told */
+  var TR = [
+    ['Needs a cleaner', 'warn', 'Guest checks out Dec 12, 11:00. Next guest arrives 3:00 PM.'],
+    ['Asked Maria', 'warn', 'The first cleaner on the list is asked by text.'],
+    ['Confirmed: Maria', 'ok', 'Maria replied YES. The job is covered.'],
+    ['Not started', 'bad', 'It is 11:20 and Maria has not reported starting.'],
+    ['Asking backup: Devon', 'warn', 'Maria did not answer a check-in. Devon is asked next.'],
+    ['Covered: Devon', 'ok', 'Devon replied YES. You were told. Check-in at 3:00 PM is safe.']
+  ];
+  var TRM = [null,
+    [['out', 'Maria, can you clean Harbor Loft on Dec 12 at 11:00? Reply YES or NO. Reply STOP to opt out.']],
+    [['in', 'YES']],
+    [['sys', 'Dec 12, 11:20 &middot; no start reported']],
+    [['out', 'Maria, are you on your way to Harbor Loft?'], ['sys', 'No reply for 25 minutes'], ['out', 'Devon, Harbor Loft needs a clean today by 3:00 PM. Can you take it? Reply YES or NO.']],
+    [['in', 'YES'], ['sys', 'You were told: Devon is covering Harbor Loft.']]];
+  D.u13 = demo('Turnover Rescue', {
+    tour: [[1800, null, 'A guest is checking out. The turnover clean needs a cleaner.', undefined, true], [900, 'go', 'The agent texts the first cleaner.'], [2000, 'go', 'Maria confirms.'], [2400, 'go', 'The clean does not start. The agent notices.'], [2000, 'go', 'No answer, so it asks the backup cleaner and tells you.'], [2400, 'go', 'The clean is covered before the next guest arrives.'], [3600, null, 'You did not have to chase anyone.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { if (s.n < 5) s.n++; },
+    draw: function (s) {
+      var T = TR[s.n], h = '<div class="ux-box" style="margin-bottom:9px"><b>Harbor Loft<\/b><small>Dec 12 turnover<\/small><\/div>';
+      h += row(T[0], T[2], s.n < 2 ? 'Open' : s.n === 2 || s.n === 5 ? 'Covered' : 'At risk', T[1]);
+      for (var i = 1; i <= s.n; i++) (TRM[i] || []).forEach(function (m) { h += m[0] === 'sys' ? sys(m[1], i === 3 ? 'bad' : '') : msg(m[0], m[1]); });
+      if (s.n < 5) h += '<div class="ux-bar">' + btn('go', ['Find a cleaner', 'Maria replies YES', 'Clock reaches 11:20', 'Ask the backup', 'Devon replies YES'][s.n], 'g') + '<\/div>';
+      return h;
+    }
+  });
+
+  /* industry agents: one generic walkthrough built from the agent's own trigger, inputs, steps and approval */
+  function fillMsg(t, a) { return String(t || '').replace(/\{(name|1|2|3)\}/g, function (_, k) { return k === 'name' ? 'Alex' : (a.sample[+k - 1] || ''); }); }
+  D.industry = function (a) {
+    var N = a.actions.length;
+    return demo(a.name, {
+      tour: [[1700, null, 'Starts when: ' + a.trigger.toLowerCase() + '.', undefined, true]].concat(a.actions.map(function (x, i) { return [i ? 2300 : 1100, 'go', x + '.']; })).concat([[2300, 'go', 'You decide: ' + a.human], [3600, null, 'Nothing goes out without your say where it matters.']]),
+      init: function () { return { n: 0 }; },
+      act: function (x, s) { if (s.n < N + 1) s.n++; },
+      draw: function (s) {
+        var h = '<div class="ux-box" style="margin-bottom:8px"><small>Trigger<\/small><b>' + a.trigger + '<\/b><\/div>';
+        h += '<div class="ux-two" style="margin-bottom:8px">' + a.inputs.map(function (k, i) { return '<div class="ux-box"><small>' + k + '<\/small><b>' + (a.sample[i] || '') + '<\/b><\/div>'; }).join('') + '<\/div>';
+        h += a.actions.map(function (x, i) { var st = i < s.n ? ['Done', 'ok'] : i === s.n ? ['Next', 'warn'] : ['Waiting', '']; return row(x, '', st[0], st[1]); }).join('');
+        var showMsg = s.n >= 1 && a.message;
+        if (showMsg) h += msg('out', fillMsg(a.message, a));
+        if (s.n > N) h += '<div class="ux-box ok" style="margin-top:6px"><b>Your call:<\/b> ' + a.human + '<\/div>';
+        if (s.n <= N) h += '<div class="ux-bar">' + btn('go', s.n < N ? 'Run step ' + (s.n + 1) : 'Hand to your team', 'g') + '<\/div>';
+        return h;
+      }
+    });
+  };
+
+  root.NSUniDemos = D;
+})(window);
+</script>
 <script>
 /* Public roster: the five live pods and their sub-agents, with the model each one runs on. No costs, scores or roadmap items. */
 const tasks=[
@@ -1493,7 +2064,9 @@ const tasks=[
  {pod:"Concierge Bot",model:"Claude Sonnet 4.6",dot:"anthropic",sub:["Speech-to-Text Transcriber","NLP Intent Engine","Calendar Booking Agent","Follow-up Notifier"]},
  {pod:"Finance Bot",model:"Automation engine",dot:"anthropic",sub:["ROI Tracker","Pipeline Forecaster","Deal Value Ledger","Weekly Report Builder"]},
  {pod:"Revenue Engine",model:"Automation engine",dot:"anthropic",sub:["Win-Back Emailer","Repeat-Business Nudger","Review Requester","Revenue Attribution"]},
- {pod:"Custom Systems",model:"Human-built",dot:"anthropic",sub:["Request Intake","Quote Tracker","Build Queue"]}
+ {pod:"Custom Systems",model:"Human-built",dot:"anthropic",sub:["Request Intake","Quote Tracker","Build Queue"]},
+ {pod:"Customer Follow-Up",model:"Automation engine",dot:"anthropic",sub:["New Lead Responder","Missed Call Follow-Up","Visit Confirmations","Open Slot Filler","Quote Follow-Up","Customer Win-Back"]},
+ {pod:"Jobs & Field Ops",model:"Automation engine",dot:"anthropic",sub:["Payment Reminders","Document Collector","Review Requests","Job Updates","Change Approvals","Renewal Reminders","Turnover Rescue"]}
 ];
 /* ===== Bot functions: ONE roster feeds the function pills, the office highlights, the agent list and the portal bot/model attribution ===== */
 const FUNCTIONS=[
@@ -1503,10 +2076,11 @@ const FUNCTIONS=[
   {id:'social',label:'Social Engine',hint:'Content Generator'},
   {id:'reputation',label:'Reputation',hint:'Review Request Follow-up'},
   {id:'finance',label:'Finance & Revenue',hint:'ROI, pipeline forecast, win-back and review emails'},
-  {id:'custom',label:'Custom Systems',hint:'Request a custom integration or automation'}
+  {id:'custom',label:'Custom Systems',hint:'Request a custom integration or automation'},
+  {id:'industry',label:'Industry Agents',hint:'Follow-up, payments, reviews, jobs and turnovers for your trade'}
 ];
 const FN_BY_ID=Object.fromEntries(FUNCTIONS.map(f=>[f.id,f]));
-const POD_FN={'Speed-to-Lead':'leads','Lead Scorer':'leads','Concierge Bot':'voice','Content Bot':'social','Reputation Bot':'reputation','Finance Bot':'finance','Revenue Engine':'finance','Custom Systems':'custom'};
+const POD_FN={'Speed-to-Lead':'leads','Lead Scorer':'leads','Concierge Bot':'voice','Content Bot':'social','Reputation Bot':'reputation','Finance Bot':'finance','Revenue Engine':'finance','Custom Systems':'custom','Customer Follow-Up':'industry','Jobs & Field Ops':'industry'};
 // The Speed-to-Lead pod is split across two functions: its call listener + SMS converter ARE the missed-call text-back (AI Voice & SMS),
 // while its instant responder + classifier work new leads (Lead Generation).
 const SUB_FN={'Inbound Call Listener':'voice','SMS Converter':'voice'};
@@ -1617,21 +2191,23 @@ function avatarThumb(look,hairColor){
   paintAvatar(c.getContext('2d'),0,0,CELL,look,hairColor);
   return c.toDataURL();
 }
-const OW=1000,OH=940;
-const OUTER={x:20,y:20,w:960,h:900};
-const CORRIDOR={x:60,y:440,w:880,h:60};
-const MIDY=470;
-const LOBBY={x:410,y:400,w:180,h:140};
+const OW=1290,OH=1020;
+const OUTER={x:20,y:20,w:1250,h:980};
+const CORRIDOR={x:60,y:460,w:1170,h:60};
+const MIDY=490;
+const LOBBY={x:555,y:420,w:180,h:140};
 const LOBBY_CX=LOBBY.x+LOBBY.w/2;
-const ROOM_DEFS=[ // 4 x 2 grid: doors at x=155/385/615/845, so the two middle doors sit clear of the lobby walls (x=410 and x=590)
- {rx:60,ry:40,rw:190,rh:360,side:'top'},
- {rx:290,ry:40,rw:190,rh:360,side:'top'},
- {rx:520,ry:40,rw:190,rh:360,side:'top'},
- {rx:750,ry:40,rw:190,rh:360,side:'top'},
- {rx:60,ry:540,rw:190,rh:360,side:'bottom'},
- {rx:290,ry:540,rw:190,rh:360,side:'bottom'},
- {rx:520,ry:540,rw:190,rh:360,side:'bottom'},
- {rx:750,ry:540,rw:190,rh:360,side:'bottom'},
+const ROOM_DEFS=[ // 5 x 2 grid: the two middle doors open straight onto the lobby
+ {rx:60,ry:40,rw:210,rh:420,side:'top'},
+ {rx:300,ry:40,rw:210,rh:420,side:'top'},
+ {rx:540,ry:40,rw:210,rh:420,side:'top'},
+ {rx:780,ry:40,rw:210,rh:420,side:'top'},
+ {rx:1020,ry:40,rw:210,rh:420,side:'top'},
+ {rx:60,ry:560,rw:210,rh:420,side:'bottom'},
+ {rx:300,ry:560,rw:210,rh:420,side:'bottom'},
+ {rx:540,ry:560,rw:210,rh:420,side:'bottom'},
+ {rx:780,ry:560,rw:210,rh:420,side:'bottom'},
+ {rx:1020,ry:560,rw:210,rh:420,side:'bottom'},
 ];
 function wrapLines(text,maxW,cw){
   const toks=[]; text.split(' ').forEach(w=>{ if(w.length*cw>maxW&&w.indexOf('-')>0){ w.match(/[^-]+-?/g).forEach((p,i)=>toks.push({t:p,glue:i>0})); } else toks.push({t:w,glue:false}); }); // long hyphenated names break after the hyphen
@@ -1672,7 +2248,7 @@ const ROOMS=tasks.map((t,i)=>{
   r.doorX=r.x+r.w/2;
   r.doorY=r.side==='top'?r.y+r.h:r.y;
   r.doorInY=r.side==='top'?r.y+r.h-30:r.y+30;
-  const n=r.sub.length,cols=n>4?3:(n>2?2:1),rows=Math.ceil(n/cols),headY=r.y+42,areaH=r.h-56;
+  const n=r.sub.length,cols=n>6?3:(n>2?2:1),rows=Math.ceil(n/cols),headY=r.y+42,areaH=r.h-56;
   const mx=r.w/(cols+1),my=areaH/(rows+1);
   r.deskColW=mx;
   r.desks=r.sub.map((s,i2)=>{
@@ -3022,7 +3598,7 @@ pEl('crmSampleBtn').addEventListener('click',()=>{ crmSt.status='sample'; crmSt.
 
 /* ===== Modules: the skill-tree modules from the homepage, each with its own page (sub-tab strip under the header) =====
    Text comes from index.html's capability list. Related-section buttons are navigation only; nothing here claims a module is switched on. */
-var MODS=[{"id": "cost", "n": "01", "name": "Dynamic Cost-Arbitrage Engine", "short": "Our system acts like a smart traffic controller for your AI tasks.", "desc": "Our system acts like a smart traffic controller for your AI tasks. It routes simple, everyday jobs to lightning-fast, cheap models and only wakes up the heavy, expensive models for complex analysis. This slashes your monthly AI bills by up to 70% while keeping system speeds blazing fast.", "beta": false, "tab": "", "tabName": ""}, {"id": "guard", "n": "02", "name": "Executive Guardrail Gateways", "short": "Safety first. Before the AI fires off a mass email campaign, alerts thousands of leads, or schedules a payment, the…", "desc": "Safety first. Before the AI fires off a mass email campaign, alerts thousands of leads, or schedules a payment, the system builds the draft entirely but pauses for your 1-click 'Executive Approval.' You maintain absolute control over everything the system does.", "beta": false, "tab": "settings", "tabName": "Settings"}, {"id": "tree", "n": "03", "name": "Interactive Operational Skill Tree", "short": "A live visual dashboard that shows you exactly what your AI system knows how to do right now, what it is currently…", "desc": "A live visual dashboard that shows you exactly what your AI system knows how to do right now, what it is currently learning, and what advanced skills will unlock next as your business scales month-over-month.", "beta": false, "tab": "ops", "tabName": "Operations"}, {"id": "score", "n": "04", "name": "Autonomous Lead Scoring", "short": "The AI immediately reads every incoming lead's profile, intent, and background data, sorting the hot buyers from the…", "desc": "The AI immediately reads every incoming lead's profile, intent, and background data, sorting the hot buyers from the window shoppers so your sales team only calls people who are ready to close.", "beta": false, "tab": "leads", "tabName": "Lead Generation"}, {"id": "map", "n": "05", "name": "CRM Data Mapping", "short": "No more messy data or manual entries. The system automatically reads, organizes, and updates your entire customer…", "desc": "No more messy data or manual entries. The system automatically reads, organizes, and updates your entire customer database across all your apps in real-time, keeping your pipeline perfectly clean.", "beta": false, "tab": "crm", "tabName": "CRM"}, {"id": "agents", "n": "06", "name": "Multi-Agent Collaboration", "short": "Think of this as an army of specialized digital employees.", "desc": "Think of this as an army of specialized digital employees. A lead-capture AI talks seamlessly to a scheduling AI, which passes info to a data-enrichment AI—all working together behind the scenes to close deals.", "beta": false, "tab": "overview", "tabName": "Your bot team"}, {"id": "api", "n": "07", "name": "Legacy API Hooking", "short": "We don't force you to change how you work.", "desc": "We don't force you to change how you work. Our system seamlessly hooks into your old, existing tools and legacy software, breathing new life into your current tech stack without a costly 'rip-and-replace.'", "beta": false, "tab": "", "tabName": ""}, {"id": "nurture", "n": "08", "name": "Instant Auto-Nurture", "short": "The second a customer reaches out—day or night—the system instantly responds with hyper-personalized answers, keeping…", "desc": "The second a customer reaches out—day or night—the system instantly responds with hyper-personalized answers, keeping your prospects warm and moving them down the sales funnel on autopilot.", "beta": false, "tab": "voice", "tabName": "AI Voice & SMS"}, {"id": "enrich", "n": "09", "name": "Real-Time Pipeline Enrichment", "short": "As soon as a new contact drops into your pipeline, the AI scrapes public records, corporate data, and social metrics to…", "desc": "As soon as a new contact drops into your pipeline, the AI scrapes public records, corporate data, and social metrics to instantly give your team a full dossier on who the buyer is before you even speak to them.", "beta": false, "tab": "leads", "tabName": "Lead Generation"}, {"id": "intake", "n": "10", "name": "Document Intake & Extraction", "short": "Erase manual data entry. Upload complex contracts, invoices, tax forms, or spreadsheets, and the system instantly pulls…", "desc": "Erase manual data entry. Upload complex contracts, invoices, tax forms, or spreadsheets, and the system instantly pulls out the exact figures, key terms, and summaries you need in seconds.", "beta": false, "tab": "", "tabName": ""}, {"id": "custom", "n": "11", "name": "Custom Systems & Integrations", "short": "Your business is unique. This is our blank-canvas node where we build bespoke, highly intricate tools engineered entirely…", "desc": "Your business is unique. This is our blank-canvas node where we build bespoke, highly intricate tools engineered entirely around your company's proprietary operational workflows.", "beta": false, "tab": "", "tabName": ""}, {"id": "finance", "n": "12", "name": "Finance AI Engine", "short": "Your books get a tireless analyst on staff. The system reads live revenue and expense data to forecast cash flow weeks…", "desc": "Your books get a tireless analyst on staff. The system reads live revenue and expense data to forecast cash flow weeks ahead, recognizes revenue automatically as it's earned, and keeps the ledger reconciled in real time — so you see a cash crunch coming before it hits, not after.", "beta": false, "tab": "finance", "tabName": "Finance"}, {"id": "pm", "n": "13", "name": "Project Management AI", "short": "Every project gets a running scoreboard. The system tracks true profitability per project as costs and hours roll in…", "desc": "Every project gets a running scoreboard. The system tracks true profitability per project as costs and hours roll in, automates routine task handoffs, and flags when a team member is overloaded — catching a project that's bleeding margin while there's still time to fix it.", "beta": true, "tab": "ops", "tabName": "Operations"}, {"id": "reporting", "n": "14", "name": "Custom Reporting & Forecasting", "short": "Skip the spreadsheet marathon. Build any custom report straight from live data in minutes, hand execs a KPI dashboard…", "desc": "Skip the spreadsheet marathon. Build any custom report straight from live data in minutes, hand execs a KPI dashboard that updates itself, and run automated scenario models before you commit budget — no analyst required to pull the numbers first.", "beta": false, "tab": "finance", "tabName": "Finance"}, {"id": "assets", "n": "15", "name": "Automated Asset & Revenue Engine", "short": "Fixed assets stop falling through the cracks.", "desc": "Fixed assets stop falling through the cracks. The system auto-tracks every asset from purchase through depreciation and keeps compliance reporting audit-ready year-round, so year-end doesn't turn into a scramble to reconstruct twelve months of paperwork.", "beta": false, "tab": "finance", "tabName": "Finance"}];
+var MODS=[{"id": "cost", "n": "01", "name": "Dynamic Cost-Arbitrage Engine", "short": "Our system acts like a smart traffic controller for your AI tasks.", "desc": "Our system acts like a smart traffic controller for your AI tasks. It routes simple, everyday jobs to lightning-fast, cheap models and only wakes up the heavy, expensive models for complex analysis. This slashes your monthly AI bills by up to 70% while keeping system speeds blazing fast.", "beta": false, "tab": "", "tabName": ""}, {"id": "guard", "n": "02", "name": "Executive Guardrail Gateways", "short": "Safety first. Before the AI fires off a mass email campaign, alerts thousands of leads, or schedules a payment, the…", "desc": "Safety first. Before the AI fires off a mass email campaign, alerts thousands of leads, or schedules a payment, the system builds the draft entirely but pauses for your 1-click 'Executive Approval.' You maintain absolute control over everything the system does.", "beta": false, "tab": "settings", "tabName": "Settings"}, {"id": "tree", "n": "03", "name": "Interactive Operational Skill Tree", "short": "A live visual dashboard that shows you exactly what your AI system knows how to do right now, what it is currently…", "desc": "A live visual dashboard that shows you exactly what your AI system knows how to do right now, what it is currently learning, and what advanced skills will unlock next as your business scales month-over-month.", "beta": false, "tab": "ops", "tabName": "Operations"}, {"id": "score", "n": "04", "name": "Autonomous Lead Scoring", "short": "The AI immediately reads every incoming lead's profile, intent, and background data, sorting the hot buyers from the…", "desc": "The AI immediately reads every incoming lead's profile, intent, and background data, sorting the hot buyers from the window shoppers so your sales team only calls people who are ready to close.", "beta": false, "tab": "leads", "tabName": "Lead Generation"}, {"id": "map", "n": "05", "name": "CRM Data Mapping", "short": "No more messy data or manual entries. The system automatically reads, organizes, and updates your entire customer…", "desc": "No more messy data or manual entries. The system automatically reads, organizes, and updates your entire customer database across all your apps in real-time, keeping your pipeline perfectly clean.", "beta": false, "tab": "crm", "tabName": "CRM"}, {"id": "agents", "n": "06", "name": "Multi-Agent Collaboration", "short": "Think of this as an army of specialized digital employees.", "desc": "Think of this as an army of specialized digital employees. A lead-capture AI talks seamlessly to a scheduling AI, which passes info to a data-enrichment AI—all working together behind the scenes to close deals.", "beta": false, "tab": "overview", "tabName": "Your bot team"}, {"id": "api", "n": "07", "name": "Legacy API Hooking", "short": "We don't force you to change how you work.", "desc": "We don't force you to change how you work. Our system seamlessly hooks into your old, existing tools and legacy software, breathing new life into your current tech stack without a costly 'rip-and-replace.'", "beta": false, "tab": "", "tabName": ""}, {"id": "nurture", "n": "08", "name": "Instant Auto-Nurture", "short": "The second a customer reaches out—day or night—the system instantly responds with hyper-personalized answers, keeping…", "desc": "The second a customer reaches out—day or night—the system instantly responds with hyper-personalized answers, keeping your prospects warm and moving them down the sales funnel on autopilot.", "beta": false, "tab": "voice", "tabName": "AI Voice & SMS"}, {"id": "enrich", "n": "09", "name": "Real-Time Pipeline Enrichment", "short": "As soon as a new contact drops into your pipeline, the AI scrapes public records, corporate data, and social metrics to…", "desc": "As soon as a new contact drops into your pipeline, the AI scrapes public records, corporate data, and social metrics to instantly give your team a full dossier on who the buyer is before you even speak to them.", "beta": false, "tab": "leads", "tabName": "Lead Generation"}, {"id": "intake", "n": "10", "name": "Document Intake & Extraction", "short": "Erase manual data entry. Upload complex contracts, invoices, tax forms, or spreadsheets, and the system instantly pulls…", "desc": "Erase manual data entry. Upload complex contracts, invoices, tax forms, or spreadsheets, and the system instantly pulls out the exact figures, key terms, and summaries you need in seconds.", "beta": false, "tab": "", "tabName": ""}, {"id": "custom", "n": "11", "name": "Custom Systems & Integrations", "short": "Your business is unique. This is our blank-canvas node where we build bespoke, highly intricate tools engineered entirely…", "desc": "Your business is unique. This is our blank-canvas node where we build bespoke, highly intricate tools engineered entirely around your company's proprietary operational workflows.", "beta": false, "tab": "", "tabName": ""}, {"id": "finance", "n": "12", "name": "Finance AI Engine", "short": "Your books get a tireless analyst on staff. The system reads live revenue and expense data to forecast cash flow weeks…", "desc": "Your books get a tireless analyst on staff. The system reads live revenue and expense data to forecast cash flow weeks ahead, recognizes revenue automatically as it's earned, and keeps the ledger reconciled in real time — so you see a cash crunch coming before it hits, not after.", "beta": false, "tab": "finance", "tabName": "Finance"}, {"id": "pm", "n": "13", "name": "Project Management AI", "short": "Every project gets a running scoreboard. The system tracks true profitability per project as costs and hours roll in…", "desc": "Every project gets a running scoreboard. The system tracks true profitability per project as costs and hours roll in, automates routine task handoffs, and flags when a team member is overloaded — catching a project that's bleeding margin while there's still time to fix it.", "beta": true, "tab": "ops", "tabName": "Operations"}, {"id": "reporting", "n": "14", "name": "Custom Reporting & Forecasting", "short": "Skip the spreadsheet marathon. Build any custom report straight from live data in minutes, hand execs a KPI dashboard…", "desc": "Skip the spreadsheet marathon. Build any custom report straight from live data in minutes, hand execs a KPI dashboard that updates itself, and run automated scenario models before you commit budget — no analyst required to pull the numbers first.", "beta": false, "tab": "finance", "tabName": "Finance"}, {"id": "assets", "n": "15", "name": "Automated Asset & Revenue Engine", "short": "Fixed assets stop falling through the cracks.", "desc": "Fixed assets stop falling through the cracks. The system auto-tracks every asset from purchase through depreciation and keeps compliance reporting audit-ready year-round, so year-end doesn't turn into a scramble to reconstruct twelve months of paperwork.", "beta": false, "tab": "finance", "tabName": "Finance"},{"id": "u01", "n": "16", "name": "New Lead Responder", "short": "Answers a new enquiry from your form, texts or email with one clear question, then hands the lead to your team.", "desc": "Answers a new enquiry from your form, texts or email with one clear question, then hands the lead to your team. It starts when a form, message or call comes in. Then it will: log the lead; send a first reply that asks one question; alert the person who follows up. Your team takes over as soon as the lead replies.", "beta": false, "tab": "leads", "tabName": "Lead Generation"}, {"id": "u02", "n": "17", "name": "Missed Call Follow-Up", "short": "Texts back the caller you could not pick up and puts the callback on your list.", "desc": "Texts back the caller you could not pick up and puts the callback on your list. It starts when a call goes unanswered. Then it will: log the missed call; text the caller back; put a callback task on your list. A person returns the call.", "beta": false, "tab": "voice", "tabName": "AI Voice & SMS"}, {"id": "u03", "n": "18", "name": "Appointment Confirmations", "short": "Asks tomorrow's customers to confirm and shows your desk exactly who still needs a call.", "desc": "Asks tomorrow's customers to confirm and shows your desk exactly who still needs a call. It starts when an appointment is coming up. Then it will: send a confirmation request; flag it for your desk until they answer; record the answer. Your desk calls anyone who does not confirm.", "beta": false, "tab": "scheduling", "tabName": "Scheduling"}, {"id": "u04", "n": "19", "name": "Open Slot Filler", "short": "When someone cancels, offers the slot down your waitlist until a person takes it.", "desc": "When someone cancels, offers the slot down your waitlist until a person takes it. It starts when someone cancels. Then it will: mark the slot open; offer it to the next person waiting; tell your desk who said yes. Your desk confirms the booking.", "beta": false, "tab": "scheduling", "tabName": "Scheduling"}, {"id": "u05", "n": "20", "name": "Quote Follow-Up", "short": "Chases quotes that have gone quiet and hands any reply to your sales person.", "desc": "Chases quotes that have gone quiet and hands any reply to your sales person. It starts when a quote has had no answer. Then it will: check the quote is due for follow-up; send a short follow-up; hand a reply to your sales person. Your sales person handles questions and price.", "beta": false, "tab": "crm", "tabName": "CRM"}, {"id": "u06", "n": "21", "name": "Payment Reminders", "short": "Reminds customers about overdue invoices and stops when one is disputed.", "desc": "Reminds customers about overdue invoices and stops when one is disputed. It starts when an invoice passes its due date. Then it will: confirm it is overdue; send a polite reminder; tell you if they dispute it. You handle disputes and payment plans.", "beta": false, "tab": "finance", "tabName": "Finance"}, {"id": "u07", "n": "22", "name": "Document Collector", "short": "Asks for the forms and photos still missing, then tracks what arrives and what your team has checked.", "desc": "Asks for the forms and photos still missing, then tracks what arrives and what your team has checked. It starts when something is still missing. Then it will: check what is still missing; ask for it with an upload link; tell your team when it arrives. Your team checks what comes in.", "beta": false, "tab": "company", "tabName": "Company Tasks"}, {"id": "u08", "n": "23", "name": "Review Requests", "short": "Asks every finished job for an honest review and brings complaints straight to you.", "desc": "Asks every finished job for an honest review and brings complaints straight to you. It starts when a job is marked complete. Then it will: log the finished job; ask for an honest review; send any complaint to you. You answer complaints personally.", "beta": false, "tab": "growth", "tabName": "Growth"}, {"id": "u09", "n": "24", "name": "Customer Win-Back", "short": "Finds customers who have gone quiet, using the gap you choose, and invites them back.", "desc": "Finds customers who have gone quiet, using the gap you choose, and invites them back. It starts when a customer has gone quiet. Then it will: check they are due; send a friendly check-in; create a task if they answer. Your team books the visit.", "beta": false, "tab": "growth", "tabName": "Growth"}, {"id": "u10", "n": "25", "name": "Order and Job Status Updates", "short": "Turns a status change into a customer update, so they do not have to call and ask.", "desc": "Turns a status change into a customer update, so they do not have to call and ask. It starts when a date or status changes. Then it will: record the change; send the customer the update; flag it for your team. Your team confirms any new promised date.", "beta": false, "tab": "ops", "tabName": "Operations"}, {"id": "u11", "n": "26", "name": "Change and Approval Sign-Off", "short": "Holds extra work until the customer approves the new price in writing.", "desc": "Holds extra work until the customer approves the new price in writing. It starts when the scope or price changes. Then it will: compare the change with what was agreed; ask the customer to approve in writing; hold the extra work until they do. Nothing extra starts without a recorded yes.", "beta": false, "tab": "company", "tabName": "Company Tasks"}, {"id": "u12", "n": "27", "name": "Renewal and Deadline Reminders", "short": "Watches permits, policies and plans and warns you before they lapse.", "desc": "Watches permits, policies and plans and warns you before they lapse. It starts when a date is close. Then it will: log the date; send a reminder with the next step; alert your team. Your team handles renewals and exceptions.", "beta": false, "tab": "ops", "tabName": "Operations"}, {"id": "u13", "n": "28", "name": "Turnover Rescue", "short": "Asks your cleaner to confirm each turnover, notices when a clean does not start, and brings in the backup before the next guest arrives.", "desc": "Asks your cleaner to confirm each turnover, notices when a clean does not start, and brings in the backup before the next guest arrives. It starts when a guest checks out. Then it will: ask the first cleaner by text; notice when the clean does not start; ask the backup cleaner and tell you. You decide who covers and can step in at any time.", "beta": false, "tab": "scheduling", "tabName": "Scheduling"}];
 (function buildModSubnav(){
   const nav=pEl('portalSubnav'),all=pipelineNode('button','p-link p-sub','All modules'); all.type='button'; all.dataset.tab='modules'; nav.appendChild(all);
   MODS.forEach(m=>{
@@ -3112,6 +3688,7 @@ var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:
     }
 
     var VIZ = {};
+    Object.keys(window.NSUniDemos || {}).filter(function(id){ return /^u\d+$/.test(id); }).forEach(function(id){ VIZ["cap-" + id] = window.NSUniDemos[id]; });
 
     /* 01 Dynamic Cost-Arbitrage Engine: tasks are routed to the cheapest model that can do the job; live spend graph */
     VIZ['cap-cost'] = function(host, U){
@@ -3187,25 +3764,36 @@ var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:
     /* 03 Interactive Operational Skill Tree */
     VIZ['cap-tree'] = function(host, U){
       var N = [
-        { id: 'core', x: 34, y: 100, l: 'AI Core', ic: '✦', s: 'known', d: 'The engine that every skill plugs into.' },
-        { id: 'calls', x: 128, y: 40, l: 'Answer calls', ic: '☎', s: 'known', p: 'core', d: 'Picks up 24/7, understands the request, never puts anyone on hold.' },
-        { id: 'book', x: 128, y: 100, l: 'Book visits', ic: '▦', s: 'known', p: 'core', d: 'Reads your calendar, books and confirms in under 10 seconds.' },
-        { id: 'score', x: 128, y: 160, l: 'Score leads', ic: '★', s: 'known', p: 'core', d: 'Grades every lead by buying intent so the hottest rise to the top.' },
-        { id: 'nur', x: 232, y: 40, l: 'Nurture', ic: '✉', s: 'learn', p: 'calls', d: 'Learning now: personalised follow-ups that keep prospects warm.' },
-        { id: 'up', x: 232, y: 100, l: 'Upsell', ic: '↑', s: 'lock', p: 'book', d: 'Unlocks next: spots the moment a customer is ready for a bigger plan.' },
-        { id: 'fc', x: 232, y: 160, l: 'Forecast', ic: '↗', s: 'lock', p: 'score', d: 'Unlocks next: projects revenue weeks ahead from live pipeline data.' },
-        { id: 'multi', x: 336, y: 100, l: 'Multi-site', ic: '❖', s: 'lock', p: 'up', d: 'Unlocks as you scale: one engine running every location.' }
+      { id: 'core', x: 34, y: 150, l: 'AI Core', ic: '✦', s: 'known', d: 'The engine that every skill plugs into.' },
+      { id: 'calls', x: 140, y: 60, l: 'Answer calls', ic: '☎', s: 'known', p: 'core', d: 'Picks up 24/7, understands the request, never puts anyone on hold.' },
+      { id: 'book', x: 140, y: 150, l: 'Book visits', ic: '▦', s: 'known', p: 'core', d: 'Reads your calendar, books and confirms in under 10 seconds.' },
+      { id: 'score', x: 140, y: 240, l: 'Score leads', ic: '★', s: 'known', p: 'core', d: 'Grades every lead by buying intent so the hottest rise to the top.' },
+      { id: 'miss', x: 246, y: 30, l: 'Missed calls', ic: '✆', s: 'known', p: 'calls', d: 'Texts back anyone you could not answer and logs the call.' },
+      { id: 'nur', x: 246, y: 90, l: 'Nurture', ic: '✉', s: 'learn', p: 'calls', d: 'Learning now: personalised follow-ups that keep prospects warm.' },
+      { id: 'confirm', x: 246, y: 150, l: 'Confirm visits', ic: '✓', s: 'known', p: 'book', d: 'Learned: confirms appointments and fills the slot when someone cancels.' },
+      { id: 'quote', x: 246, y: 210, l: 'Quote chasing', ic: '$', s: 'known', p: 'score', d: 'Learned: follows up on quotes that have gone quiet and hands you any reply.' },
+      { id: 'fc', x: 246, y: 270, l: 'Forecast', ic: '↗', s: 'lock', p: 'score', d: 'Unlocks next: projects revenue weeks ahead from live pipeline data.' },
+      { id: 'review', x: 352, y: 30, l: 'Reviews', ic: '☆', s: 'lock', p: 'nur', d: 'Unlocks next: asks every finished job for an honest review and flags complaints.' },
+      { id: 'win', x: 352, y: 90, l: 'Win-back', ic: '↺', s: 'lock', p: 'nur', d: 'Unlocks next: invites customers who went quiet to come back.' },
+      { id: 'up', x: 352, y: 150, l: 'Upsell', ic: '↑', s: 'lock', p: 'confirm', d: 'Unlocks next: spots the moment a customer is ready for a bigger plan.' },
+      { id: 'pay', x: 352, y: 210, l: 'Payments', ic: '¤', s: 'lock', p: 'quote', d: 'Unlocks next: reminds customers about overdue invoices and stops when one is disputed.' },
+      { id: 'deadline', x: 352, y: 270, l: 'Deadlines', ic: '◷', s: 'lock', p: 'fc', d: 'Unlocks next: warns you before permits, policies and plans lapse.' },
+      { id: 'status', x: 458, y: 30, l: 'Job updates', ic: '▤', s: 'lock', p: 'review', d: 'Unlocks as you scale: tells customers about each status change so they stop calling.' },
+      { id: 'docs', x: 458, y: 90, l: 'Documents', ic: '▣', s: 'lock', p: 'win', d: 'Unlocks as you scale: collects forms and photos and tracks what is still missing.' },
+      { id: 'change', x: 458, y: 150, l: 'Approvals', ic: '✎', s: 'lock', p: 'up', d: 'Unlocks as you scale: holds extra work until the customer approves the price in writing.' },
+      { id: 'turn', x: 458, y: 210, l: 'Turnovers', ic: '⌂', s: 'lock', p: 'pay', d: 'Unlocks as you scale: covers a cleaner no-show before the next guest arrives.' },
+      { id: 'multi', x: 458, y: 270, l: 'Multi-site', ic: '❖', s: 'lock', p: 'deadline', d: 'Unlocks as you scale: one engine running every location.' }
       ], byId = {};
       N.forEach(function(n){ byId[n.id] = n; });
       var edges = N.filter(function(n){ return n.p; }).map(function(n){ var a = byId[n.p]; return '<path class="ed" data-to="' + n.id + '" d="M' + (a.x + 15) + ',' + a.y + ' C' + (a.x + 50) + ',' + a.y + ' ' + (n.x - 50) + ',' + n.y + ' ' + (n.x - 15) + ',' + n.y + '"/>'; }).join('');
       var nodes = N.map(function(n){ return '<g class="vt-n ' + n.s + '" data-id="' + n.id + '" transform="translate(' + n.x + ' ' + n.y + ')" tabindex="0" role="button" aria-label="' + n.l + '"><circle class="rg" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/><circle class="b" r="15"/><text class="ic">' + n.ic + '</text><text class="lb" y="30">' + n.l + '</text></g>'; }).join('');
-      host.innerHTML = '<div class="cv-top"><span class="cv-live">Skills, live</span><span>Tap a node</span></div><svg class="vt-svg" viewBox="0 0 370 196" aria-hidden="false">' + edges + nodes + '</svg><div class="vt-tip" aria-live="polite"><b>AI Core</b> &middot; The engine that every skill plugs into.</div>' +
+      host.innerHTML = '<div class="cv-top"><span class="cv-live">Skills, live</span><span>Learning new skills</span></div><svg class="vt-svg" viewBox="0 0 492 312" aria-hidden="false">' + edges + nodes + '</svg><div class="vt-tip" aria-live="polite"><b>AI Core</b> &middot; The engine that every skill plugs into.</div>' +
         '<div class="vt-leg"><span class="k"><i></i>Knows now</span><span class="l"><i></i>Learning</span><span class="n"><i></i>Unlocks next</span></div>';
       var tip = q1(host, '.vt-tip');
       function el(id){ return q1(host, '.vt-n[data-id=' + id + ']'); }
       function say(id){ var n = byId[id], st = el(id).classList.contains('known') ? 'Knows this now' : el(id).classList.contains('learn') ? 'Learning' : 'Locked'; tip.innerHTML = '<b>' + n.l + '</b> &middot; ' + st + '. ' + n.d.replace(/^(Learning now|Unlocks next|Unlocks as you scale): ?/, ''); }
       qa2(host, '.vt-n').forEach(function(g){ var id = g.getAttribute('data-id'); g.addEventListener('click', function(){ say(id); }); g.addEventListener('focus', function(){ say(id); }); g.addEventListener('mouseenter', function(){ say(id); }); });
-      var order = ['nur', 'up', 'fc', 'multi'], idx = 0;
+      var order = ['nur', 'review', 'win', 'pay', 'up', 'change', 'status', 'docs', 'deadline', 'fc', 'turn', 'multi'], idx = 0;
       function setState(id, s){ var g = el(id); g.classList.remove('known', 'learn', 'lock'); g.classList.add(s); }
       function learn(){
         if(idx >= order.length){ U.later(2400, function(){ order.forEach(function(id){ setState(id, 'lock'); var e = q1(host, '.ed[data-to=' + id + ']'); if(e) e.classList.remove('lit'); q1(el(id), '.rg').style.strokeDashoffset = '119.4'; }); setState('nur', 'learn'); idx = 0; learn(); }); return; }
@@ -3494,15 +4082,18 @@ function lsSet(k, v){ try{ localStorage.setItem(NS + k, JSON.stringify(v)); }cat
 function fnv(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
 
+/* industry agent avatars */
+var AV_U = {"u01": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDRhZjM3IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZDRhZjM3Ij5OTDwvdGV4dD48L3N2Zz4=", "u02": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWFhMGZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNWFhMGZmIj5NQzwvdGV4dD48L3N2Zz4=", "u03": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTJkMjhjIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNTJkMjhjIj5BQzwvdGV4dD48L3N2Zz4=", "u04": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBiMjRhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjBiMjRhIj5PUzwvdGV4dD48L3N2Zz4=", "u05": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzU4Y2ZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYzU4Y2ZmIj5RRjwvdGV4dD48L3N2Zz4=", "u06": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YjgyIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmY4YjgyIj5QUjwvdGV4dD48L3N2Zz4=", "u07": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGZkMWM1IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNGZkMWM1Ij5EQzwvdGV4dD48L3N2Zz4=", "u08": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJkNDc5IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjJkNDc5Ij5SUjwvdGV4dD48L3N2Zz4=", "u09": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGNjMGZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOGNjMGZmIj5DVzwvdGV4dD48L3N2Zz4=", "u10": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlNmFkIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN2ZlNmFkIj5PQTwvdGV4dD48L3N2Zz4=", "u11": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMzZiIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZiMzZiIj5DQTwvdGV4dD48L3N2Zz4=", "u12": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTI5YmZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZTI5YmZmIj5SQTwvdGV4dD48L3N2Zz4=", "u13": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMDEyMWIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWZiNGZmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOWZiNGZmIj5UUjwvdGV4dD48L3N2Zz4="};
+Object.keys(AV_U).forEach(function(k){ AV[k] = AV_U[k]; });
 var P = {
   concierge:{ n:"Concierge Bot", r:"Answers & books", a:1 }, listener:{ n:"Inbound Call Listener", r:"Voice intake", a:1 },
   sms:{ n:"SMS Converter", r:"Text conversations", a:1 }, enrich:{ n:"Data Enrichment Bot", r:"Lead research", a:1 },
   finance:{ n:"Finance Bot", r:"Forecasts & ledgers", a:1 }, revenue:{ n:"Revenue Engine", r:"Win-back & revenue", a:1 },
-  publisher:{ n:"Multi-Platform Publisher", r:"Social publishing", a:1 }, guard:{ n:"Guardrail Gateway", r:"Approvals & limits", a:1 },
+  publisher:{ n:"Multi-Platform Publisher", r:"Social publishing", a:1 }, guard:{ n:"Guardrail Gateway", r:"Approvals & limits", a:1 }, u01:{ n:"New Lead Responder", r:"Answers a new enquiry from your form, texts or", a:1 }, u02:{ n:"Missed Call Follow-Up", r:"Texts back the caller you could not pick up an", a:1 }, u03:{ n:"Appointment Confirmations", r:"Asks tomorrow's customers to confirm and shows", a:1 }, u04:{ n:"Open Slot Filler", r:"When someone cancels, offers the slot down you", a:1 }, u05:{ n:"Quote Follow-Up", r:"Chases quotes that have gone quiet and hands a", a:1 }, u06:{ n:"Payment Reminders", r:"Reminds customers about overdue invoices and s", a:1 }, u07:{ n:"Document Collector", r:"Asks for the forms and photos still missing, t", a:1 }, u08:{ n:"Review Requests", r:"Asks every finished job for an honest review a", a:1 }, u09:{ n:"Customer Win-Back", r:"Finds customers who have gone quiet, using the", a:1 }, u10:{ n:"Order and Job Status Updates", r:"Turns a status change into a customer update, ", a:1 }, u11:{ n:"Change and Approval Sign-Off", r:"Holds extra work until the customer approves t", a:1 }, u12:{ n:"Renewal and Deadline Reminders", r:"Watches permits, policies and plans and warns ", a:1 }, u13:{ n:"Turnover Rescue", r:"Asks your cleaner to confirm each turnover, no", a:1 },
   maya:{ n:"Maya", r:"Operations lead" }, devon:{ n:"Devon", r:"Integrations" }, priya:{ n:"Priya", r:"Customer success" },
   marcus:{ n:"Marcus", r:"Project manager" }, elena:{ n:"Elena", r:"Finance & admin" }, you:{ n:"You", r:"Owner" }
 };
-var BOTS = ["concierge","listener","sms","enrich","finance","revenue","publisher","guard"];
+var BOTS = ["concierge","listener","sms","enrich","finance","revenue","publisher","guard","u01","u02","u03","u04","u05","u06","u07","u08","u09","u10","u11","u12","u13"];
 var COLS = [ { n:"To-Do", c:"#8a8fa3" }, { n:"In Progress", c:"#5aa0ff" }, { n:"In Review", c:"#F2D479" }, { n:"Complete", c:"#52d28c" } ];
 var VIEW = {
   company:{ t:"Company Tasks", h:"Drag cards between columns, or click one to advance it", v:"vwBoard" },
@@ -3530,7 +4121,7 @@ function can(res, act){ if(S.view === "owner") return true; var m = (S.roles && 
 function actor(){ if(portalMode === "sample") return "Sample preview"; return S.view !== "owner" ? "Preview: " + roleName(S.view) : "Owner"; }
 
 function demoTasks(){
-  var d = [["Dynamic Cost-Arbitrage Engine","finance",1,"urgent"],["Executive Guardrail Gateways","guard",2,"urgent"],["Interactive Operational Skill Tree","maya",0],["Autonomous Lead Scoring","listener",1],["CRM Data Mapping","enrich",0],["Multi-Agent Collaboration","concierge",1],["Legacy API Hooking","devon",0,"high"],["Instant Auto-Nurture","sms",3],["Real-Time Pipeline Enrichment","enrich",2],["Document Intake & Extraction","elena",0],["Custom Systems & Integrations","priya",1],["Finance AI Engine","finance",2,"urgent"],["Project Management AI","marcus",0],["Custom Reporting & Forecasting","publisher",3],["Automated Asset & Revenue Engine","revenue",1,"high"],["New Lead Responder","listener",1],["Missed Call Follow-Up","listener",0],["Appointment Confirmations","concierge",2],["Open Slot Filler","sms",1],["Quote Follow-Up","revenue",1],["Payment Reminders","finance",2],["Document Collector","enrich",0],["Review Requests","publisher",3],["Customer Win-Back","revenue",0],["Order and Job Status Updates","sms",1],["Change and Approval Sign-Off","guard",2],["Renewal and Deadline Reminders","concierge",3]];
+  var d = [["Dynamic Cost-Arbitrage Engine","finance",1,"urgent"],["Executive Guardrail Gateways","guard",2,"urgent"],["Interactive Operational Skill Tree","maya",0],["Autonomous Lead Scoring","listener",1],["CRM Data Mapping","enrich",0],["Multi-Agent Collaboration","concierge",1],["Legacy API Hooking","devon",0,"high"],["Instant Auto-Nurture","sms",3],["Real-Time Pipeline Enrichment","enrich",2],["Document Intake & Extraction","elena",0],["Custom Systems & Integrations","priya",1],["Finance AI Engine","finance",2,"urgent"],["Project Management AI","marcus",0],["Custom Reporting & Forecasting","publisher",3],["Automated Asset & Revenue Engine","revenue",1,"high"],["New Lead Responder","u01",1],["Missed Call Follow-Up","u02",0],["Appointment Confirmations","u03",2],["Open Slot Filler","u04",1],["Quote Follow-Up","u05",1],["Payment Reminders","u06",2],["Document Collector","u07",0],["Review Requests","u08",3],["Customer Win-Back","u09",0],["Order and Job Status Updates","u10",1],["Change and Approval Sign-Off","u11",2],["Renewal and Deadline Reminders","u12",3],["Turnover Rescue","u13",1]];
   return d.map(function(x, i){ return { id:"d" + (i + 1), t:x[0], o:x[1], c:x[2], u:x[3] || "", seq:i + 1 }; });
 }
 function demoAppts(){
@@ -3925,28 +4516,40 @@ function computeForecast(){
   function exp(H, m){ var f = 1 - Math.exp(-H / cyc), sum = 0; rows.forEach(function(r){ if(r.kind === "open") sum += r.n * Math.min(0.97, r.p * m); }); return sum * f * val; }
   return { val:val, cyc:cyc, tgt:tgt, rows:rows, wonN:wonN, booked:wonN * val, weighted:W * val, commit:Wc * val, best:Wb * val, exp:exp, cover:tgt ? (W * val) / tgt : null };
 }
-function chartSvg(f){
+function niceMax(v){ var e = Math.pow(10, Math.floor(Math.log(Math.max(v, 1)) / Math.LN10)), m = v / e, n = m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10; return n * e; }
+function usdK(v){ return v >= 1e6 ? "$" + (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : "$" + Math.round(v); }
+function chartSvg(f, W){
   var Hs = [30, 60, 90], data = Hs.map(function(h){ return { h:h, lo:f.exp(h, 0.6), mid:f.exp(h, 1), hi:f.exp(h, 1.3) }; });
-  var max = Math.max.apply(null, data.map(function(d){ return d.hi; }).concat([1])), W = 560, H = 230, pl = 14, pb = 34, pt = 22, bw = 92, gap = (W - pl * 2 - bw * 3) / 2, ph = H - pb - pt;
+  W = Math.max(300, W || 560); var H = 300, pl = 56, pr = 12, pt = 34, pb = 44, pw = W - pl - pr, ph = H - pt - pb;
+  var max = niceMax(Math.max.apply(null, data.map(function(d){ return d.hi; }).concat([1])) * 1.05), ticks = 4;
   function y(v){ return pt + ph * (1 - v / max); }
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Projected revenue by horizon with a best-to-worst range"><line x1="' + pl + '" x2="' + (W - pl) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="rgba(255,255,255,.12)"/>';
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Expected new revenue over 30, 60 and 90 days with a worst-to-best range">';
+  s += '<defs><linearGradient id="lwG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2D479"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs>';
+  for(var t = 0; t <= ticks; t++){ var v = max * t / ticks, yy = y(v); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="rgba(255,255,255,' + (t ? '.08' : '.28') + ')"/><text class="ax" x="' + (pl - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + usdK(v) + '</text>'; }
+  var slot = pw / 3, bw = Math.min(104, slot * 0.5);
   data.forEach(function(d, i){
-    var x = pl + i * (bw + gap), cx = x + bw / 2;
-    s += '<rect x="' + x + '" y="' + y(d.mid) + '" width="' + bw + '" height="' + Math.max(1, H - pb - y(d.mid)) + '" rx="7" fill="url(#lwG)" style="filter:drop-shadow(0 0 10px rgba(212,175,55,.35))"/>';
-    s += '<line x1="' + cx + '" x2="' + cx + '" y1="' + y(d.hi) + '" y2="' + y(d.lo) + '" stroke="#F2D479" stroke-width="2"/><line x1="' + (cx - 10) + '" x2="' + (cx + 10) + '" y1="' + y(d.hi) + '" y2="' + y(d.hi) + '" stroke="#F2D479" stroke-width="2"/><line x1="' + (cx - 10) + '" x2="' + (cx + 10) + '" y1="' + y(d.lo) + '" y2="' + y(d.lo) + '" stroke="#F2D479" stroke-width="2"/>';
-    s += '<text class="v" x="' + cx + '" y="' + (Math.max(12, y(d.hi) - 7)) + '" text-anchor="middle">' + usd(d.mid) + '</text><text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle">' + d.h + ' days</text>';
+    var cx = pl + slot * i + slot / 2, x = cx - bw / 2, top = y(d.mid);
+    s += '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + Math.max(2, H - pb - top) + '" rx="8" fill="url(#lwG)"/>';
+    s += '<rect x="' + (cx - 5) + '" y="' + y(d.hi) + '" width="10" height="' + Math.max(2, y(d.lo) - y(d.hi)) + '" rx="5" fill="rgba(255,255,255,.22)" stroke="#fbf4dc" stroke-width="1.5"/>';
+    s += '<text class="v" x="' + cx + '" y="' + Math.max(16, y(d.hi) - 10) + '" text-anchor="middle">' + usdK(d.mid) + '</text>';
+    s += '<text class="ax" x="' + cx + '" y="' + (H - 16) + '" text-anchor="middle">' + d.h + ' days</text>';
   });
-  return s + '<defs><linearGradient id="lwG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2D479"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient></defs></svg>';
+  return s + '</svg>';
+}
+function stageBars(f){
+  var rows = f.rows.filter(function(r){ return r.kind !== "lost"; }), max = Math.max.apply(null, rows.map(function(r){ return r.n * r.p * f.val; }).concat([1]));
+  if(!rows.length) return "";
+  return '<div class="lw-sb">' + rows.map(function(r){ var v = r.n * r.p * f.val, w = Math.max(2, Math.round(v / max * 100)); return '<div class="lw-sr"><div class="lw-sn">' + esc(r.name) + '</div><div class="lw-st"><i class="' + (r.kind === "won" ? "won" : "") + '" style="width:' + w + '%"></i></div><div class="lw-sv"><b>' + usdK(v) + '</b><small>' + r.n + ' lead' + (r.n === 1 ? "" : "s") + ' &middot; ' + Math.round(r.p * 100) + '%</small></div></div>'; }).join("") + '</div>';
 }
 function renderForecast(){
   var root = $("vwForecast"); if(!root) return;
   var f = computeForecast(), edit = can("finance", "e"), dis = edit ? "" : " disabled";
   var has = f.rows.some(function(r){ return r.n > 0; });
   var h = '<div class="lw-stack"><article class="p-card"><div class="lw-h"><h3>Revenue forecast</h3><span class="lw-tag">Weighted pipeline</span>' + (portalMode === "sample" ? '<span class="lw-tag">Sample data</span>' : "") + '</div>' +
-    '<p class="lw-note" style="margin-top:0">Each open stage is counted at its win probability, then spread over time by your average sales cycle. The bars show the expected amount; the whisker shows a worst-to-best range (0.6x to 1.3x of your probabilities). This is the same weighted-pipeline method HubSpot and Salesforce use as their baseline. It is not machine learning, and it is only as good as the probabilities below.</p>';
+    '<p class="lw-note" style="margin-top:0">Each open stage is counted at its win probability, then spread over time by your average sales cycle. The bars show the expected amount; the capsule marks a worst-to-best range (0.6x to 1.3x of your probabilities). This is the same weighted-pipeline method HubSpot and Salesforce use as their baseline. It is not machine learning, and it is only as good as the probabilities below.</p>';
   if(!has) h += '<p class="lw-warn" style="margin-top:12px"><b>No pipeline yet.</b> The forecast fills in as your bots add leads to your stages.</p>';
   h += '<div class="lw-kpis"><div class="lw-kpi"><b>' + usd(f.booked) + '</b><small>Already won (' + f.wonN + ' deals)</small></div><div class="lw-kpi"><b>' + usd(f.commit) + '</b><small>Commit (stages at 60%+)</small></div><div class="lw-kpi"><b>' + usd(f.best) + '</b><small>Best case (stages at 35%+)</small></div><div class="lw-kpi"><b>' + usd(f.weighted) + '</b><small>Weighted pipeline</small></div><div class="lw-kpi"><b>' + (f.cover == null ? "n/a" : f.cover.toFixed(1) + "x") + '</b><small>Coverage of ' + usd(f.tgt) + ' target</small></div></div>' +
-    '<div class="lw-chart">' + chartSvg(f) + '</div></article>' +
+    '<h4 class="lw-ch">Expected new revenue</h4><div class="lw-chart">' + chartSvg(f, Math.min(820, (root.clientWidth || 640) - 60)) + '</div><p class="lw-note" style="margin-top:4px">Gold bar = expected amount. The pale capsule marks the worst-to-best range.</p>' + (has ? '<h4 class="lw-ch" style="margin-top:22px">Weighted value by stage</h4>' + stageBars(f) : '') + '</article>' +
     '<article class="p-card"><div class="lw-h"><h3>Assumptions</h3></div><div class="lw-row"><div class="lw-f"><label for="lwfV">Average deal value ($)</label><input class="lw-in" id="lwfV" type="number" min="0" step="10" value="' + f.val + '" data-fa="value"' + dis + '></div><div class="lw-f"><label for="lwfC">Sales cycle (days)</label><input class="lw-in" id="lwfC" type="number" min="1" max="365" step="1" value="' + f.cyc + '" data-fa="cycle"' + dis + '></div><div class="lw-f"><label for="lwfT">Monthly target ($)</label><input class="lw-in" id="lwfT" type="number" min="0" step="100" value="' + f.tgt + '" data-fa="target"' + dis + '></div></div>';
   if(f.rows.length){
     h += '<div class="lw-tw" style="margin-top:14px"><table class="lw-t"><thead><tr><th>Stage</th><th>Leads</th><th>Win probability</th><th>Weighted value</th></tr></thead><tbody>' +
@@ -3956,6 +4559,7 @@ function renderForecast(){
   root.innerHTML = h;
   var m = $("wsMeta"); if(m && portalTab === "forecast") m.textContent = usd(f.weighted) + " weighted";
 }
+var fcW = 0; window.addEventListener('resize', function(){ var r = $('vwForecast'); if(!r || portalTab !== 'forecast' || !r.clientWidth || Math.abs(r.clientWidth - fcW) < 24) return; fcW = r.clientWidth; renderForecast(); });
 function initForecastEvents(){
   $("vwForecast").addEventListener("change", function(e){
     var k = e.target.getAttribute && e.target.getAttribute("data-fa"); if(!k || !can("finance", "e")) return;
