@@ -21,6 +21,379 @@ button{font:inherit;font-size:14px;background:#11131c;color:inherit;border:1px s
 <body>
 <nav><a class="brand" href="index.html">NewSites</a><a class="cta" href="index.html#contact">Book a demo</a></nav>
 <main id="app"></main>
+<script>/* NewSites: one purpose-built preview per universal agent. Sample data only; nothing is sent. */
+(function (root) {
+  var CSS = [
+    '.ux{font-size:12.5px;line-height:1.45;color:rgba(244,236,210,.86);text-align:left;cursor:default}.ux *{box-sizing:border-box;min-width:0}',
+    '.ux-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,210,.58)}',
+    '.ux-body{min-height:262px}',
+    '.ux button{font:inherit;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.1);color:#F2D479;cursor:pointer}',
+    '.ux button:hover:not(:disabled){background:#F2D479;color:#14100a}.ux button:disabled{opacity:.35;cursor:default}',
+    '.ux button.g{border-color:rgba(82,210,140,.6);background:rgba(82,210,140,.13);color:#8de0ad}.ux button.r{border-color:rgba(229,72,60,.55);background:rgba(229,72,60,.1);color:#ff9a92}',
+    '.ux button.g:hover:not(:disabled){background:#52d28c;color:#06210f}.ux button.r:hover:not(:disabled){background:#e5483c;color:#fff}',
+    '.ux-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}',
+    '.ux-box{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:10px;padding:8px 10px}',
+    '.ux-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:9px;padding:7px 10px;margin-bottom:6px}',
+    '.ux-row b,.ux-box b{color:#fbf4dc}.ux small{display:block;font-size:10.5px;color:rgba(244,236,210,.56)}',
+    '.ux .ok{color:#8de0ad}.ux .warn{color:#f0b24a}.ux .bad{color:#ff9a92}',
+    '.ux-row.ok{border-color:rgba(82,210,140,.55)}.ux-row.warn{border-color:rgba(240,178,74,.65)}.ux-row.bad{border-color:rgba(229,72,60,.6)}.ux-row.ok,.ux-row.warn,.ux-row.bad{color:inherit}',
+    '.ux-tag{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:right}',
+    '.ux-msg{max-width:86%;border-radius:13px;padding:8px 11px;margin:0 0 7px;animation:uxIn .35s ease both}.ux-msg.out{margin-left:auto;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.45);border-bottom-right-radius:3px}.ux-msg.in{background:rgba(255,255,255,.07);border-bottom-left-radius:3px}.ux-msg.draft{border-style:dashed;opacity:.85}',
+    '.ux-sys{text-align:center;font-size:10.5px;color:rgba(244,236,210,.6);margin:0 0 7px;animation:uxIn .35s ease both}',
+    '@keyframes uxIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}',
+    '.ux-phone{max-width:330px;margin:0 auto;border:1px solid rgba(244,236,210,.2);border-radius:22px;padding:12px;min-height:218px;background:#0b0d14}',
+    '.ux-ring{text-align:center;padding:34px 0}.ux-ring i{display:block;margin:0 auto 12px;width:56px;height:56px;border-radius:50%;background:#52d28c;animation:uxRing 1s ease-in-out infinite}@keyframes uxRing{50%{box-shadow:0 0 0 14px rgba(82,210,140,.12)}}',
+    '.ux-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}',
+    '.ux-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ux-col{border-radius:10px;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.12);padding:7px;min-height:176px}.ux-col>small{text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:800}',
+    '.ux-card{border:1px solid rgba(212,175,55,.35);background:#151824;border-radius:8px;padding:7px 8px;margin-bottom:6px;animation:uxIn .4s ease both}',
+    '.ux-meter{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0 10px}.ux-meter i{display:block;height:100%;background:#52d28c;transition:width .5s ease}',
+    '.ux input[type=range]{display:block;width:100%;margin:4px 0 10px;padding:0;border:0;background:transparent;accent-color:#d4af37}',
+    '.ux-steps{display:flex;margin:4px 0 14px}.ux-step{flex:1;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.04em;position:relative;color:rgba(244,236,210,.45)}.ux-step i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 5px;background:#1b1e2b;border:2px solid rgba(255,255,255,.2);position:relative;z-index:1}.ux-step+.ux-step:before{content:"";position:absolute;top:7px;right:50%;width:100%;height:2px;background:rgba(255,255,255,.12)}.ux-step.on{color:#F2D479}.ux-step.on i{background:#F2D479;border-color:#F2D479}.ux-step.on:before{background:#F2D479}.ux-step.late i{background:#f0b24a;border-color:#f0b24a}.ux-step.late{color:#f0b24a}',
+    '@media(max-width:520px){.ux-two,.ux-cols{grid-template-columns:minmax(0,1fr)}.ux-col{min-height:0}.ux-step{font-size:9px}}',
+    '@media(prefers-reduced-motion:reduce){.ux *{animation:none!important;transition:none!important}}'
+  ].join('');
+  function style() {
+    if (document.getElementById('ux-css')) return;
+    var s = document.createElement('style'); s.id = 'ux-css'; s.textContent = CSS; document.head.appendChild(s);
+  }
+
+  /* shared shell: init() returns fresh state, draw(s) returns markup, act(name, s, api) handles a click, play(s, api) is the opening sequence */
+  function demo(title, def) {
+    return function (host, U) {
+      style();
+      host.innerHTML = '<div class="ux"><div class="ux-top"><span>' + title + ' &middot; sample data, nothing is sent<\/span><button type="button" data-a="replay">Replay<\/button><\/div><div class="ux-body" aria-live="polite"><\/div><\/div>';
+      var body = host.querySelector('.ux-body'), s, token = 0;
+      var api = {
+        draw: function () {
+          var f = document.activeElement, key = f && body.contains(f) ? f.getAttribute('data-a') : null;
+          body.innerHTML = def.draw(s);
+          if (key) { var n = body.querySelector('[data-a="' + key + '"]'); if (n) n.focus({ preventScroll: true }); }
+        },
+        at: function (ms, fn) { var tk = token; U.T(ms, function () { if (tk === token) { fn(s); api.draw(); } }); },
+        cancel: function () { token++; }
+      };
+      function run() { token++; s = def.init(); api.draw(); if (def.play) def.play(s, api); }
+      host.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-a]') : null; if (!b || b.disabled || b.tagName === 'INPUT') return;
+        var a = b.getAttribute('data-a');
+        if (a === 'replay') { run(); return; }
+        api.cancel(); def.act(a, s, api); api.draw();
+      });
+      host.addEventListener('input', function (e) {
+        var a = e.target.getAttribute('data-a'); if (!a) return;
+        api.cancel(); def.act(a, s, api, +e.target.value);
+        var next = document.createElement('div'); next.innerHTML = def.draw(s);
+        var keep = body.firstElementChild;
+        keep.querySelector('b').textContent = next.firstElementChild.querySelector('b').textContent;
+        while (keep.nextSibling) body.removeChild(keep.nextSibling);
+        next.removeChild(next.firstElementChild);
+        while (next.firstChild) body.appendChild(next.firstChild);
+      });
+      run();
+    };
+  }
+  function btn(a, label, cls, off) { return '<button type="button" data-a="' + a + '" class="' + (cls || '') + '"' + (off ? ' disabled' : '') + '>' + label + '<\/button>'; }
+  function msg(dir, text) { return '<div class="ux-msg ' + dir + '">' + text + '<\/div>'; }
+  function sys(text, cls) { return '<div class="ux-sys ' + (cls || '') + '">' + text + '<\/div>'; }
+  function row(title, sub, tag, cls) { return '<div class="ux-row ' + (cls || '') + '"><div><b>' + title + '<\/b><small>' + sub + '<\/small><\/div><span class="ux-tag ' + (cls || '') + '">' + tag + '<\/span><\/div>'; }
+
+  var D = {};
+
+  /* 01 enquiries from different channels, one first reply with one question, then a person */
+  var CH = {
+    form: ['Web form', 'Alex Rivera', 'Need a quote for a repair.', 'Hi Alex, thanks for reaching out about a repair quote. What day works for a quick call?', 'Thursday morning'],
+    text: ['Text', 'Dana Cole', 'Do you do weekend installs?', 'Hi Dana, thanks for asking about a weekend install. Which weekend are you looking at?', 'The 19th'],
+    mail: ['Email', 'Sam Ortiz', 'Looking for monthly service.', 'Hi Sam, thanks for reaching out about monthly service. What is the best number to reach you?', '555-0190']
+  };
+  function lead(s, api, k) {
+    s.k = k; s.n = 1;
+    api.at(900, function (x) { x.n = 2; });
+  }
+  D.u01 = demo('Lead inbox', {
+    init: function () { return { k: 'form', n: 0 }; },
+    play: function (s, api) { lead(s, api, 'form'); },
+    act: function (a, s, api) {
+      if (a === 'send') { s.n = 3; api.at(1100, function (x) { x.n = 4; }); }
+      else lead(s, api, a);
+    },
+    draw: function (s) {
+      var c = CH[s.k], h = '<div class="ux-bar" style="margin:0 0 10px">';
+      for (var k in CH) h += btn(k, 'New ' + CH[k][0], s.k === k ? 'g' : '');
+      h += '<\/div>';
+      if (s.n >= 1) h += sys(c[0] + ' enquiry from <b>' + c[1] + '<\/b> &middot; logged') + msg('in', c[2]);
+      if (s.n >= 2) h += msg('out' + (s.n < 3 ? ' draft' : ''), c[3] + ' Reply STOP to opt out.');
+      if (s.n === 2) h += '<div class="ux-bar" style="justify-content:flex-end">' + btn('send', 'Approve and send', 'g') + '<\/div>';
+      if (s.n >= 4) h += msg('in', c[4]) + sys('Your team is alerted and takes over from here', 'ok');
+      return h;
+    }
+  });
+
+  /* 02 a phone: ring, miss, text back, callback task */
+  function ring(s, api) {
+    s.n = 0; s.task = false;
+    api.at(1500, function (x) { x.n = 1; });
+    api.at(2600, function (x) { x.n = 2; x.task = true; });
+  }
+  D.u02 = demo('Missed call', {
+    init: function () { return { n: 0, task: false, done: false }; },
+    play: ring,
+    act: function (a, s, api) {
+      if (a === 'again') ring(s, api);
+      else if (a === 'send') s.n = 3;
+      else if (a === 'reply') s.n = 4;
+      else if (a === 'stop') { s.n = 5; s.task = true; }
+    },
+    draw: function (s) {
+      var h = '<div class="ux-phone">';
+      if (s.n === 0) h += '<div class="ux-ring"><i><\/i><b>555-0155<\/b><small>Incoming call &middot; 2:10 PM<\/small><\/div>';
+      else {
+        h += sys('Missed call &middot; 2:10 PM', 'bad');
+        if (s.n >= 2) h += msg('out' + (s.n < 3 ? ' draft' : ''), 'Sorry we missed you at 2:10 PM. We will call back today before 5 PM. Reply with what you need. Reply STOP to opt out.');
+        if (s.n === 4) h += msg('in', 'My water heater is leaking') + sys('Added to your callback task', 'ok');
+        if (s.n === 5) h += msg('in', 'STOP') + sys('Opted out. No more texts to this number.', 'warn');
+      }
+      h += '<\/div><div class="ux-bar">';
+      if (s.n === 2) h += btn('send', 'Approve text', 'g');
+      if (s.n === 3) h += btn('reply', 'Caller replies', 'g') + btn('stop', 'Caller replies STOP', 'r');
+      h += btn('again', 'Miss another call') + (s.task ? '<span class="warn">&#9744; Callback due by 5 PM<\/span>' : '') + '<\/div>';
+      return h;
+    }
+  });
+
+  /* 03 a day sheet that gets confirmed row by row */
+  var AP = [['9:00', 'Rivera', 'Tune-up'], ['10:30', 'Cole', 'Estimate'], ['1:00', 'Ortiz', 'Install'], ['3:30', 'Nguyen', 'Repair']];
+  D.u03 = demo('Tomorrow&rsquo;s schedule', {
+    init: function () { return { st: [0, 0, 0, 0], asked: false }; },
+    act: function (a, s, api) {
+      if (a === 'ask') {
+        s.asked = true; s.st = [1, 1, 1, 1];
+        api.at(900, function (x) { x.st[0] = 2; }); api.at(1700, function (x) { x.st[2] = 2; }); api.at(2500, function (x) { x.st[3] = 3; });
+        api.at(3300, function (x) { x.st[1] = 4; });
+      } else if (a.charAt(0) === 'c') s.st[+a.slice(1)] = 2;
+    },
+    draw: function (s) {
+      var T = [['Not asked', ''], ['Waiting', ''], ['Confirmed', 'ok'], ['Wants new time', 'warn'], ['No answer', 'bad']];
+      var h = AP.map(function (a, i) {
+        var t = T[s.st[i]];
+        return row(a[0] + ' &middot; ' + a[1], a[2], t[0] + (s.st[i] === 4 ? '<br>' + btn('c' + i, 'Desk called', 'g') : ''), t[1]);
+      }).join('');
+      var done = s.st.filter(function (x) { return x === 2; }).length;
+      return h + '<div class="ux-bar">' + btn('ask', 'Approve confirmations', 'g', s.asked) + '<span>' + done + ' of 4 confirmed<\/span><\/div>';
+    }
+  });
+
+  /* 04 a cancellation, then the waitlist in order */
+  var WL = ['Jordan Lee', 'Priya Shah', 'Marcus Hale'];
+  D.u04 = demo('Open slot', {
+    init: function () { return { gap: false, i: 0, taken: null, log: [] }; },
+    play: function (s, api) { api.at(1100, function (x) { x.gap = true; }); },
+    act: function (a, s) {
+      if (a === 'cancel') s.gap = true;
+      else if (a === 'yes') s.taken = WL[s.i];
+      else if (a === 'pass') { s.log.push(WL[s.i] + ' passed'); s.i++; }
+    },
+    draw: function (s) {
+      var slots = [['1:00', 'Ortiz'], ['2:00', 'Cole'], ['3:00', 'Rivera'], ['4:00', 'Nguyen']];
+      var h = '<div class="ux-two"><div>' + slots.map(function (x, i) {
+        if (i !== 2) return row(x[0], x[1], 'Booked');
+        if (s.taken) return row(x[0], s.taken, 'Filled', 'ok');
+        return s.gap ? row(x[0], 'Rivera cancelled', 'Open', 'bad') : row(x[0], x[1], 'Booked');
+      }).join('') + '<\/div><div class="ux-box"><b>Waitlist<\/b>' + WL.map(function (n, i) {
+        var st = s.taken === n ? '<span class="ok">said yes<\/span>' : i < s.i ? 'passed' : (s.gap && i === s.i && !s.taken ? '<span class="warn">offered now<\/span>' : 'waiting');
+        return '<small>' + (i + 1) + '. ' + n + ' &middot; ' + st + '<\/small>';
+      }).join('') + '<\/div><\/div><div class="ux-bar">';
+      if (!s.gap) h += btn('cancel', 'Cancel the 3:00', 'r');
+      else if (s.taken) h += '<span class="ok">Your desk confirms the booking for ' + s.taken + '.<\/span>';
+      else if (s.i < WL.length) h += '<span>' + WL[s.i] + ' replies:<\/span>' + btn('yes', 'Yes', 'g') + btn('pass', 'Pass', 'r');
+      else h += '<span class="warn">Waitlist used up. Your desk is told the slot is still open.<\/span>';
+      return h + '<\/div>';
+    }
+  });
+
+  /* 05 quotes moving across a board */
+  D.u05 = demo('Quote board', {
+    init: function () { return { q: [['Q-1042', 'Rivera', 2400, 0], ['Q-1043', 'Cole', 860, 0], ['Q-1044', 'Ortiz', 5100, 0]], day: 1, note: 'Three quotes sent, no answer yet.' }; },
+    act: function (a, s) {
+      if (a === 'due') { s.day = 4; s.note = '3 follow-ups drafted. Waiting for your approval.'; s.q.forEach(function (q) { q[3] = 1; }); s.draft = true; }
+      else if (a === 'ok') { s.draft = false; s.sent = true; s.note = 'Follow-ups approved and sent (demo).'; }
+      else if (a === 'ans') { s.q[2][3] = 2; s.answered = true; s.note = 'Ortiz asked about price. Handed to your sales person.'; }
+    },
+    draw: function (s) {
+      var names = ['Sent, quiet', 'Followed up', 'With sales'];
+      var h = '<div class="ux-cols">' + names.map(function (n, c) {
+        var cards = s.q.filter(function (q) { return q[3] === c; });
+        return '<div class="ux-col"><small>' + n + '<\/small>' + cards.map(function (q) {
+          return '<div class="ux-card"><b>$' + q[2].toLocaleString('en-US') + '<\/b><small>' + q[0] + ' &middot; ' + q[1] + '<\/small>' + (c === 1 && s.draft ? '<small class="warn">draft ready<\/small>' : '') + '<\/div>';
+        }).join('') + '<\/div>';
+      }).join('') + '<\/div><div class="ux-bar">';
+      if (s.day === 1) h += btn('due', 'Skip ahead 3 days');
+      else if (s.draft) h += btn('ok', 'Approve follow-ups', 'g');
+      else if (!s.answered) h += btn('ans', 'Ortiz replies', 'g');
+      return h + '<span>' + s.note + '<\/span><\/div>';
+    }
+  });
+
+  /* 06 an invoice ledger */
+  D.u06 = demo('Invoices', {
+    init: function () { return { v: [['INV-318', 'Rivera', 640, 15, 'late'], ['INV-322', 'Cole', 1180, 6, 'late'], ['INV-327', 'Ortiz', 310, 0, 'cur']] }; },
+    act: function (a, s) {
+      if (a === 'send') s.v.forEach(function (v) { if (v[4] === 'late') v[4] = 'sent'; });
+      else if (a === 'paid') s.v[0][4] = 'paid';
+      else if (a === 'disp') s.v[1][4] = 'disp';
+    },
+    draw: function (s) {
+      var T = { late: ['Overdue', 'warn'], cur: ['Not due', ''], sent: ['Reminded', 'warn'], paid: ['Paid', 'ok'], disp: ['Disputed &middot; yours', 'bad'] };
+      var open = s.v.reduce(function (n, v) { return n + (v[4] === 'paid' ? 0 : v[2]); }, 0);
+      var h = s.v.map(function (v) {
+        return row(v[0] + ' &middot; $' + v[2].toLocaleString('en-US'), v[1] + (v[3] ? ' &middot; ' + v[3] + ' days past due' : ' &middot; due next week'), T[v[4]][0], T[v[4]][1]);
+      }).join('');
+      var late = s.v.some(function (v) { return v[4] === 'late'; });
+      h += '<div class="ux-box"><small>Open balance<\/small><b style="font-size:17px">$' + open.toLocaleString('en-US') + '<\/b>';
+      if (s.v[1][4] === 'disp') h += '<small class="bad">Reminders to Cole stopped. You handle the dispute.<\/small>';
+      h += '<\/div><div class="ux-bar">';
+      if (late) h += btn('send', 'Approve reminders', 'g') + '<span>Only overdue invoices are included.<\/span>';
+      else h += btn('paid', 'Rivera pays', 'g', s.v[0][4] !== 'sent') + btn('disp', 'Cole disputes', 'r', s.v[1][4] !== 'sent');
+      return h + '<\/div>';
+    }
+  });
+
+  /* 07 a file checklist filling up */
+  var DOCS = ['Signed form', 'Photo of the front', 'Photo of the meter'];
+  D.u07 = demo('Job file F-77', {
+    init: function () { return { st: [0, 0, 0], asked: false }; },
+    act: function (a, s, api) {
+      if (a === 'ask') s.asked = true;
+      else if (a.charAt(0) === 'u') { s.st[+a.slice(1)] = 1; }
+      else if (a.charAt(0) === 'k') s.st[+a.slice(1)] = 2;
+    },
+    draw: function (s) {
+      var got = s.st.filter(function (x) { return x > 0; }).length, checked = s.st.filter(function (x) { return x === 2; }).length;
+      var h = '<small>' + got + ' of 3 received &middot; ' + checked + ' checked by your team<\/small><div class="ux-meter"><i style="width:' + (got / 3 * 100) + '%"><\/i><\/div>';
+      h += DOCS.map(function (d, i) {
+        var st = s.st[i], right = st === 2 ? 'Checked' : st === 1 ? btn('k' + i, 'Team checks it', 'g') : s.asked ? btn('u' + i, 'Customer uploads') : 'Missing';
+        return row((st ? '&#128206; ' : '&#9744; ') + d, st === 0 ? 'missing' : st === 1 ? 'received, not checked' : 'accepted', right, st === 2 ? 'ok' : st === 1 ? 'warn' : '');
+      }).join('');
+      if (!s.asked) h += '<div class="ux-bar">' + btn('ask', 'Approve request', 'g') + '<span>Asks only for what is missing, with an upload link.<\/span><\/div>';
+      else if (checked === 3) h += '<div class="ux-bar ok">File complete. The job can move forward.<\/div>';
+      else h += '<div class="ux-bar"><span>Request sent (demo).<\/span><\/div>';
+      return h;
+    }
+  });
+
+  /* 08 same review link for everyone; complaints come to the owner */
+  D.u08 = demo('Finished jobs', {
+    init: function () { return { n: 0, praise: false, gripe: false }; },
+    act: function (a, s) {
+      if (a === 'ask') s.n = 1;
+      else if (a === 'praise') s.praise = true;
+      else if (a === 'gripe') s.gripe = true;
+    },
+    draw: function (s) {
+      var h = '<div class="ux-two"><div>' +
+        row('J-905 &middot; Rivera', 'Installation done', s.praise ? 'Reviewed &#9733;' : s.n ? 'Asked' : 'Complete', s.praise ? 'ok' : '') +
+        row('J-906 &middot; Cole', 'Repair done', s.gripe ? 'Complaint' : s.n ? 'Asked' : 'Complete', s.gripe ? 'bad' : '') +
+        (s.n ? msg('out', 'Thanks for choosing us. We would value your honest review: <u>review link<\/u>. Reply STOP to opt out.') + '<small>Everyone gets the same link, happy or not.<\/small>' : '') +
+        '<\/div><div class="ux-box"><b>Your inbox<\/b>';
+      if (s.gripe) h += msg('in', 'The unit is still making noise.') + '<small class="bad">Sent to you to answer personally.<\/small>';
+      else h += '<small>No complaints.<\/small>';
+      h += '<\/div><\/div><div class="ux-bar">';
+      if (!s.n) h += btn('ask', 'Approve review requests', 'g');
+      else h += btn('praise', 'Rivera posts a review', 'g', s.praise) + btn('gripe', 'Cole reports a problem', 'r', s.gripe);
+      return h + '<\/div>';
+    }
+  });
+
+  /* 09 a quiet-after slider over past customers */
+  var PAST = [['Rivera', 14, 'Annual service'], ['Cole', 9, 'Repair'], ['Ortiz', 5, 'Install'], ['Nguyen', 2, 'Tune-up']];
+  D.u09 = demo('Past customers', {
+    init: function () { return { m: 12, n: 0 }; },
+    act: function (a, s, api, v) {
+      if (a === 'months') { s.m = v; s.n = 0; }
+      else if (a === 'send') s.n = 1;
+      else if (a === 'book') s.n = 2;
+    },
+    draw: function (s) {
+      var due = PAST.filter(function (p) { return p[1] >= s.m; });
+      var h = '<label>Check in after <b>' + s.m + ' months<\/b> quiet<input type="range" data-a="months" min="3" max="15" value="' + s.m + '"><\/label>';
+      h += PAST.map(function (p) {
+        var on = p[1] >= s.m, first = on && due[0] === p;
+        var tag = !on ? 'Recent' : s.n === 0 ? 'Due' : s.n === 2 && first ? 'Wants a visit' : 'Checked in';
+        return row(p[0], p[2] + ' &middot; ' + p[1] + ' months ago', tag, !on ? '' : s.n === 2 && first ? 'ok' : 'warn');
+      }).join('') + '<div class="ux-bar">';
+      if (s.n === 0) h += btn('send', 'Approve ' + due.length + ' check-in' + (due.length === 1 ? '' : 's'), 'g', !due.length);
+      else if (s.n === 1) h += btn('book', due[0][0] + ' replies yes', 'g');
+      else h += '<span class="ok">Task created: your team books ' + due[0][0] + '.<\/span>';
+      return h + '<\/div>';
+    }
+  });
+
+  /* 10 a tracking stepper that produces updates */
+  var STEPS = ['Received', 'Parts', 'In work', 'Ready'];
+  var UPD = { parts: [1, 'parts ordered', 'Dec 8'], delay: [1, 'a part is delayed', 'Dec 9'], work: [2, 'work has started', 'Dec 10'], ready: [3, 'ready for pickup', 'today'] };
+  D.u10 = demo('Order #5521', {
+    init: function () { return { k: null, sent: false }; },
+    play: function (s, api) { api.at(900, function (x) { x.k = 'parts'; }); },
+    act: function (a, s) {
+      if (a === 'ok') s.sent = true; else { s.k = a; s.sent = false; }
+    },
+    draw: function (s) {
+      var u = s.k && UPD[s.k], at = u ? u[0] : 0;
+      var h = '<div class="ux-steps">' + STEPS.map(function (n, i) {
+        var cls = i < at ? 'on' : i === at ? (s.k === 'delay' ? 'on late' : 'on') : '';
+        return '<div class="ux-step ' + cls + '"><i><\/i>' + n + '<\/div>';
+      }).join('') + '<\/div><small>Your team changes the status:<\/small><div class="ux-bar" style="margin:6px 0 12px">' +
+        btn('delay', 'Part delayed', 'r') + btn('work', 'Work started') + btn('ready', 'Ready', 'g') + '<\/div>';
+      if (u) h += msg('out' + (s.sent ? '' : ' draft'), 'Update on #5521: ' + u[1] + '. ' + (s.k === 'ready' ? 'Reply to arrange pickup.' : 'Next update by ' + u[2] + '.') + ' Reply STOP to opt out.') +
+        '<div class="ux-bar" style="justify-content:flex-end">' + (s.sent ? '<span class="ok">Sent (demo) &middot; change recorded<\/span>' : btn('ok', 'Approve update', 'g')) + '<\/div>';
+      return h;
+    }
+  });
+
+  /* 11 a scope sheet with the extra work locked until a recorded yes */
+  D.u11 = demo('Change order', {
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { s.n = { ask: 1, yes: 2, no: 3 }[a]; },
+    draw: function (s) {
+      var total = s.n === 2 ? 2150 : 1500;
+      var h = row('Agreed work', 'Paint living room', '$1,500', 'ok');
+      var T = [['Not approved &middot; held', 'warn'], ['Asked &middot; held', 'warn'], ['Approved', 'ok'], ['Declined', 'bad']][s.n];
+      h += row('+ Added: paint second room', '$650 extra &middot; ' + (s.n === 2 ? 'work may start' : s.n === 3 ? 'will not be done' : '&#128274; do not start'), T[0], T[1]);
+      h += '<div class="ux-box"><small>Approved total<\/small><b style="font-size:17px">$' + total.toLocaleString('en-US') + '<\/b><\/div>';
+      if (s.n === 1) h += '<div style="margin-top:8px">' + msg('out', 'The work changed: add a second room, $650. Reply APPROVE or DECLINE. Reply STOP to opt out.') + '<\/div>';
+      if (s.n === 2) h += '<div class="ux-box ok" style="margin-top:8px">Written approval on record: &ldquo;APPROVE&rdquo; &middot; Dec 4, 10:12 AM<\/div>';
+      if (s.n === 3) h += '<div class="ux-box bad" style="margin-top:8px">Decline recorded. The bill stays at the agreed amount.<\/div>';
+      h += '<div class="ux-bar">';
+      if (s.n === 0) h += btn('ask', 'Approve sign-off request', 'g');
+      if (s.n === 1) h += '<span>Customer replies:<\/span>' + btn('yes', 'Approve', 'g') + btn('no', 'Decline', 'r');
+      return h + '<\/div>';
+    }
+  });
+
+  /* 12 drag time forward and watch deadlines approach */
+  var DL = [['City permit', 18], ['Insurance policy', 41], ['Service plan', 66]];
+  D.u12 = demo('Deadline watch', {
+    init: function () { return { d: 0, done: {} }; },
+    act: function (a, s, api, v) {
+      if (a === 'days') s.d = v;
+      else s.done[+a.slice(1)] = s.d;
+    },
+    draw: function (s) {
+      var h = '<label>Move forward in time: <b>' + (s.d ? '+' + s.d + ' days' : 'today') + '<\/b><input type="range" data-a="days" min="0" max="70" value="' + s.d + '"><\/label>';
+      h += DL.map(function (x, i) {
+        var left = x[1] - s.d, renewed = s.done[i] !== undefined && s.d >= s.done[i];
+        if (renewed) return row(x[0], 'Renewal recorded by your team', 'Done', 'ok');
+        if (left < 0) return row(x[0], 'Expired ' + (-left) + ' days ago', 'Lapsed<br>' + btn('r' + i, 'Mark renewed', 'g'), 'bad');
+        var cls = left <= 7 ? 'bad' : left <= 30 ? 'warn' : '';
+        var tag = left <= 7 ? 'Team alerted' : left <= 30 ? 'Reminder drafted' : 'Watching';
+        return row(x[0], left + ' days left', tag + (left <= 30 ? '<br>' + btn('r' + i, 'Mark renewed', 'g') : ''), cls);
+      }).join('');
+      return h + '<small>Reminder drafted at 30 days, team alert at 7. You approve before anything is sent.<\/small>';
+    }
+  });
+
+  root.NSUniDemos = D;
+})(window);
+</script>
 <script>/* NewSites repeatable agent runtime. One engine, any agent spec. Dry run: it never sends anything.
    step(spec, config, state, event) -> {state, effects}. Pure: no clock, no network. */
 (function (root) {
@@ -257,7 +630,12 @@ function home(){
 }
 var LBL={record:'Logged',staff:'Your team',check:'Checked',draft:'Draft',plan:'Next',would_send:'Sent (demo)',alert:'Alert',note:'Note'};
 var TITLES={happy:'A normal run',missing:'Information is missing',stop:'Customer replies STOP',safety:'Someone reports danger',person:'Customer asks for a person',noreply:'Nobody replies',clean:'Nothing to act on'};
+var live=null;
+function mkU(){var t=[],on=true,reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return {reduce:reduce,T:function(ms,fn){if(reduce){fn();return}t.push(setTimeout(function(){if(on)fn()},ms))},stop:function(){on=false;t.forEach(clearTimeout)}}}
 function page(a){
+  var demo=window.NSUniDemos[a.id], panel=null;
+  if(demo){panel=h('div',{class:'card',style:'max-width:560px'});live=mkU();demo(panel,live)}
   var list=S.scenarios(a).filter(function(s){return TITLES[s.key]}), stage=h('div',{'aria-live':'polite'}), bar=h('div');
   function show(i){
     [].forEach.call(bar.children,function(b,j){b.setAttribute('aria-pressed',String(i===j))});
@@ -268,11 +646,11 @@ function page(a){
       l.effects.forEach(function(f){stage.append(h('div',{class:'line'},h('b',null,LBL[f.kind]||f.kind),h('span',null,f.text)))})});
   }
   list.forEach(function(s,i){var b=h('button',{type:'button'},TITLES[s.key]);b.onclick=function(){show(i)};bar.append(b)});
-  app.replaceChildren(h('p',null,h('a',{href:'#all'},'← All agents')),h('h1',null,a.name),h('p',{class:'mute'},a.niche),h('p',null,a.problem),h('p',{class:'mute'},NOTE),bar,stage,
+  app.replaceChildren(h('p',null,h('a',{href:'#all'},'← All agents')),h('h1',null,a.name),h('p',{class:'mute'},a.niche),h('p',null,a.problem),h('p',{class:'mute'},NOTE),panel,panel?h('h2',null,'Rule checks'):null,bar,stage,
     h('h2',null,'Where your team stays in charge'),h('p',null,a.human),h('p',null,h('a',{class:'cta',href:'index.html#contact'},'Book a demo for my business')));
   show(0);window.scrollTo(0,0);
 }
-function route(){var k=location.hash.slice(1),a=ALL.filter(function(x){return x.id===k})[0];a?page(a):home()}
+function route(){if(live){live.stop();live=null}var k=location.hash.slice(1),a=ALL.filter(function(x){return x.id===k})[0];a?page(a):home()}
 addEventListener('hashchange',route);route();
 </script>
 </body>
