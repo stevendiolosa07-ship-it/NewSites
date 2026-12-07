@@ -2067,6 +2067,37 @@ body{overflow-x:hidden}
     });
   };
 
+
+  /* start-a-business walkthrough for homepage steps 1, 2 and 3. Sample data only; nothing is sent. */
+  var SB_ITEMS = [['Website', 'Pages, booking form and your domain'], ['Phone line', 'Calls answered and routed'], ['Texting', 'Missed calls get a text back'], ['Customer list', 'Every lead in one place'], ['Payments', 'Invoices and card payments'], ['Follow-up', 'Reminders and review requests']];
+  var SB_BTN = ['Send the idea', 'Start the build', 'Build the website', 'Set up the phone line', 'Turn on texting', 'Set up the customer list', 'Connect payments', 'Turn on follow-up', 'Open for business', 'Fast-forward one week'];
+  D.startbiz = demo('Start a business', {
+    tour: [[1800, null, 'Step 1: you tell us the idea.', undefined, true], [1500, 'go', 'The idea reaches our team.'], [1700, 'go', 'Step 2: we start building the backend.'], [1300, 'go', 'Website.'], [1300, 'go', 'Phone line.'], [1300, 'go', 'Texting.'], [1300, 'go', 'Customer list.'], [1300, 'go', 'Payments.'], [1300, 'go', 'Follow-up.'], [1800, 'go', 'Step 3: you run the business from one dashboard.'], [2200, 'go', 'A week later, the sample numbers have moved.'], [3600, null, 'This is a preview with sample numbers. Real results depend on your business.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { if (s.n < 10) s.n++; },
+    draw: function (s) {
+      var n = s.n, ph = n < 2 ? 1 : n < 8 ? 2 : 3, h = '<div class="ux-steps">';
+      ['1 Tell us the idea', '2 We build it', '3 You run it'].forEach(function (t, i) { h += '<div class="ux-step' + (i + 1 < ph ? ' done' : i + 1 === ph ? ' on' : '') + '"><i><\/i>' + t + '<\/div>'; });
+      h += '<\/div>';
+      if (ph === 1) {
+        h += '<div class="ux-box" style="margin-bottom:8px"><small>Your idea<\/small><b>Mobile dog grooming for busy families in Tampa<\/b><\/div>';
+        h += '<div class="ux-two" style="margin-bottom:8px"><div class="ux-box"><small>Where you are<\/small><b>Just an idea<\/b><\/div><div class="ux-box"><small>Handle first<\/small><b>Everything behind the business<\/b><\/div><\/div>';
+        if (n >= 1) h += row('Idea received', 'Our team replies by email or phone within one business day.', 'Sent', 'ok');
+      } else if (ph === 2) {
+        var done = n - 1;
+        h += '<div class="ux-meter"><i style="width:' + Math.round(done / 6 * 100) + '%"><\/i><\/div>';
+        h += SB_ITEMS.map(function (x, i) { var st = i < done ? ['Done', 'ok'] : i === done ? ['Building', 'warn'] : ['Waiting', '']; return row(x[0], x[1], st[0], st[1]); }).join('');
+      } else {
+        var w = n === 10, k = w ? [41, 96, 18, '$6,840'] : [9, 22, 4, '$1,150'];
+        h += '<div class="ux-two" style="margin-bottom:8px"><div class="ux-box"><small>New leads<\/small><b>' + k[0] + '<\/b><\/div><div class="ux-box"><small>Calls answered<\/small><b>' + k[1] + '<\/b><\/div><div class="ux-box"><small>Booked jobs<\/small><b>' + k[2] + '<\/b><\/div><div class="ux-box"><small>Invoices paid<\/small><b>' + k[3] + '<\/b><\/div><\/div>';
+        h += row('Website, phone, texting, customer list, payments, follow-up', 'All six running', 'Live', 'ok');
+        h += '<small style="margin-top:6px">Example numbers only. Not a promise of results.<\/small>';
+      }
+      if (n < 10) h += '<div class="ux-bar">' + btn('go', SB_BTN[n], 'g') + '<\/div>';
+      return h;
+    }
+  });
+
   root.NSUniDemos = D;
 })(window);
 </script>
@@ -2922,7 +2953,7 @@ function renderOverviewHome(){
   const c3=ovCard('Where leads come from','This week'),sm=Math.max(...OV_SRC.map(d=>d[1]));
   OV_SRC.forEach(([n,v])=>{ const r=ovN('div','ov-bar'),t=ovN('div','ov-row'); t.append(ovN('span','',n),ovN('b','',String(v))); const tr=ovN('div','ov-track'),i=ovN('i'); i.style.width=(v/sm*100)+'%'; tr.append(i); r.append(t,tr); c3.append(r); });
   const c4=ovCard('Today','4 appointments'); OV_DAY.forEach(([t,w,x,s])=>{ const r=ovN('div','ov-line'); r.append(ovN('b','',t),ovN('span','',w+' · '+x),ovN('em',s,s==='confirmed'?'Confirmed':'Pending')); c4.append(r); });
-  const c5=ovCard('Recent activity','13 agents on shift · 212 tasks done today'); OV_FEED.forEach(([t,a,x])=>{ const r=ovN('div','ov-feed'); r.append(ovN('b','',t),ovN('span','',a),ovN('p','',x)); c5.append(r); });
+  const c5=ovCard('Recent activity','21 agents on shift · 212 tasks done today'); OV_FEED.forEach(([t,a,x])=>{ const r=ovN('div','ov-feed'); r.append(ovN('b','',t),ovN('span','',a),ovN('p','',x)); c5.append(r); });
   g.append(c1,c2,c3,c4,c5); rich.append(k,g);
 }
 function renderPortal(){
@@ -4232,7 +4263,7 @@ function load(key){
     S.audit = lsGet(key + ":audit", []);
     if(!r) persist("rules");
   } else if(key === "sample"){
-    S.tasks = demoTasks(); S.rules = presetRules(); S.roles = defaultRoles(); S.appts = demoAppts(); S.assump = defaultAssump(); S.audit = [];
+    S.tasks = demoTasks(); S.rules = presetRules(); S.roles = defaultRoles(); S.appts = demoAppts(); S.assump = sampleAssump(); S.audit = [];
   } else {
     S.tasks = []; S.rules = []; S.roles = defaultRoles(); S.appts = []; S.assump = defaultAssump(); S.audit = [];
   }
@@ -4582,7 +4613,9 @@ function defProb(n){
   return 0.25;
 }
 function prob(name){ var o = S.assump.probs && S.assump.probs[skey(name)]; return o != null ? o : defProb(name); }
-function stageList(){ var pl = (portalData && portalData.pipeline) || []; return pl.map(function(x){ return { name:String(x[0]), n:+x[1] || 0 }; }); }
+var SAMPLE_PIPE = [['New Lead',38],['Contacted',24],['Qualified',15],['Quote Sent',11],['Negotiation',6],['Won',9]];
+function sampleAssump(){ return { value:1850, cycle:30, target:45000, probs:{} }; }
+function stageList(){ var pl = portalMode === 'sample' ? SAMPLE_PIPE : ((portalData && portalData.pipeline) || []); return pl.map(function(x){ return { name:String(x[0]), n:+x[1] || 0 }; }); }
 function computeForecast(){
   var A = S.assump, val = Math.max(0, +A.value || 0), cyc = Math.max(1, +A.cycle || 30), tgt = Math.max(0, +A.target || 0), rows = [], wonN = 0, W = 0, Wc = 0, Wb = 0;
   stageList().forEach(function(s){
@@ -4623,10 +4656,10 @@ function renderForecast(){
   var f = computeForecast(), edit = can("finance", "e"), dis = edit ? "" : " disabled";
   var has = f.rows.some(function(r){ return r.n > 0; });
   var h = '<div class="lw-stack"><article class="p-card"><div class="lw-h"><h3>Revenue forecast</h3><span class="lw-tag">Weighted pipeline</span>' + (portalMode === "sample" ? '<span class="lw-tag">Sample data</span>' : "") + '</div>' +
-    '<p class="lw-note" style="margin-top:0">Each open stage is counted at its win probability, then spread over time by your average sales cycle. The bars show the expected amount; the capsule marks a worst-to-best range (0.6x to 1.3x of your probabilities). This is the same weighted-pipeline method HubSpot and Salesforce use as their baseline. It is not machine learning, and it is only as good as the probabilities below.</p>';
+    '<p class="lw-note" style="margin-top:0;font-size:15px"><b>What this shows:</b> the money you can expect from the leads already in your pipeline over the next 30, 60 and 90 days. Every lead is counted at its chance of closing (a new lead about 10%, a sent quote about 60%) times your average deal value. The tall gold bar is the most likely amount. The thin pale bar on it is the range: low if fewer leads close than expected, high if more do. Leads you have not received yet are not counted.</p>';
   if(!has) h += '<p class="lw-warn" style="margin-top:12px"><b>No pipeline yet.</b> The forecast fills in as your bots add leads to your stages.</p>';
   h += '<div class="lw-kpis"><div class="lw-kpi"><b>' + usd(f.booked) + '</b><small>Already won (' + f.wonN + ' deals)</small></div><div class="lw-kpi"><b>' + usd(f.commit) + '</b><small>Commit (stages at 60%+)</small></div><div class="lw-kpi"><b>' + usd(f.best) + '</b><small>Best case (stages at 35%+)</small></div><div class="lw-kpi"><b>' + usd(f.weighted) + '</b><small>Weighted pipeline</small></div><div class="lw-kpi"><b>' + (f.cover == null ? "n/a" : f.cover.toFixed(1) + "x") + '</b><small>Coverage of ' + usd(f.tgt) + ' target</small></div></div>' +
-    '<h4 class="lw-ch">Expected new revenue</h4><div class="lw-chart">' + chartSvg(f, Math.min(820, (root.clientWidth || 640) - 60)) + '</div><p class="lw-note" style="margin-top:4px">Gold bar = expected amount. The pale capsule marks the worst-to-best range.</p>' + (has ? '<h4 class="lw-ch" style="margin-top:22px">Weighted value by stage</h4>' + stageBars(f) : '') + '</article>' +
+    '<h4 class="lw-ch">Money expected from your current leads</h4><div class="lw-chart">' + chartSvg(f, Math.min(820, (root.clientWidth || 640) - 60)) + '</div><p class="lw-note" style="margin-top:4px">Read it like this: by day 30, 60 or 90 the gold bar is the most likely total from the leads in your pipeline today. The pale bar is the low-to-high range.</p>' + (has ? '<h4 class="lw-ch" style="margin-top:22px">Weighted value by stage</h4>' + stageBars(f) : '') + '</article>' +
     '<article class="p-card"><div class="lw-h"><h3>Assumptions</h3></div><div class="lw-row"><div class="lw-f"><label for="lwfV">Average deal value ($)</label><input class="lw-in" id="lwfV" type="number" min="0" step="10" value="' + f.val + '" data-fa="value"' + dis + '></div><div class="lw-f"><label for="lwfC">Sales cycle (days)</label><input class="lw-in" id="lwfC" type="number" min="1" max="365" step="1" value="' + f.cyc + '" data-fa="cycle"' + dis + '></div><div class="lw-f"><label for="lwfT">Monthly target ($)</label><input class="lw-in" id="lwfT" type="number" min="0" step="100" value="' + f.tgt + '" data-fa="target"' + dis + '></div></div>';
   if(f.rows.length){
     h += '<div class="lw-tw" style="margin-top:14px"><table class="lw-t"><thead><tr><th>Stage</th><th>Leads</th><th>Win probability</th><th>Weighted value</th></tr></thead><tbody>' +
