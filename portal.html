@@ -2068,32 +2068,39 @@ body{overflow-x:hidden}
   };
 
 
-  /* start-a-business walkthrough for homepage steps 1, 2 and 3. Sample data only; nothing is sent. */
-  var SB_ITEMS = [['Website', 'Pages, booking form and your domain'], ['Phone line', 'Calls answered and routed'], ['Texting', 'Missed calls get a text back'], ['Customer list', 'Every lead in one place'], ['Payments', 'Invoices and card payments'], ['Follow-up', 'Reminders and review requests']];
-  var SB_BTN = ['Send the idea', 'Start the build', 'Build the website', 'Set up the phone line', 'Turn on texting', 'Set up the customer list', 'Connect payments', 'Turn on follow-up', 'Open for business', 'Fast-forward one week'];
-  D.startbiz = demo('Start a business', {
-    tour: [[1800, null, 'Step 1: you tell us the idea.', undefined, true], [1500, 'go', 'The idea reaches our team.'], [1700, 'go', 'Step 2: we start building the backend.'], [1300, 'go', 'Website.'], [1300, 'go', 'Phone line.'], [1300, 'go', 'Texting.'], [1300, 'go', 'Customer list.'], [1300, 'go', 'Payments.'], [1300, 'go', 'Follow-up.'], [1800, 'go', 'Step 3: you run the business from one dashboard.'], [2200, 'go', 'A week later, the sample numbers have moved.'], [3600, null, 'This is a preview with sample numbers. Real results depend on your business.']],
+  /* start-a-business: one small preview under each of the three step cards. Sample data only; nothing is sent. */
+  var SB_ITEMS = [['Website', 'Pages, booking form, domain'], ['Phone line', 'Calls answered and routed'], ['Texting', 'Missed calls get a text back'], ['Customer list', 'Every lead in one place'], ['Payments', 'Invoices and card payments'], ['Follow-up', 'Reminders and review requests']];
+  D.sb1 = demo('Step 1 &middot; Your idea', {
+    tour: [[1800, null, 'You tell us the idea and where you are.', undefined, true], [1500, 'go', 'It goes to our team.'], [4200, null, 'We reply within one business day.']],
     init: function () { return { n: 0 }; },
-    act: function (a, s) { if (s.n < 10) s.n++; },
+    act: function (a, s) { s.n = 1; },
     draw: function (s) {
-      var n = s.n, ph = n < 2 ? 1 : n < 8 ? 2 : 3, h = '<div class="ux-steps">';
-      ['1 Tell us the idea', '2 We build it', '3 You run it'].forEach(function (t, i) { h += '<div class="ux-step' + (i + 1 < ph ? ' done' : i + 1 === ph ? ' on' : '') + '"><i><\/i>' + t + '<\/div>'; });
-      h += '<\/div>';
-      if (ph === 1) {
-        h += '<div class="ux-box" style="margin-bottom:8px"><small>Your idea<\/small><b>Mobile dog grooming for busy families in Tampa<\/b><\/div>';
-        h += '<div class="ux-two" style="margin-bottom:8px"><div class="ux-box"><small>Where you are<\/small><b>Just an idea<\/b><\/div><div class="ux-box"><small>Handle first<\/small><b>Everything behind the business<\/b><\/div><\/div>';
-        if (n >= 1) h += row('Idea received', 'Our team replies by email or phone within one business day.', 'Sent', 'ok');
-      } else if (ph === 2) {
-        var done = n - 1;
-        h += '<div class="ux-meter"><i style="width:' + Math.round(done / 6 * 100) + '%"><\/i><\/div>';
-        h += SB_ITEMS.map(function (x, i) { var st = i < done ? ['Done', 'ok'] : i === done ? ['Building', 'warn'] : ['Waiting', '']; return row(x[0], x[1], st[0], st[1]); }).join('');
-      } else {
-        var w = n === 10, k = w ? [41, 96, 18, '$6,840'] : [9, 22, 4, '$1,150'];
-        h += '<div class="ux-two" style="margin-bottom:8px"><div class="ux-box"><small>New leads<\/small><b>' + k[0] + '<\/b><\/div><div class="ux-box"><small>Calls answered<\/small><b>' + k[1] + '<\/b><\/div><div class="ux-box"><small>Booked jobs<\/small><b>' + k[2] + '<\/b><\/div><div class="ux-box"><small>Invoices paid<\/small><b>' + k[3] + '<\/b><\/div><\/div>';
-        h += row('Website, phone, texting, customer list, payments, follow-up', 'All six running', 'Live', 'ok');
-        h += '<small style="margin-top:6px">Example numbers only. Not a promise of results.<\/small>';
-      }
-      if (n < 10) h += '<div class="ux-bar">' + btn('go', SB_BTN[n], 'g') + '<\/div>';
+      var h = '<div class="ux-box" style="margin-bottom:8px"><small>Your idea<\/small><b>Mobile dog grooming for busy families in Tampa<\/b><\/div>';
+      h += '<div class="ux-box" style="margin-bottom:8px"><small>Where you are<\/small><b>Just an idea<\/b><\/div><div class="ux-box" style="margin-bottom:8px"><small>Handle first<\/small><b>Everything behind the business<\/b><\/div>';
+      h += s.n ? row('Idea received', 'Reply by email or phone within one business day.', 'Sent', 'ok') : '<div class="ux-bar">' + btn('go', 'Send the idea', 'g') + '<\/div>';
+      return h;
+    }
+  });
+  D.sb2 = demo('Step 2 &middot; We build it', {
+    tour: [[1500, null, 'We start on the backend.', undefined, true], [1300, 'go', 'Website.'], [1300, 'go', 'Phone line.'], [1300, 'go', 'Texting.'], [1300, 'go', 'Customer list.'], [1300, 'go', 'Payments.'], [1300, 'go', 'Follow-up.'], [3600, null, 'All six are set up for you.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { if (s.n < 6) s.n++; },
+    draw: function (s) {
+      var h = '<div class="ux-meter"><i style="width:' + Math.round(s.n / 6 * 100) + '%"><\/i><\/div>';
+      h += SB_ITEMS.map(function (x, i) { var st = i < s.n ? ['Done', 'ok'] : i === s.n ? ['Building', 'warn'] : ['Waiting', '']; return row(x[0], x[1], st[0], st[1]); }).join('');
+      if (s.n < 6) h += '<div class="ux-bar">' + btn('go', 'Build ' + SB_ITEMS[s.n][0].toLowerCase(), 'g') + '<\/div>';
+      return h;
+    }
+  });
+  D.sb3 = demo('Step 3 &middot; You run it', {
+    tour: [[1800, null, 'Everything shows up in one dashboard.', undefined, true], [2200, 'go', 'A week later, the sample numbers have moved.'], [4200, null, 'Sample numbers only. Not a promise of results.']],
+    init: function () { return { n: 0 }; },
+    act: function (a, s) { s.n = 1; },
+    draw: function (s) {
+      var k = s.n ? [41, 96, 18, '$6,840'] : [9, 22, 4, '$1,150'];
+      var h = '<div class="ux-two" style="margin-bottom:8px"><div class="ux-box"><small>New leads<\/small><b>' + k[0] + '<\/b><\/div><div class="ux-box"><small>Calls answered<\/small><b>' + k[1] + '<\/b><\/div><div class="ux-box"><small>Booked jobs<\/small><b>' + k[2] + '<\/b><\/div><div class="ux-box"><small>Invoices paid<\/small><b>' + k[3] + '<\/b><\/div><\/div>';
+      h += row('All six systems', 'Website, phone, texting, list, payments, follow-up', 'Live', 'ok');
+      h += s.n ? '<small>One week later (example numbers)<\/small>' : '<div class="ux-bar">' + btn('go', 'Fast-forward one week', 'g') + '<\/div>';
       return h;
     }
   });
