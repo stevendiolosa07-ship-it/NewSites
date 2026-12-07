@@ -1657,6 +1657,27 @@ html .a3-tool { font-size:15px; padding:7px 13px; opacity:.9; }
 
 /* Dec 6 r2: skill tree, bigger labels */
 .vt-n .lb{font-size:10px !important;font-weight:800;fill:rgba(244,236,210,.92)} .vt-n .ic{font-size:12px !important} .vt-svg{max-width:780px;margin:0 auto} .vt-tip{font-size:15px;line-height:1.45}
+
+/* Dec 6 r3: tile placement, header fade, start-a-business */
+.eb-cap:last-child:not(.open){grid-column:auto}
+.ns-nav::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 30px);pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgba(5,6,12,.94) 0%,rgba(5,6,12,.72) 58%,rgba(5,6,12,0) 100%)}
+.ns-nav.scrolled::before{opacity:1}
+.nb-hero{max-width:1040px;margin:0 auto;text-align:center}
+.nb-h{font-size:clamp(34px,5vw,60px);line-height:1.06;margin:10px 0 16px;text-transform:uppercase;letter-spacing:.03em}
+.nb-sub{max-width:760px;margin:0 auto 28px;font-size:clamp(18px,1.7vw,21px);line-height:1.55}
+.nb-steps{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:nb;text-align:left}
+.nb-steps li{counter-increment:nb;padding:20px 22px;border:1px solid rgba(212,175,55,.3);border-radius:16px;background:rgba(255,255,255,.03)}
+.nb-steps li::before{content:counter(nb);display:block;font-size:34px;line-height:1;color:#F2D479;margin-bottom:8px}
+.nb-steps b{display:block;font-size:19px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em} .nb-steps span{font-size:17px;line-height:1.5;opacity:.9}
+.nb-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;text-align:left;padding:clamp(20px,3vw,34px);border:1px solid rgba(212,175,55,.4);border-radius:20px;background:rgba(8,9,15,.7)}
+.nb-f{display:flex;flex-direction:column;gap:6px;min-width:0} .nb-wide,.nb-err,.nb-go,.nb-fine{grid-column:1/-1}
+.nb-f label{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#F2D479}
+.nb-f input,.nb-f select,.nb-f textarea{font:inherit;font-size:17px;color:inherit;background:#0b0d15;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:13px 15px;width:100%;min-width:0}
+.nb-f textarea{resize:vertical}
+.nb-go{justify-self:center;font:inherit;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:16px 38px;border:0;border-radius:999px;background:linear-gradient(180deg,#F2D479,#C9A227);color:#14110a;cursor:pointer;font-weight:700}
+.nb-go:disabled{opacity:.6;cursor:wait} .nb-err{margin:0;color:#ff9b8f;font-size:16px;min-height:0} .nb-fine{margin:0;font-size:14px;opacity:.7;text-align:center}
+.nb-done{padding:34px;border:1px solid rgba(212,175,55,.4);border-radius:20px} .nb-done h3{margin:0 0 8px}
+@media(max-width:760px){.nb-steps{grid-template-columns:minmax(0,1fr)}.nb-form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2253,9 +2274,29 @@ html .a3-tool { font-size:15px; padding:7px 13px; opacity:.9; }
       </section>
 
       <section class="section glass reveal" id="enterprise" style="display:block; padding:clamp(28px,4vw,52px); border-radius:24px; border:1px solid rgba(212,175,55,0.35);">
-        <div class="sec-copy" style="text-align:center; max-width:820px; margin:0 auto 26px;">
-          <div class="eyebrow">Enterprise &mdash; The Full Build</div>
-          <h3>Everything, custom-built around your business</h3>
+        
+        <div class="nb-hero" id="start-business">
+          <div class="eyebrow">Start a new business</div>
+          <h2 class="nb-h">Got an idea? We build the business behind it.</h2>
+          <p class="nb-sub">You bring the idea. We set up and run the backend: the website, phone line, texting, CRM, billing and follow-up automations, so you can spend your time on customers. Tell us what you want to start and we will come back with a plan.</p>
+          <ol class="nb-steps"><li><b>Tell us the idea</b><span>What it is, who it is for, and where you are today.</span></li><li><b>We build the backend</b><span>Website, calls and texts, customer list, payments and automations, set up for you.</span></li><li><b>You run the business</b><span>We keep the systems running and show you everything in your client portal.</span></li></ol>
+          <form class="nb-form" id="nbForm" novalidate>
+            <div class="nb-f"><label for="nb-name">Your name</label><input id="nb-name" type="text" placeholder="Jane Smith" autocomplete="name"></div>
+            <div class="nb-f"><label for="nb-email">Email</label><input id="nb-email" type="email" placeholder="jane@email.com" autocomplete="email"></div>
+            <div class="nb-f"><label for="nb-phone">Phone</label><input id="nb-phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel"></div>
+            <div class="nb-f"><label for="nb-biz">Business name or working title</label><input id="nb-biz" type="text" placeholder="Optional"></div>
+            <div class="nb-f"><label for="nb-stage">Where are you now?</label><select id="nb-stage"><option>Just an idea</option><option>I have a plan</option><option>I have started, but need the systems</option></select></div>
+            <div class="nb-f"><label for="nb-need">What should we handle first?</label><select id="nb-need"><option>Everything behind the business</option><option>Website and online presence</option><option>Calls, texts and customer follow-up</option><option>Payments and billing</option><option>Not sure yet</option></select></div>
+            <div class="nb-f nb-wide"><label for="nb-idea">Describe the idea</label><textarea id="nb-idea" rows="4" placeholder="What will you sell, to whom, and what do you want customers to be able to do?"></textarea></div>
+            <p class="nb-err" id="nbErr" role="alert"></p>
+            <button class="nb-go" id="nbGo" type="submit">Start my business</button>
+            <p class="nb-fine">We reply by email or phone about your idea within one business day. We do not guarantee results for any business, and nothing here is financial or legal advice.</p>
+          </form>
+          <div class="nb-done" id="nbDone" hidden><h3>Got it. We will be in touch.</h3><p>Your idea is with our team. Expect a reply within one business day.</p></div>
+        </div>
+        <div class="sec-copy" style="text-align:center; max-width:820px; margin:40px auto 26px;">
+          <div class="eyebrow">Or go all-in &mdash; Enterprise, the full build</div>
+          <h3 style="font-size:clamp(22px,2.4vw,30px)">Everything, custom-built around your business</h3>
           <p>This is the level serious local businesses graduate into: a dedicated, custom-trained AI operation built around how you already sell &mdash; white-glove onboarding, your own account team, and capabilities no plan below it gets. The plan comparison on this page shows exactly where each tier stops. Enterprise doesn't stop.</p>
         </div>
         <div class="leadgen" style="margin-bottom:26px;">
@@ -5036,6 +5077,26 @@ html .a3-tool { font-size:15px; padding:7px 13px; opacity:.9; }
     if(reduce){ apply(ALL); aii.setAttribute("data-cur", "3"); status("<b>One unified engine</b> now runs the whole operation, around the clock."); }
   })();
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var f=document.getElementById("nbForm"); if(!f) return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=function(id){return (document.getElementById(id).value||"").trim();}, err=document.getElementById("nbErr"), btn=document.getElementById("nbGo");
+    var name=v("nb-name"),email=v("nb-email"),phone=v("nb-phone"),idea=v("nb-idea");
+    err.textContent="";
+    if(!name){err.textContent="Please add your name.";return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="Please enter a valid email.";return;}
+    if(phone.replace(/\D/g,"").length<7){err.textContent="Please enter a phone number we can reach you on.";return;}
+    if(idea.length<10){err.textContent="Tell us a little about the idea.";return;}
+    btn.disabled=true; var t=btn.textContent; btn.textContent="Sending...";
+    var msg="[New business idea] Stage: "+v("nb-stage")+". First priority: "+v("nb-need")+". Idea: "+idea;
+    window.nsSendLead({name:name,email:email,phone:phone,businessName:v("nb-biz"),message:msg}).then(function(){
+      f.hidden=true; document.getElementById("nbDone").hidden=false;
+    }).catch(function(){ btn.disabled=false; btn.textContent=t; err.textContent="That did not send. Please try again in a minute."; });
+  });
+});
 </script>
 </body>
 </html>
