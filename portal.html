@@ -1285,6 +1285,15 @@ body{overflow-x:hidden}
 .ov-line{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px;align-items:center} .ov-line:first-of-type{border-top:0} .ov-line b{color:#F2D479;font-size:14px} .ov-line em{font-style:normal;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2)} .ov-line em.confirmed{color:#7fe6ad;border-color:rgba(127,230,173,.5)} .ov-line em.pending{color:#f0b24a;border-color:rgba(240,178,74,.5)}
 .ov-feed{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)} .ov-feed b{color:#F2D479;font-size:13px;margin-right:8px} .ov-feed span{font-size:13px;font-weight:700;color:rgba(244,236,210,.8)} .ov-feed p{margin:3px 0 0;font-size:15px;line-height:1.45}
 @media(max-width:900px){.ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:520px){.ov-grid{grid-template-columns:minmax(0,1fr)} .ov-line{grid-template-columns:70px minmax(0,1fr)} .ov-line em{grid-column:2;justify-self:start}}
+
+.bk{margin-top:20px;border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:18px;background:rgba(255,255,255,.03)}
+.bk-h{margin:0 0 8px;font-size:17px;letter-spacing:.14em;color:#F2D479;font-weight:400}.bk h5{margin:18px 0 8px;font-size:15px;letter-spacing:.12em;color:#D4AF37;font-weight:400}.bk h5 small{letter-spacing:0;color:#9a8f73;font-size:14px}
+.bk-n{margin:6px 0 10px;font-size:16px;line-height:1.5;color:#d8cfb4}.bk-ok{color:#7ddc9a}.bk-bad{color:#ff9b8a}
+.bk-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:16px}.bk-row b{color:#F2D479;font-weight:600;min-width:170px}.bk-row span{color:#d8cfb4;flex:1}
+.bk-x{background:none;border:1px solid rgba(255,255,255,.25);color:#d8cfb4;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.bk-form{margin-top:6px}.bk-on{display:block;font-size:16px;margin:8px 0 12px;color:#f4ecd2}.bk-days{display:grid;gap:8px}.bk-day{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}.bk-day>label{min-width:70px}.bk-day input[type=time],.bk-opts input,.bk-feed input{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:8px;color:#f4ecd2;padding:8px 10px;font:inherit;font-size:16px}.bk-multi{color:#9a8f73}
+.bk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.bk-opts label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#d8cfb4}
+.bk-feed{display:flex;gap:10px;flex-wrap:wrap}.bk-feed input{flex:1;min-width:220px}
 </style>
 </head>
 <body>
@@ -4575,6 +4584,80 @@ function updateTeam(){
 }
 
 /* ---------- scheduling ---------- */
+/* ---------- AI bookings (native booking engine on the server) ---------- */
+var BK = { d:null, err:"", busy:false, loaded:false, msg:"", multi:{} };
+var BK_DAYS = [["mon","Mon"],["tue","Tue"],["wed","Wed"],["thu","Thu"],["fri","Fri"],["sat","Sat"],["sun","Sun"]];
+function bkReq(method, path, body){
+  var h = {}; h[PORTAL_CONFIG.tokenHeader || "X-Portal-Token"] = portalToken; if(body) h["Content-Type"] = "application/json";
+  return fetch(PORTAL_API + path, { method:method, headers:h, body: body ? JSON.stringify(body) : undefined }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error || j.code || ("HTTP " + r.status)); return j; });
+  });
+}
+function bkLoad(force){
+  if(portalMode !== "live" || BK.busy || (BK.loaded && !force)) return; BK.busy = true;
+  bkReq("GET", "/bookings").then(function(j){ BK.d = j; BK.err = ""; }).catch(function(e){ BK.err = e.message; }).then(function(){ BK.busy = false; BK.loaded = true; if(portalTab === "scheduling") renderSched(); });
+}
+function bkWhen(iso, tz){ try { return new Intl.DateTimeFormat("en-US", { timeZone:tz || undefined, weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }).format(new Date(iso)); } catch(e){ return iso; } }
+function bkZonedIso(local, tz){ /* "YYYY-MM-DDTHH:MM" typed in the business time zone -> UTC ISO */
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(local || ""); if(!m) return "";
+  var g = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  function off(t){ var p = {}; new Intl.DateTimeFormat("en-US", { timeZone:tz, hourCycle:"h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit" }).formatToParts(new Date(t)).forEach(function(x){ p[x.type] = x.value; }); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(t / 1000) * 1000; }
+  var t = g - off(g); t = g - off(t); return new Date(t).toISOString();
+}
+function bkHtml(){
+  var h = '<section class="bk" id="bkPanel"><h4 class="bk-h">BOOKED BY YOUR AI RECEPTIONIST</h4>';
+  if(portalMode !== "live"){
+    h += '<p class="bk-n">Sample data. When your AI answers a call and the caller picks a time, the appointment lands here, in your calendar feed and in a text to you.</p>';
+    [["Tue, Dec 8, 10:00 AM","Maria Lopez","Leak repair"],["Tue, Dec 8, 2:00 PM","Devon Carter","Water heater quote"],["Wed, Dec 9, 9:00 AM","Priya Shah","Drain cleaning"]].forEach(function(r){ h += '<div class="bk-row"><b>' + r[0] + '</b><span>' + r[1] + ' &middot; ' + r[2] + '</span></div>'; });
+    return h + '</section>';
+  }
+  if(BK.err) return h + '<p class="bk-n bk-bad">Could not load bookings: ' + esc(BK.err) + '. If this says the route is missing, the booking update is not installed on the server yet.</p></section>';
+  if(!BK.d) return h + '<p class="bk-n">Loading&hellip;</p></section>';
+  var d = BK.d, c = d.config || {}, tz = c.timezone, edit = can("tasks", "e"), booked = (d.upcoming || []).filter(function(x){ return x.status === "booked"; });
+  h += '<p class="bk-n">' + (d.enabled ? 'On. Callers can book the open times below, and the AI never offers a time that is taken.' : 'Off. Turn it on and set your hours so the AI can book callers into real time slots instead of only taking a message.') + '</p>';
+  if(BK.msg) h += '<p class="bk-n bk-ok">' + esc(BK.msg) + '</p>';
+  h += booked.length ? booked.map(function(b){ return '<div class="bk-row"><b>' + esc(bkWhen(b.start, tz)) + '</b><span>' + esc(b.name || "Caller") + (b.phone ? ' &middot; ' + esc(b.phone) : '') + '</span>' + (edit ? '<button type="button" class="bk-x" data-bkcancel="' + esc(b.id) + '">Cancel</button>' : '') + '</div>'; }).join("") : '<p class="bk-n">No upcoming AI bookings yet.</p>';
+  if(edit){
+    var hrs = c.hours || {};
+    h += '<form id="bkHours" class="bk-form"><h5>OPEN HOURS FOR AI BOOKING <small>(' + esc(tz) + ')</small></h5>';
+    h += '<label class="bk-on"><input type="checkbox" id="bkNative"' + (c.native ? " checked" : "") + '> Let the AI book appointments by phone</label><div class="bk-days">';
+    BK_DAYS.forEach(function(dv){ var w = hrs[dv[0]] || [], one = w.length === 1, multi = w.length > 1; BK.multi[dv[0]] = multi ? w : null;
+      h += '<div class="bk-day"><label><input type="checkbox" data-bkon="' + dv[0] + '"' + (w.length ? " checked" : "") + '> ' + dv[1] + '</label>' +
+        (multi ? '<span class="bk-multi">' + w.map(function(x){ return x[0] + "-" + x[1]; }).join(", ") + ' (kept as set)</span>' : '<input type="time" data-bko="' + dv[0] + '" value="' + (one ? w[0][0] : "09:00") + '"> to <input type="time" data-bkc="' + dv[0] + '" value="' + (one ? w[0][1] : "17:00") + '">') + '</div>'; });
+    h += '</div><div class="bk-opts"><label>Appointment length (min)<input type="number" id="bkDur" min="10" max="480" value="' + (c.duration_min || 60) + '"></label><label>Gap between (min)<input type="number" id="bkBuf" min="0" max="240" value="' + (c.buffer_min || 0) + '"></label><label>Notice needed (hours)<input type="number" id="bkLead" min="0" max="168" value="' + (c.min_lead_time_hours == null ? 2 : c.min_lead_time_hours) + '"></label><label>Book up to (days ahead)<input type="number" id="bkAhead" min="1" max="60" value="' + (c.max_days_ahead || 14) + '"></label></div>';
+    h += '<button class="lw-btn" type="submit">Save hours</button></form>';
+    h += '<form id="bkBlock" class="bk-form"><h5>BLOCK TIME OFF <small>(the AI will not offer these times)</small></h5><div class="bk-opts"><label>From<input type="datetime-local" id="bkFrom" required></label><label>To<input type="datetime-local" id="bkTo" required></label><label>Note<input type="text" id="bkNote" maxlength="60" placeholder="Vacation, dentist..."></label></div><button class="lw-btn" type="submit">Block it</button></form>';
+  }
+  var blocks = (d.upcoming || []).filter(function(x){ return x.status === "blocked"; });
+  if(blocks.length) h += '<h5>BLOCKED</h5>' + blocks.map(function(b){ return '<div class="bk-row"><b>' + esc(bkWhen(b.start, tz)) + ' to ' + esc(bkWhen(b.end, tz)) + '</b><span>' + esc(b.note || "Blocked") + '</span>' + (edit ? '<button type="button" class="bk-x" data-bkcancel="' + esc(b.id) + '">Remove</button>' : '') + '</div>'; }).join("");
+  if(d.ics_url) h += '<h5>YOUR CALENDAR FEED</h5><p class="bk-n">Subscribe once in Google or Apple Calendar (add by URL) and every AI booking shows up there. Keep this link private. It is one way: it does not read your own calendar, so block any time you are already busy.</p><div class="bk-feed"><input type="text" readonly id="bkIcs" value="' + esc(d.ics_url) + '"><button type="button" class="lw-btn" data-bkcopy="1">Copy</button></div>';
+  return h + '</section>';
+}
+function bkWire(r){
+  r.addEventListener("click", function(e){
+    var c = e.target.closest && e.target.closest("[data-bkcancel]");
+    if(c){ if(!can("tasks", "e")) return; bkReq("POST", "/bookings/" + encodeURIComponent(c.getAttribute("data-bkcancel")) + "/cancel").then(function(){ BK.msg = "Done."; bkLoad(true); }).catch(function(x){ BK.msg = "Could not cancel: " + x.message; renderSched(); }); return; }
+    if(e.target.closest && e.target.closest("[data-bkcopy]")){ var i = $("bkIcs"); if(i){ i.select(); try { navigator.clipboard.writeText(i.value); } catch(_){ try { document.execCommand("copy"); } catch(__){} } } }
+  });
+  r.addEventListener("submit", function(e){
+    if(e.target.id === "bkHours"){
+      e.preventDefault(); if(!can("tasks", "e")) return; var hours = {};
+      BK_DAYS.forEach(function(dv){ var k = dv[0], on = r.querySelector('[data-bkon="' + k + '"]'); if(!on || !on.checked) return;
+        if(BK.multi[k]) { hours[k] = BK.multi[k]; return; }
+        var o = r.querySelector('[data-bko="' + k + '"]').value, cl = r.querySelector('[data-bkc="' + k + '"]').value; if(o && cl && o < cl) hours[k] = [[o, cl]]; });
+      var native = $("bkNative").checked;
+      if(native && !Object.keys(hours).length){ BK.msg = "Pick at least one open day, with the opening time before the closing time."; renderSched(); return; }
+      bkReq("POST", "/bookings/hours", { native:native, hours:hours, duration_min:+$("bkDur").value, buffer_min:+$("bkBuf").value, min_lead_time_hours:+$("bkLead").value, max_days_ahead:+$("bkAhead").value })
+        .then(function(j){ BK.msg = native ? "Saved. The AI can now book these hours." + (j.recompiled === false ? " (The AI prompt could not be rebuilt yet. NewSites will finish it.)" : "") : "Saved. AI booking is off."; audit("task", "booking.hours", native ? "on" : "off"); bkLoad(true); })
+        .catch(function(x){ BK.msg = "Could not save: " + x.message; renderSched(); });
+    } else if(e.target.id === "bkBlock"){
+      e.preventDefault(); if(!can("tasks", "e")) return; var tz = (BK.d && BK.d.config && BK.d.config.timezone) || "America/New_York";
+      var s = bkZonedIso($("bkFrom").value, tz), en = bkZonedIso($("bkTo").value, tz);
+      bkReq("POST", "/bookings/block", { start:s, end:en, note:$("bkNote").value }).then(function(){ BK.msg = "Blocked."; bkLoad(true); }).catch(function(x){ BK.msg = "Could not block: " + (x.message === "bad_range" ? "the end must be after the start (max 14 days)." : x.message); renderSched(); });
+    }
+  });
+}
+
 function fmt12(t){ var m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); if(!m) return t || ""; var h = +m[1], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return (h < 10 ? "0" : "") + h + ":" + m[2] + " " + ap; }
 function renderSched(){
   var root = $("vwSched"); if(!root) return;
@@ -4582,11 +4665,13 @@ function renderSched(){
   var h = '<div class="lw-kpis"><div class="lw-kpi"><b>' + rows.length + '</b><small>Appointments today</small></div><div class="lw-kpi"><b>' + fu + '</b><small>Follow-ups scheduled by your bots</small></div></div>';
   if(edit) h += '<form class="lw-row lw-comp" id="lwApptForm" autocomplete="off" style="margin-bottom:12px"><div class="lw-f"><label for="lwaT">Time</label><input class="lw-in" id="lwaT" type="time" required value="09:00"></div><div class="lw-f grow"><label for="lwaN">Appointment</label><input class="lw-in" id="lwaN" maxlength="80" placeholder="Quote call" required></div><div class="lw-f grow"><label for="lwaW">Client</label><input class="lw-in" id="lwaW" maxlength="80" placeholder="Client or company"></div><div class="lw-f"><label for="lwaO">Booked by</label><select class="lw-in" id="lwaO">' + ownerKeys().map(function(k){ return '<option value="' + k + '"' + (k === "concierge" ? " selected" : "") + '>' + esc(P[k].n) + '</option>'; }).join("") + '</select></div><button class="lw-btn" type="submit">Add</button></form>';
   h += rows.length ? '<div class="sv">' + rows.map(function(s, i){ var p = P[s.o] || P.you; return '<div class="sv-row' + (s.hot ? " hot" : "") + '" style="animation-delay:' + (i * 70) + 'ms"><span class="sv-time">' + fmt12(s.time) + '</span><div><div class="sv-ttl">' + esc(s.t) + '</div><div class="sv-sub">' + esc(s.who) + '</div></div><div class="sv-by"><img alt="" src="' + (AV[s.o] || AV.you) + '">' + esc(p.n) + '</div>' + (edit ? '<button type="button" class="sv-x" data-adel="' + s.id + '" aria-label="Remove appointment">&times;</button>' : "") + '</div>'; }).join("") + '</div>' : '<p class="lw-note">Nothing on today\'s schedule. Add an appointment above.</p>';
+  if(portalMode === "live") bkLoad();
+  h += bkHtml();
   root.innerHTML = h;
   var m = $("wsMeta"); if(m && portalTab === "scheduling") m.textContent = rows.length + " today";
 }
 function initSchedEvents(){
-  var r = $("vwSched");
+  var r = $("vwSched"); bkWire(r);
   r.addEventListener("submit", function(e){
     if(e.target.id !== "lwApptForm") return; e.preventDefault(); if(!can("tasks", "e")) return;
     var a = { id:uid("a"), time:$("lwaT").value, t:$("lwaN").value.trim().slice(0, 80), who:$("lwaW").value.trim().slice(0, 80) || "Walk-in", o:$("lwaO").value, hot:false };
