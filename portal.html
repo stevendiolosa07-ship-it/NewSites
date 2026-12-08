@@ -1294,6 +1294,7 @@ body{overflow-x:hidden}
 .bk-form{margin-top:6px}.bk-on{display:block;font-size:16px;margin:8px 0 12px;color:#f4ecd2}.bk-days{display:grid;gap:8px}.bk-day{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}.bk-day>label{min-width:70px}.bk-day input[type=time],.bk-opts input,.bk-feed input{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:8px;color:#f4ecd2;padding:8px 10px;font:inherit;font-size:16px}.bk-multi{color:#9a8f73}
 .bk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.bk-opts label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#d8cfb4}
 .bk-feed{display:flex;gap:10px;flex-wrap:wrap}.bk-feed input{flex:1;min-width:220px}
+.bk-tz{margin:6px 0 14px}.bk-tz label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#d8cfb4}.bk-tz label.bk-on{flex-direction:row;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:16px;line-height:1.45}.bk-tz select{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:8px;color:#f4ecd2;padding:10px 12px;font:inherit;font-size:16px;max-width:360px}.bk-tz select option{background:#14110a;color:#f4ecd2}
 </style>
 </head>
 <body>
@@ -4595,9 +4596,24 @@ function bkReq(method, path, body){
 }
 function bkLoad(force){
   if(portalMode !== "live" || BK.busy || (BK.loaded && !force)) return; BK.busy = true;
-  bkReq("GET", "/bookings").then(function(j){ BK.d = j; BK.err = ""; }).catch(function(e){ BK.err = e.message; }).then(function(){ BK.busy = false; BK.loaded = true; if(portalTab === "scheduling") renderSched(); });
+  bkReq("GET", "/bookings").then(function(j){ BK.d = j; BK.err = ""; }).catch(function(e){ BK.err = e.message; }).then(function(){ BK.busy = false; BK.loaded = true; bkSyncTz(); if(portalTab === "scheduling") renderSched(); });
 }
 function bkWhen(iso, tz){ try { return new Intl.DateTimeFormat("en-US", { timeZone:tz || undefined, weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" }).format(new Date(iso)); } catch(e){ return iso; } }
+var BK_TZ = [["America/New_York","Eastern (New York)"],["America/Chicago","Central (Chicago)"],["America/Denver","Mountain (Denver)"],["America/Phoenix","Arizona (no daylight time)"],["America/Los_Angeles","Pacific (Los Angeles)"],["America/Anchorage","Alaska"],["Pacific/Honolulu","Hawaii"]];
+function bkDeviceTz(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){ return ""; } }
+function bkTzName(z){ for(var i = 0; i < BK_TZ.length; i++) if(BK_TZ[i][0] === z) return BK_TZ[i][1]; return String(z || "").replace(/_/g, " "); }
+function bkTzOptions(cur){ var seen = {}, out = [];
+  BK_TZ.forEach(function(z){ seen[z[0]] = 1; out.push(z); });
+  [cur, bkDeviceTz()].forEach(function(z){ if(z && !seen[z]){ seen[z] = 1; out.push([z, bkTzName(z)]); } });
+  return out.map(function(z){ return '<option value="' + esc(z[0]) + '"' + (z[0] === cur ? " selected" : "") + '>' + esc(z[1]) + '</option>'; }).join(""); }
+function bkSyncTz(){ /* "follow my location": tell the server which zone this device is in; it only acts if the owner switched Follow on */
+  var c = BK.d && BK.d.config, dev = bkDeviceTz();
+  if(!c || !c.follow_device_tz || !dev || dev === c.timezone || BK.tzTried === dev || !can("tasks", "e")) return;
+  BK.tzTried = dev;
+  bkReq("POST", "/bookings/device-tz", { timezone: dev }).then(function(j){
+    if(j && j.changed){ BK.msg = "Your open hours now run on " + bkTzName(j.timezone) + " time, because you opened the portal from there."; bkLoad(true); }
+  }).catch(function(){});
+}
 function bkZonedIso(local, tz){ /* "YYYY-MM-DDTHH:MM" typed in the business time zone -> UTC ISO */
   var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(local || ""); if(!m) return "";
   var g = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
@@ -4620,7 +4636,8 @@ function bkHtml(){
   if(edit){
     var hrs = c.hours || {};
     h += '<form id="bkHours" class="bk-form"><h5>OPEN HOURS FOR AI BOOKING <small>(' + esc(tz) + ')</small></h5>';
-    h += '<label class="bk-on"><input type="checkbox" id="bkNative"' + (c.native ? " checked" : "") + '> Let the AI book appointments by phone</label><div class="bk-days">';
+    h += '<label class="bk-on"><input type="checkbox" id="bkNative"' + (c.native ? " checked" : "") + '> Let the AI book appointments by phone</label>';
+    h += '<div class="bk-tz"><label>Time zone for these hours<select id="bkTz">' + bkTzOptions(tz) + '</select></label><label class="bk-on"><input type="checkbox" id="bkFollow"' + (c.follow_device_tz ? " checked" : "") + '> Follow my location. When I open this portal in a different time zone, my open hours move with me. This device is on ' + esc(bkTzName(bkDeviceTz()) || "an unknown time zone") + '.</label></div><div class="bk-days">';
     BK_DAYS.forEach(function(dv){ var w = hrs[dv[0]] || [], one = w.length === 1, multi = w.length > 1; BK.multi[dv[0]] = multi ? w : null;
       h += '<div class="bk-day"><label><input type="checkbox" data-bkon="' + dv[0] + '"' + (w.length ? " checked" : "") + '> ' + dv[1] + '</label>' +
         (multi ? '<span class="bk-multi">' + w.map(function(x){ return x[0] + "-" + x[1]; }).join(", ") + ' (kept as set)</span>' : '<input type="time" data-bko="' + dv[0] + '" value="' + (one ? w[0][0] : "09:00") + '"> to <input type="time" data-bkc="' + dv[0] + '" value="' + (one ? w[0][1] : "17:00") + '">') + '</div>'; });
@@ -4647,8 +4664,8 @@ function bkWire(r){
         var o = r.querySelector('[data-bko="' + k + '"]').value, cl = r.querySelector('[data-bkc="' + k + '"]').value; if(o && cl && o < cl) hours[k] = [[o, cl]]; });
       var native = $("bkNative").checked;
       if(native && !Object.keys(hours).length){ BK.msg = "Pick at least one open day, with the opening time before the closing time."; renderSched(); return; }
-      bkReq("POST", "/bookings/hours", { native:native, hours:hours, duration_min:+$("bkDur").value, buffer_min:+$("bkBuf").value, min_lead_time_hours:+$("bkLead").value, max_days_ahead:+$("bkAhead").value })
-        .then(function(j){ BK.msg = native ? "Saved. The AI can now book these hours." + (j.recompiled === false ? " (The AI prompt could not be rebuilt yet. NewSites will finish it.)" : "") : "Saved. AI booking is off."; audit("task", "booking.hours", native ? "on" : "off"); bkLoad(true); })
+      bkReq("POST", "/bookings/hours", { native:native, hours:hours, duration_min:+$("bkDur").value, buffer_min:+$("bkBuf").value, min_lead_time_hours:+$("bkLead").value, max_days_ahead:+$("bkAhead").value, timezone:$("bkTz").value, follow_device_tz:$("bkFollow").checked })
+        .then(function(j){ BK.tzTried = ""; BK.msg = native ? "Saved. The AI can now book these hours." + (j.recompiled === false ? " (The AI prompt could not be rebuilt yet. NewSites will finish it.)" : "") : "Saved. AI booking is off."; audit("task", "booking.hours", native ? "on" : "off"); bkLoad(true); })
         .catch(function(x){ BK.msg = "Could not save: " + x.message; renderSched(); });
     } else if(e.target.id === "bkBlock"){
       e.preventDefault(); if(!can("tasks", "e")) return; var tz = (BK.d && BK.d.config && BK.d.config.timezone) || "America/New_York";
