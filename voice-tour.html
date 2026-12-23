@@ -251,31 +251,23 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 @media (max-width: 420px) { .brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* screen takeover: shows the function a visitor asks for (sample steps only) */
-.tk { position: fixed; inset: 0; z-index: 60; background: #05060c; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+.tk { position: fixed; inset: 0; z-index: 60; background: #05060c; }
 .tk[hidden] { display: none; }
-.tk-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.tk-head h2 { margin: 0; color: var(--head); font-size: 22px; }
-.tk-words { color: var(--muted); margin: 0; font-size: 13px; overflow-wrap: anywhere; }
-.tk-words:empty { display: none; }
-.tk-stage { position: relative; flex: 1; min-height: 0; border: 1px solid var(--gold); border-radius: 14px; overflow: hidden; }
-.tk-stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #05060c; }
-.tk-shield { position: absolute; inset: 0; }
-.tk-shield[hidden] { display: none; }
-.tk-ring { position: absolute; border: 2px solid var(--gold-bright); border-radius: 14px; box-shadow: 0 0 24px rgba(212,175,55,.55); pointer-events: none; opacity: 0; transition: opacity .3s; }
-.tk-ring.on { opacity: 1; }
+.tk-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tk iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #05060c; }
 .tk-cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; filter: drop-shadow(0 2px 6px #000); }
 .tk-cursor.tap::after { content: ""; position: absolute; left: -12px; top: -12px; width: 30px; height: 30px; border: 2px solid var(--gold-bright); border-radius: 50%; animation: tktap .7s ease-out forwards; }
 @keyframes tktap { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
-.tk ol { list-style: none; margin: 0; padding: 0; }
-.tk li { display: none; font-size: 14px; }
-.tk li::before { content: "Step " attr(data-n) " of 4: "; color: var(--gold-bright); }
-.tk li.on { display: list-item; }
-.tk li.on:has(~ li.on) { display: none; }
-.tk-say { min-height: 1.3em; max-height: 3.9em; overflow-y: auto; color: var(--gold-bright); margin: 0; font-size: 14px; }
-.tk-acts { display: flex; gap: 8px; flex-wrap: wrap; }
-.tk-acts a { text-decoration: none; display: inline-flex; align-items: center; }
+.tk-acts { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.tk-acts button { box-shadow: 0 4px 18px rgba(0,0,0,.7); }
+@media (max-width: 640px) { .tk-acts { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }   /* clear of the site's own corner buttons */
+#tkMic { width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 1px solid var(--gold); background: #0c0e18; color: var(--gold-bright); display: grid; place-items: center; cursor: pointer; }
+#tkMic[hidden] { display: none; }
+#tkMic svg { width: 26px; height: 26px; fill: currentColor; }
+#tkMic.live { background: var(--gold); color: #05060c; animation: tkpulse 1.1s ease-in-out infinite; }
+@keyframes tkpulse { 50% { box-shadow: 0 0 0 10px rgba(212,175,55,.25); } }
 .tk-offer { align-self: flex-start; }
-@media (prefers-reduced-motion: reduce) { .tk-ring { transition: none; } .tk-cursor.tap::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-cursor.tap::after, #tkMic.live { animation: none; } }
 </style>
 </head>
 <body>
@@ -471,21 +463,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 </div>
 
 <div class="tk" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" hidden>
-  <div class="tk-head"><h2 id="tkTitle"></h2><span class="tag" id="tkTag"></span></div>
-  <p class="tk-words" id="tkWords"></p>
-  <div class="tk-stage" id="tkStage">
-    <iframe id="tkFrame" title="The NewSites website, shown by the AI Guide"></iframe>
-    <div class="tk-shield" id="tkShield"></div>
-    <div class="tk-ring" id="tkRing"></div>
-    <svg class="tk-cursor" id="tkCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f4d67a" stroke="#05060c" stroke-width="1.5"/></svg>
-  </div>
-  <ol id="tkSteps"></ol>
-  <p class="tk-say" id="tkSay" aria-live="polite"></p>
+  <h2 class="tk-sr" id="tkTitle"></h2>
+  <p class="tk-sr" id="tkSay" aria-live="polite"></p>
+  <iframe id="tkFrame" title="The NewSites website, shown by the AI Guide"></iframe>
+  <svg class="tk-cursor" id="tkCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f4d67a" stroke="#05060c" stroke-width="1.5"/></svg>
   <div class="tk-acts">
     <button type="button" class="gold" id="tkClose">Back to the chat</button>
-    <button type="button" class="mini" id="tkMic">Say a feature</button>
-    <button type="button" class="mini" id="tkLook">Let me look</button>
-    <a class="mini" href="index.html#contact">Book a demo</a>
+    <button type="button" id="tkMic" aria-label="Talk to it" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg></button>
   </div>
 </div>
 
@@ -1024,7 +1008,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     return null;
   }
 
-  var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkRing = $('#tkRing'), tkCursor = $('#tkCursor'), tkShield = $('#tkShield');
+  var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkCursor = $('#tkCursor');
   var tkTimers = [], tkRun = 0, tkAt = null, tkPos = { x: 40, y: 40 };
   function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.querySelector('#plan-matrix') ? d : null; } catch (e) { return null; } }
   function whenSite(run, then, tries) {
@@ -1034,18 +1018,12 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     tkTimers.push(setTimeout(function () { whenSite(run, then, (tries || 0) + 1); }, 100));
   }
   function place(x, y) { tkPos = { x: x, y: y }; tkCursor.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
-  function ringOn(el) {
-    var r = el.getBoundingClientRect(), W = tkFrame.clientWidth, H = tkFrame.clientHeight;
-    var top = Math.max(4, r.top), left = Math.max(4, r.left), bottom = Math.min(H - 4, r.bottom), right = Math.min(W - 4, r.right);
-    tkRing.style.cssText = 'top:' + top + 'px;left:' + left + 'px;width:' + Math.max(0, right - left) + 'px;height:' + Math.max(0, bottom - top) + 'px';
-    tkRing.classList.add('on');
-  }
   /* glide the pointer and scroll the page together, so the visitor watches it travel */
   function travel(sel, run, done) {
     var d = frameDoc(), w = tkFrame.contentWindow, el = d && d.querySelector(sel);
     if (!el || !el.offsetHeight) return done(false);
     d.documentElement.style.scrollBehavior = 'auto';
-    tkRing.classList.remove('on'); tkCursor.classList.remove('tap'); delete tkEl.dataset.stop;
+    tkCursor.classList.remove('tap'); delete tkEl.dataset.stop;
     var head = el.querySelector('h1, h2, h3') || el, y0 = w.scrollY, x0 = tkPos.x, p0 = tkPos.y, t0 = null, ms = reduce ? 1 : 1800;
     function step(now) {
       if (run !== tkRun) return;
@@ -1059,7 +1037,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       tkTimers.push(setTimeout(function () {                               /* one last correction after the reveal animation */
         if (run !== tkRun) return;
         w.scrollTo(0, w.scrollY + el.getBoundingClientRect().top - 84);
-        ringOn(el); tkCursor.classList.add('tap'); tkAt = el; tkEl.dataset.stop = sel; done(true);
+        tkCursor.classList.add('tap'); tkAt = el; tkEl.dataset.stop = sel; done(true);
       }, reduce ? 0 : 450));
     }
     tkAt = null; requestAnimationFrame(step);
@@ -1071,7 +1049,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       tkTimers.push(setTimeout(function () { tourFrom(i + 1, stops, run); }, ok ? 3200 : 0));
     });
   }
-  function stopRun() { tkRun++; tkTimers.forEach(clearTimeout); tkTimers = []; tkRing.classList.remove('on'); tkAt = null; delete tkEl.dataset.stop; }
+  function stopRun() { tkRun++; tkTimers.forEach(clearTimeout); tkTimers = []; tkAt = null; delete tkEl.dataset.stop; }
   function closeTakeover() {
     if (tkEl.hidden) return;
     stopRun(); tkEl.hidden = true; document.body.style.overflow = '';
@@ -1081,27 +1059,28 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     var fresh = tkEl.hidden;
     stopRun(); var run = tkRun;
     $('#tkTitle').textContent = demo.title;
-    $('#tkTag').textContent = 'Free preview \u00b7 view only' + (demo.steps.length ? ' \u00b7 sample steps' : '');
-    $('#tkWords').textContent = words ? 'You asked: \u201c' + words + '\u201d' : '';
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
-    var list = $('#tkSteps'); list.textContent = '';
-    demo.steps.forEach(function (step, i) {
-      var li = document.createElement('li'); li.textContent = step; li.dataset.n = i + 1; list.appendChild(li);
-      tkTimers.push(setTimeout(function () { li.classList.add('on'); }, i * 2200));
-    });
-    tkShield.hidden = false; $('#tkLook').hidden = false;
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
     if (!tkFrame.getAttribute('src')) tkFrame.setAttribute('src', 'index.html');
     if (fresh) place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
-    whenSite(run, function () {
+    whenSite(run, function (doc) {
+      handOver(doc);
       tkTimers.push(setTimeout(function () { demo.stops ? tourFrom(0, demo.stops, run) : travel(demo.at, run, function () {}); }, 300));
     });
     $('#tkClose').focus();
   }
-  /* "Let me look": the guide stops and the visitor scrolls the page themselves */
-  $('#tkLook').addEventListener('click', function () { stopRun(); tkShield.hidden = true; this.hidden = true; tkCursor.style.transform = 'translate(-60px,-60px)'; $('#tkSay').textContent = 'Your turn. Scroll the site yourself.'; });
-  $('#tkMic').addEventListener('click', function () { elMic.click(); this.textContent = tk.listening ? 'Listening. Tap to send' : 'Say a feature'; });
-  new MutationObserver(function () { $('#tkMic').textContent = tk.listening ? 'Listening. Tap to send' : 'Say a feature'; $('#tkMic').hidden = elMic.disabled; }).observe(elMic, { attributes: true });
+  /* it is the normal website: the moment the visitor scrolls or taps it, the guide lets go */
+  function letGo() { stopRun(); tkCursor.style.transform = 'translate(-60px,-60px)'; }
+  function handOver(doc) {
+    if (doc.__tkHanded) return; doc.__tkHanded = true;
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (n) { doc.addEventListener(n, letGo, { passive: true }); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTakeover(); else letGo(); });
+  }
+  function micState() {
+    var m = $('#tkMic'); m.classList.toggle('live', !!tk.listening); m.setAttribute('aria-pressed', tk.listening ? 'true' : 'false'); m.hidden = elMic.disabled;
+  }
+  $('#tkMic').addEventListener('click', function () { elMic.click(); micState(); });
+  new MutationObserver(micState).observe(elMic, { attributes: true });
   $('#tkStart').addEventListener('click', function () { openTakeover(TOUR, ''); });
   /* "Show me automatically" takes the screen; "Ask me first" offers a button; "Listen only" leaves the screen alone. */
   function takeOver(text) {
