@@ -483,6 +483,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   <p class="tk-say" id="tkSay" aria-live="polite"></p>
   <div class="tk-acts">
     <button type="button" class="gold" id="tkClose">Back to the chat</button>
+    <button type="button" class="mini" id="tkMic">Say a feature</button>
     <button type="button" class="mini" id="tkLook">Let me look</button>
     <a class="mini" href="index.html#contact">Book a demo</a>
   </div>
@@ -1001,24 +1002,25 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     { id: 'crm', at: '#crm', re: /\bcrm\b|contacts|pipeline|my leads/, title: 'CRM and pipeline', steps: ['Calls, forms and texts become contacts', 'Each keeps its source and history', 'You move them through stages', 'The list shows who needs you first'] }
   ];
   var CUSTOM = { id: 'custom', at: '#enterprise-build', title: 'Custom agent', steps: ['You describe the job in your own words', 'The NewSites team builds it, with a quote and timeline by email', 'It is attached to your tools', 'A person on your team approves what matters'] };
-  var asksToDo = /\b(can|could|will|would|show|want|need|make|have|help|let|please|do|handle)\b|^(book|post|text|call|answer|follow|send|build|remind|score|ask|create|chase)\b/;
-  /* places on the real website the guide can walk to when asked to show them */
+  /* naming a feature is enough to go there: "CRM", "leads", "team". The first list that matches wins. */
   var PLACES = [
-    { at: '#plan-matrix', re: /pric(e|es|ing)|plans?\b/, title: 'Plans and pricing' },
+    { at: '#conversations', re: /\bcalls?\b|phone|\btexts?\b|\bsms\b|message|conversation/, title: 'Calls and texts' },
+    { at: '#leads', re: /\bleads?\b/, title: 'Lead scoring' },
+    { at: '#workspace', re: /\bteam\b|\bagents?\b|workspace|calendar|dashboard/, title: 'Your AI agent team' },
+    { at: '#plan-matrix', re: /pric(e|es|ing)|\bplans?\b|\bcost|how much/, title: 'Plans and pricing' },
     { at: '#faq', re: /\bfaq\b|common questions/, title: 'Common questions' },
     { at: '#contact', re: /contact|sign(ing)? ?up|get(ting)? started/, title: 'Get started' },
     { at: '#enterprise', re: /enterprise/, title: 'Enterprise' },
-    { at: '#calculator', re: /calculator|losing|lost revenue/, title: 'Missed revenue calculator' }
+    { at: '#calculator', re: /calculator|lost revenue/, title: 'Missed revenue calculator' }
   ];
   var TOUR = { id: 'tour', title: 'Website tour', steps: [], stops: ['#workspace', '#conversations', '#calculator', '#crm', '#leads', '#social', '#website', '#enterprise-build', '#plan-matrix', '#contact'] };
   function matchDemo(text) {
-    var t = text.toLowerCase(), i;
+    var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
-    if (/\b(show|take|go to|see|view|scroll)\b/.test(t)) for (i = 0; i < PLACES.length; i++) if (PLACES[i].re.test(t)) return { id: 'place', at: PLACES[i].at, title: PLACES[i].title, steps: [] };
-    if (/\b(how much|cost|price|pricing)\b/.test(t)) return null;
+    if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
     if (/\bcustom\b|\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
-    if (!asksToDo.test(t)) return null;
     for (i = 0; i < DEMOS.length; i++) if (DEMOS[i].re.test(t)) return DEMOS[i];
+    for (i = 0; i < PLACES.length; i++) if (PLACES[i].re.test(t)) return { id: 'place', at: PLACES[i].at, title: PLACES[i].title, steps: [] };
     return null;
   }
 
@@ -1076,6 +1078,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     if (!coarse && !elIn.disabled) elIn.focus();
   }
   function openTakeover(demo, words) {
+    var fresh = tkEl.hidden;
     stopRun(); var run = tkRun;
     $('#tkTitle').textContent = demo.title;
     $('#tkTag').textContent = 'Free preview \u00b7 view only' + (demo.steps.length ? ' \u00b7 sample steps' : '');
@@ -1089,7 +1092,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     tkShield.hidden = false; $('#tkLook').hidden = false;
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
     if (!tkFrame.getAttribute('src')) tkFrame.setAttribute('src', 'index.html');
-    place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
+    if (fresh) place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
     whenSite(run, function () {
       tkTimers.push(setTimeout(function () { demo.stops ? tourFrom(0, demo.stops, run) : travel(demo.at, run, function () {}); }, 300));
     });
@@ -1097,12 +1100,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   }
   /* "Let me look": the guide stops and the visitor scrolls the page themselves */
   $('#tkLook').addEventListener('click', function () { stopRun(); tkShield.hidden = true; this.hidden = true; tkCursor.style.transform = 'translate(-60px,-60px)'; $('#tkSay').textContent = 'Your turn. Scroll the site yourself.'; });
+  $('#tkMic').addEventListener('click', function () { elMic.click(); this.textContent = tk.listening ? 'Listening. Tap to send' : 'Say a feature'; });
+  new MutationObserver(function () { $('#tkMic').textContent = tk.listening ? 'Listening. Tap to send' : 'Say a feature'; $('#tkMic').hidden = elMic.disabled; }).observe(elMic, { attributes: true });
   $('#tkStart').addEventListener('click', function () { openTakeover(TOUR, ''); });
   /* "Show me automatically" takes the screen; "Ask me first" offers a button; "Listen only" leaves the screen alone. */
   function takeOver(text) {
-    closeTakeover();
     var demo = matchDemo(text);
-    if (!demo || st.listen) return;
+    if (!demo || st.listen) return;                  /* small talk leaves an open view where it is */
     if (st.mode === 'take') { openTakeover(demo, text); return; }
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mini tk-offer'; b.textContent = 'Show me: ' + demo.title;
     b.addEventListener('click', function () { openTakeover(demo, text); });
