@@ -250,6 +250,22 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 }
 @media (max-width: 420px) { .brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* screen takeover: shows the function a visitor asks for (sample steps only) */
+.tk { position: fixed; inset: 0; z-index: 60; background: rgba(4,5,10,.96); overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; }
+.tk[hidden] { display: none; }
+.tk-box { width: 100%; max-width: 640px; margin: auto 0; background: var(--panel); border: 1px solid var(--gold); border-radius: 18px; padding: 22px; }
+.tk-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tk-head h2 { margin: 0; color: var(--head); font-size: 28px; }
+.tk-words { color: var(--muted); margin: 12px 0 0; overflow-wrap: anywhere; }
+.tk ol { list-style: none; margin: 18px 0; padding: 0; counter-reset: s; }
+.tk li { counter-increment: s; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--panel2); opacity: .25; transition: opacity .4s, border-color .4s; }
+.tk li::before { content: counter(s) ". "; color: var(--gold-bright); }
+.tk li.on { opacity: 1; border-color: var(--line2); }
+.tk-say { min-height: 1.4em; color: var(--gold-bright); margin: 0 0 14px; }
+.tk-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.tk-acts a { text-decoration: none; display: inline-flex; align-items: center; }
+.tk-offer { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) { .tk li { transition: none; } }
 </style>
 </head>
 <body>
@@ -441,6 +457,19 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   <button type="button" class="pshow" id="pTalk">Talk to it</button>
   <button type="button" class="pshow" id="pShow">Show me</button>
   <button type="button" class="pshow" id="pFull">Full view</button>
+</div>
+
+<div class="tk" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" hidden>
+  <div class="tk-box">
+    <div class="tk-head"><h2 id="tkTitle"></h2><span class="tag">Sample preview</span></div>
+    <p class="tk-words" id="tkWords"></p>
+    <ol id="tkSteps"></ol>
+    <p class="tk-say" id="tkSay" aria-live="polite"></p>
+    <div class="tk-acts">
+      <button type="button" class="gold" id="tkClose">Back to the chat</button>
+      <a class="mini" href="index.html#contact">Book a demo</a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -795,6 +824,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     unlockAudio();
     elIn.value = '';
     addMsg('you', text);
+    takeOver(text);
     var bubble = addMsg('ai', '…'); bubble.classList.add('pending');
     tk.cur = { text: text, bubble: bubble, spoken: '', got: false };
     tk.busy = true; tk.streamDone = false; tk.q = [];
@@ -870,6 +900,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     if (b.classList.contains('pending')) { b.textContent = ''; b.classList.remove('pending'); }
     tk.cur.spoken += (tk.cur.spoken ? ' ' : '') + it.text;
     b.textContent = tk.cur.spoken; elLog.scrollTop = elLog.scrollHeight;
+    if (!tkEl.hidden) $('#tkSay').textContent = it.text;
     setStatus('speaking', 'Speaking');
     var done = function () { if (it.url) URL.revokeObjectURL(it.url); tk.playing = false; ai.onended = null; ai.onerror = null; pump(); };
     if (!it.url) { setTimeout(done, Math.min(6000, Math.max(900, it.text.split(/\s+/).length * 330))); return; }
@@ -934,6 +965,62 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   elStop.addEventListener('click', function () { stopTalk(false); });
   $$('.sug').forEach(function (b) { b.addEventListener('click', function () { sendMessage(b.textContent); }); });
   window.addEventListener('pagehide', function () { stopTalk(true); });
+
+  /* ---------- screen takeover: the visitor asks for a function and the screen shows how it goes ----------
+     It only illustrates the steps with sample wording. Nothing is booked, sent or posted. */
+  var DEMOS = [
+    { id: 'textback', re: /missed[ -]?calls?|text (them |me |people |callers? )?back/, title: 'Missed-call text-back', steps: ['A call comes in and nobody can pick up', 'The caller gets a text back in seconds', 'The AI replies and collects what they need', 'They appear in your CRM as a new lead'] },
+    { id: 'calls', re: /answer(ing)? (my |the |our )?(phone|calls?)|receptionist|pick(s|ing)? up/, title: 'Call answering', steps: ['The AI says it is your AI assistant and the call may be recorded', 'It answers from your services, prices and hours', 'Anything it is unsure of goes to a person', 'The transcript is saved to your portal'] },
+    { id: 'booking', re: /\bbook(ing)?\b(?! (a )?demo)|appointment|schedul/, title: 'Booking', steps: ['A caller asks for a time', 'The AI checks your real open hours', 'It books a slot that is not taken', 'You get a text and it shows on your calendar'] },
+    { id: 'score', re: /scor(e|ing)|hot leads?|qualif/, title: 'Lead scoring', steps: ['A new inquiry arrives', 'It is scored by how ready they are to buy', 'A hot lead alerts you right away', 'It opens an urgent task for follow-up'] },
+    { id: 'quote', re: /quote|estimate|follow(ing)?[ -]?up/, title: 'Quote follow-up', steps: ['A quote goes quiet', 'A follow-up is drafted for your approval', 'You approve and it goes out', 'Any reply is handed to your sales person'] },
+    { id: 'reviews', re: /reviews?\b/, title: 'Review requests', steps: ['A job is marked finished', 'The customer is asked for an honest review', 'A complaint comes to you first', 'Reply drafts wait for your OK'] },
+    { id: 'winback', re: /win(ning)?[ -]?back|old customers|went quiet|reactivat/, title: 'Customer win-back', steps: ['Customers who went quiet are found', 'A friendly invite is drafted', 'You approve what goes out', 'Replies come back to your CRM'] },
+    { id: 'social', re: /social|facebook|instagram|tiktok|linkedin|\bpost(s|ing)?\b/, title: 'Social posts', steps: ['The AI writes a post for your business', 'It designs a branded visual card', 'You approve it', 'One click publishes it to your Facebook Page'] },
+    { id: 'website', re: /web ?site|landing page/, title: 'Your website', steps: ['You share your services and branding', 'A one-page site is built', 'It goes live, usually within 24 hours', 'Its forms feed your CRM'] },
+    { id: 'crm', re: /\bcrm\b|contacts|pipeline|my leads/, title: 'CRM and pipeline', steps: ['Calls, forms and texts become contacts', 'Each keeps its source and history', 'You move them through stages', 'The list shows who needs you first'] }
+  ];
+  var CUSTOM = { id: 'custom', title: 'Custom agent', steps: ['You describe the job in your own words', 'The NewSites team builds it, with a quote and timeline by email', 'It is attached to your tools', 'A person on your team approves what matters'] };
+  var asksToDo = /\b(can|could|will|would|show|want|need|make|have|help|let|please|do|handle)\b|^(book|post|text|call|answer|follow|send|build|remind|score|ask|create|chase)\b/;
+  function matchDemo(text) {
+    var t = text.toLowerCase();
+    if (/\b(how much|cost|price|pricing)\b/.test(t)) return null;
+    if (/\bcustom\b|\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
+    if (!asksToDo.test(t)) return null;
+    for (var i = 0; i < DEMOS.length; i++) if (DEMOS[i].re.test(t)) return DEMOS[i];
+    return null;
+  }
+  var tkEl = $('#takeover'), tkTimers = [];
+  function closeTakeover() {
+    if (tkEl.hidden) return;
+    tkTimers.forEach(clearTimeout); tkTimers = []; tkEl.hidden = true; document.body.style.overflow = '';
+    if (!coarse && !elIn.disabled) elIn.focus();
+  }
+  function openTakeover(demo, words) {
+    tkTimers.forEach(clearTimeout); tkTimers = [];
+    $('#tkTitle').textContent = demo.title;
+    $('#tkWords').textContent = 'You asked: \u201c' + words + '\u201d';
+    $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
+    var list = $('#tkSteps'); list.textContent = '';
+    demo.steps.forEach(function (step, i) {
+      var li = document.createElement('li'); li.textContent = step; list.appendChild(li);
+      tkTimers.push(setTimeout(function () { li.classList.add('on'); }, reduce ? 0 : 300 + i * 900));
+    });
+    tkEl.hidden = false; tkEl.scrollTop = 0; document.body.style.overflow = 'hidden';
+    $('#tkClose').focus();
+  }
+  /* "Show me automatically" takes the screen; "Ask me first" offers a button; "Listen only" leaves the screen alone. */
+  function takeOver(text) {
+    closeTakeover();
+    var demo = matchDemo(text);
+    if (!demo || st.listen) return;
+    if (st.mode === 'take') { openTakeover(demo, text); return; }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mini tk-offer'; b.textContent = 'Show me: ' + demo.title;
+    b.addEventListener('click', function () { openTakeover(demo, text); });
+    elLog.appendChild(b); elLog.scrollTop = elLog.scrollHeight;
+  }
+  $('#tkClose').addEventListener('click', closeTakeover);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTakeover(); });
 
   /* ================= start ================= */
   /* the options start folded on laptops and phones so the controls do not cover the portal; tall desktop screens show them */
