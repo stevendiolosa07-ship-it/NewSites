@@ -912,6 +912,10 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function finishTurn(stopped) {
     var c = tk.cur; tk.cur = null; tk.busy = false; tk.ctrl = null; tk.streamDone = true;
     elStop.hidden = true; elSend.hidden = false;
+    if (c && !c.failed && !c.spoken && !stopped) {      // the server can finish with no words: never leave a blank bubble
+      c.bubble.textContent = 'I did not get an answer to that one. Ask it another way, or tap Book Demo to talk it through.';
+      c.bubble.classList.remove('pending');
+    }
     if (c && !c.failed && c.spoken) {
       tk.hist.push({ role: 'user', text: c.text.slice(0, 500) }); tk.hist.push({ role: 'assistant', text: c.spoken.slice(0, 500) });
       tk.hist = tk.hist.slice(-6);
