@@ -265,6 +265,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 #tkMic[hidden] { display: none; }
 #tkMic svg { width: 26px; height: 26px; fill: currentColor; }
 #tkMic.live { background: var(--gold); color: #05060c; animation: tkpulse 1.1s ease-in-out infinite; }
+#tkGuide { position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #0c0e18; border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.75); }
+#tkGuide[hidden] { display: none; }
+#tkGuide b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); }
+#tkGuide p { margin: 4px 0 8px; font-size: 14px; color: var(--head); }
+#tkGuide div { display: flex; gap: 12px; align-items: center; }
+#tkGuide a { font-size: 12px; color: var(--muted); }
+@media (max-width: 640px) { #tkGuide { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); } }
 @keyframes tkpulse { 50% { box-shadow: 0 0 0 10px rgba(212,175,55,.25); } }
 .tk-offer { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .tk-cursor.tap::after, #tkMic.live { animation: none; } }
@@ -467,6 +474,11 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   <p class="tk-sr" id="tkSay" aria-live="polite"></p>
   <iframe id="tkFrame" title="The NewSites website, shown by the AI Guide"></iframe>
   <svg class="tk-cursor" id="tkCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f4d67a" stroke="#05060c" stroke-width="1.5"/></svg>
+  <div id="tkGuide" hidden>
+    <b id="tkKicker"></b>
+    <p id="tkGuideText" aria-live="polite"></p>
+    <div><button type="button" class="mini" id="tkNext">Next</button><a href="portal.html">I am a client, sign me in</a></div>
+  </div>
   <div class="tk-acts">
     <button type="button" class="gold" id="tkClose">Back to the chat</button>
     <button type="button" id="tkMic" aria-label="Talk to it" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg></button>
@@ -990,7 +1002,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   var PLACES = [
     { at: '#conversations', re: /\bcalls?\b|phone|\btexts?\b|\bsms\b|message|conversation/, title: 'Calls and texts' },
     { at: '#leads', re: /\bleads?\b/, title: 'Lead scoring' },
-    { at: '#workspace', re: /\bteam\b|\bagents?\b|workspace|calendar|dashboard/, title: 'Your AI agent team' },
+    { at: '#workspace', re: /\bteam\b|workspace|calendar/, title: 'Your AI agent team' },
     { at: '#plan-matrix', re: /pric(e|es|ing)|\bplans?\b|\bcost|how much/, title: 'Plans and pricing' },
     { at: '#faq', re: /\bfaq\b|common questions/, title: 'Common questions' },
     { at: '#contact', re: /contact|sign(ing)? ?up|get(ting)? started/, title: 'Get started' },
@@ -998,11 +1010,19 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     { at: '#calculator', re: /calculator|lost revenue/, title: 'Missed revenue calculator' }
   ];
   var TOUR = { id: 'tour', title: 'Website tour', steps: [], stops: ['#workspace', '#conversations', '#calculator', '#crm', '#leads', '#social', '#website', '#enterprise-build', '#plan-matrix', '#contact'] };
+  var PORTAL = { id: 'portal', title: 'Client portal demo', steps: [], portal: 'login' };
+  var AGENTS = [['u01', 'New Lead Responder', /new lead|lead responder/], ['u02', 'Missed Call Follow-Up', /missed call/], ['u03', 'Appointment Confirmations', /appointment|confirmation/],
+    ['u04', 'Open Slot Filler', /open slot|slot filler/], ['u05', 'Quote Follow-Up', /quote|estimate/], ['u06', 'Payment Reminders', /payment|invoice/], ['u07', 'Document Collector', /document/],
+    ['u08', 'Review Requests', /review/], ['u09', 'Customer Win-Back', /win[ -]?back/], ['u10', 'Order and Job Status', /order|job status/], ['u11', 'Change and Approval Sign-Off', /approval|change order/],
+    ['u12', 'Renewal and Deadline Reminders', /renewal|deadline/], ['u13', 'Turnover Rescue', /turnover/]];
+  function agentFor(t) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i][2].test(t)) return i; return 1; }
   function matchDemo(text) {
     var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
     if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
     if (/\bcustom\b|\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
+    if (/\bagents?\b/.test(t)) return { id: 'agents', title: 'Agent demo', steps: [], portal: 'agents', agent: agentFor(t) };
+    if (/client (log ?in|portal)|\blog ?in\b|\bsign ?in\b|\bportal\b|dashboard/.test(t)) return PORTAL;
     for (i = 0; i < DEMOS.length; i++) if (DEMOS[i].re.test(t)) return DEMOS[i];
     for (i = 0; i < PLACES.length; i++) if (PLACES[i].re.test(t)) return { id: 'place', at: PLACES[i].at, title: PLACES[i].title, steps: [] };
     return null;
@@ -1010,7 +1030,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 
   var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkCursor = $('#tkCursor');
   var tkTimers = [], tkRun = 0, tkAt = null, tkPos = { x: 40, y: 40 };
-  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.querySelector('#plan-matrix') ? d : null; } catch (e) { return null; } }
+  var tkPage = 'index.html';
+  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && d.querySelector(tkPage === 'index.html' ? '#plan-matrix' : '#portalNav') ? d : null; } catch (e) { return null; } }
+  function loadPage(page) {
+    tkPage = page;
+    if (!tkFrame.getAttribute('src')) return tkFrame.setAttribute('src', page);
+    if (!frameDoc()) tkFrame.contentWindow.location.replace(page);       /* replace: no extra Back-button entries */
+  }
   function whenSite(run, then, tries) {
     if (run !== tkRun) return;
     if (frameDoc()) return then(frameDoc());
@@ -1052,7 +1078,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function stopRun() { tkRun++; tkTimers.forEach(clearTimeout); tkTimers = []; tkAt = null; delete tkEl.dataset.stop; }
   function closeTakeover() {
     if (tkEl.hidden) return;
-    stopRun(); tkEl.hidden = true; document.body.style.overflow = '';
+    stopRun(); guide(null); tkEl.hidden = true; document.body.style.overflow = '';
     if (!coarse && !elIn.disabled) elIn.focus();
   }
   function openTakeover(demo, words) {
@@ -1061,18 +1087,101 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     $('#tkTitle').textContent = demo.title;
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
-    if (!tkFrame.getAttribute('src')) tkFrame.setAttribute('src', 'index.html');
+    guide(null);
+    loadPage(demo.portal ? 'portal.html' : 'index.html');
     if (fresh) place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
     whenSite(run, function (doc) {
       handOver(doc);
+      if (demo.portal) return startPortal(demo, run);
       tkTimers.push(setTimeout(function () { demo.stops ? tourFrom(0, demo.stops, run) : travel(demo.at, run, function () {}); }, 300));
     });
     $('#tkClose').focus();
   }
+  /* ----- the client portal, always in its sample-data mode ----- */
+  var tkNextFn = null;
+  function guide(text, next, label, demoLabel) {
+    var g = $('#tkGuide'); tkNextFn = next || null;
+    if (!text) { g.hidden = true; return; }
+    $('#tkKicker').textContent = demoLabel === false ? 'Your account' : 'Demo \u00b7 not a real account';
+    $('#tkGuideText').textContent = text;
+    var n = $('#tkNext'); n.hidden = !next; n.textContent = label || 'Next'; n.disabled = false;
+    g.hidden = false;
+  }
+  $('#tkNext').addEventListener('click', function () { var f = tkNextFn; if (f) { this.disabled = true; stopRun(); f(tkRun); } });   /* one step at a time */
+  function after(run, ms, fn) { tkTimers.push(setTimeout(function () { if (run === tkRun) fn(); }, ms)); }
+  /* glide the pointer to something in the frame, tap it, and click it */
+  function point(sel, run, done, noClick) {
+    var d = frameDoc(), el = d && d.querySelector(sel);
+    if (!el) return;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    var r = el.getBoundingClientRect(), x0 = tkPos.x, y0 = tkPos.y, x1 = r.left + Math.min(r.width / 2, 120), y1 = r.top + r.height / 2, t0 = null, ms = reduce ? 1 : 900;
+    tkCursor.classList.remove('tap');
+    requestAnimationFrame(function step(now) {
+      if (run !== tkRun) return;
+      if (t0 === null) t0 = now;
+      var k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      place(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e);
+      if (k < 1) return requestAnimationFrame(step);
+      tkCursor.classList.add('tap'); if (!noClick) el.click(); if (done) after(run, 350, done);
+    });
+  }
+  function tab(id) { return '#portalNav [data-tab="' + id + '"]'; }
+  function playAgent(i, run, then) {
+    var a = AGENTS[i];
+    point(tab('modules'), run, function () {
+      point('#portalSubnav [data-tab="m-' + a[0] + '"]', run, function () {
+        after(run, 400, function () { var u = frameDoc().querySelector('.ux'); if (u) u.scrollIntoView({ block: 'start', behavior: 'smooth' }); tkCursor.style.transform = 'translate(-60px,-60px)'; });   /* the demo has its own pointer */
+        then(a);
+      });
+    });
+  }
+  function signedIn() { try { return !!(sessionStorage.getItem('portal_token') || localStorage.getItem('portal.session:owner')); } catch (e) { return false; } }
+  function intoSample(run, then) {
+    var d = frameDoc(), lg = d.querySelector('[data-panel="login"]');
+    if (lg && !lg.hidden) return point('#portalPreview', run, then);
+    then();
+  }
+  function startPortal(demo, run) {
+    if (signedIn()) return guide('You are already signed in, so this is your own portal. The guide will not click anything.', null, '', false);
+    if (demo.portal === 'agents') {
+      var i = demo.agent;
+      var play = function (r) {
+        playAgent(i, r, function (a) {
+          guide('The ' + a[1] + ' agent running on made-up data. Nothing is sent.', function (r2) { i = (i + 1) % AGENTS.length; play(r2); }, 'Next agent');
+        });
+      };
+      return after(run, 500, function () {
+        intoSample(run, function () {
+          point(tab('agent'), run, function () { guide('Sample agent tasks. Each card is a job an AI agent owns. An agent demo plays next.'); after(run, 3500, function () { play(run); }); });
+        });
+      });
+    }
+    var STEPS = [
+      ['overview', 'Overview: total leads, new this week, hot leads and follow-ups at a glance.'],
+      ['agent', 'Agent Tasks: what the AI agents are working on, from To-Do to Complete.'],
+      ['crm', 'CRM: your contacts in one place.'],
+      ['leads', 'Lead Generation: where new leads are worked.']
+    ];
+    function show(n, r) {
+      if (n < STEPS.length) return point(tab(STEPS[n][0]), r, function () { guide(STEPS[n][1], function (r2) { show(n + 1, r2); }); });
+      playAgent(1, r, function (a) { guide('Every agent has a demo like this ' + a[1] + ' one. Say "agents" to see more.', function () { guide(null); }, 'Done'); });
+    }
+    after(run, 500, function () {
+      var d = frameDoc(), lg = d.querySelector('[data-panel="login"]');
+      if (lg && !lg.hidden) point('#portalToken', run, null, true);
+      guide('This is the client login. Clients sign in with the token we give them. Press Next to tour a sample account.', function (r) { intoSample(r, function () { show(0, r); }); });
+    });
+  }
+  /* "Client Login" tapped on the site inside this view opens the guided demo */
+  function catchLogin(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && /(portal|signin)\.html/.test(a.getAttribute('href'))) { e.preventDefault(); openTakeover(PORTAL, ''); }
+  }
   /* it is the normal website: the moment the visitor scrolls or taps it, the guide lets go */
-  function letGo() { stopRun(); tkCursor.style.transform = 'translate(-60px,-60px)'; }
+  function letGo() { stopRun(); $('#tkNext').disabled = false; tkCursor.style.transform = 'translate(-60px,-60px)'; }
   function handOver(doc) {
     if (doc.__tkHanded) return; doc.__tkHanded = true;
+    doc.addEventListener('click', catchLogin, true);
     ['wheel', 'touchstart', 'pointerdown'].forEach(function (n) { doc.addEventListener(n, letGo, { passive: true }); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTakeover(); else letGo(); });
   }
