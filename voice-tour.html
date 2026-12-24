@@ -267,6 +267,20 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 #tkMic.live { background: var(--gold); color: #05060c; animation: tkpulse 1.1s ease-in-out infinite; }
 #tkGuide { position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #0c0e18; border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.75); }
 #tkGuide[hidden] { display: none; }
+#tkGuide.mini { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: none; width: auto; max-width: 196px; padding: 8px 10px; }
+#tkGuide.mini b { font-size: 9px; margin-bottom: 5px; }
+#tkGuide.mini p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#tkGuide.mini a { display: none; }
+#tkGuide.mini button { padding: 5px 12px; font-size: 13px; }
+.tk.demo-mini iframe { height: calc(100% - 76px - env(safe-area-inset-bottom, 0px)); }   /* demos get the controls in their own strip, so nothing sits on top */
+.tk.demo-mini .tk-acts { bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+.tk.demo-mini #tkGuide.mini { display: flex; gap: 10px; align-items: center; white-space: nowrap; padding: 6px 10px; max-width: calc(100% - 16px); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+.tk.demo-mini #tkGuide.mini[hidden] { display: none; }
+.tk.demo-mini #tkGuide.mini b { margin: 0; }
+@media (max-width: 960px) {   /* narrow screens: the card goes above the buttons */
+  .tk.demo-mini iframe { height: calc(100% - 128px - env(safe-area-inset-bottom, 0px)); }
+  .tk.demo-mini #tkGuide.mini { left: 50%; transform: translateX(-50%); bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
 #tkGuide b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); }
 #tkGuide p { margin: 4px 0 8px; font-size: 14px; color: var(--head); }
 #tkGuide div { display: flex; gap: 12px; align-items: center; }
@@ -1014,7 +1028,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   var AGENTS = [['u01', 'New Lead Responder', /new lead|lead responder/], ['u02', 'Missed Call Follow-Up', /missed call/], ['u03', 'Appointment Confirmations', /appointment|confirmation/],
     ['u04', 'Open Slot Filler', /open slot|slot filler/], ['u05', 'Quote Follow-Up', /quote|estimate/], ['u06', 'Payment Reminders', /payment|invoice/], ['u07', 'Document Collector', /document/],
     ['u08', 'Review Requests', /review/], ['u09', 'Customer Win-Back', /win[ -]?back/], ['u10', 'Order and Job Status', /order|job status/], ['u11', 'Change and Approval Sign-Off', /approval|change order/],
-    ['u12', 'Renewal and Deadline Reminders', /renewal|deadline/], ['u13', 'Turnover Rescue', /turnover/]];
+    ['u12', 'Renewal and Deadline Reminders', /renewal|deadline/], ['u13', 'Turnover Rescue', /turn(er| ?over)/]];
   function agentFor(t) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i][2].test(t)) return i; return 1; }
   /* every page in the client portal: [id, spoken name, how people say it]. 'only' tabs exist in the portal alone;
      the rest are also website topics, so they open in the portal only while the visitor is already in it. */
@@ -1032,7 +1046,70 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     ['u01', 'New Lead Responder', /lead responder/, /new lead/], ['u02', 'Missed Call Follow-Up', /missed call follow/, /missed call/], ['u03', 'Appointment Confirmations', /appointment confirm/, /appointment|confirmation/],
     ['u04', 'Open Slot Filler', /slot filler|open slot/], ['u05', 'Quote Follow-Up', /quote follow/, /quote|estimate/], ['u06', 'Payment Reminders', /payment reminder/, /payment|invoice/], ['u07', 'Document Collector', /document collector/, /document/],
     ['u08', 'Review Requests', /review requests?/, /review/], ['u09', 'Customer Win-Back', /customer win[ -]?back/, /win[ -]?back/], ['u10', 'Order and Job Status Updates', /job status/, /order|status/],
-    ['u11', 'Change and Approval Sign-Off', /sign[ -]?off|change and approval/, /approval/], ['u12', 'Renewal and Deadline Reminders', /renewal|deadline reminder/, /deadline/], ['u13', 'Turnover Rescue', /turnover/]];
+    ['u11', 'Change and Approval Sign-Off', /sign[ -]?off|change and approval/, /approval/], ['u12', 'Renewal and Deadline Reminders', /renewal|deadline reminder/, /deadline/], ['u13', 'Turnover Rescue', /turn(er| ?over)/]];
+  /* the trade agents on agents.html, grouped by business: [how people say the business, [[id, name], ...]] */
+  var TRADES = [
+    [/hvac|heating|air ?condition/, [["n01-1","HVAC Parts-to-Return Tracker"],["n01-2","Commercial PM Backlog Scheduler"],["n01-3","Site Access and Service-Window Confirmations"]]],
+    [/plumb/, [["n02-1","Drain-Cable Work Authorization"],["n02-2","Plumbing Job Condition Record"],["n02-3","Crawlspace Job Qualifier"]]],
+    [/electric/, [["n03-1","Rough-In Revision Coordinator"],["n03-2","Service Scope Intake"],["n03-3","Dispatch Fee Acknowledgment"]]],
+    [/roof/, [["n04-1","Roof Callback Evidence & Punchlist"],["n04-2","Manufacturer Warranty Handoff"],["n04-3","Roof Proposal Scope Completeness"]]],
+    [/solar/, [["n05-1","Permit-to-PTO Milestone Tracker"],["n05-2","Incentive Deadline Watch"],["n05-3","Interconnection Packet Completeness Check"]]],
+    [/landscap|\blawn/, [["n06-1","Scope-Change Guard"],["n06-2","Estimate-to-Install Tracker"],["n06-3","Site-Visit Scheduler"]]],
+    [/\bpest/, [["n07-1","Route-Ready Stock Replenishment"],["n07-2","Service Record & Re-entry Sender"],["n07-3","Rodent Activity Escalation Tracker"]]],
+    [/clean(ing|er)/, [["n08-1","Turnover Dispatch Coordinator"],["n08-2","Site-Visit Quality Closeout"],["n08-3","Cancellation Slot Refiller"]]],
+    [/\bpool/, [["n09-1","Pool Account Collections"],["n09-2","Green-Pool Follow-Up Coordinator"],["n09-3","Pool Startup Handoff Tracker"]]],
+    [/garage/, [["n10-1","Broken-Spring Dispatch Triage"],["n10-2","Door Order Update Tracker"],["n10-3","Spring Spec and Warranty Handoff"]]],
+    [/locksmith/, [["n11-1","Lockout Dispatch Brief"],["n11-2","Rekey Hardware Triage"],["n11-3","Onsite Scope Approval"]]],
+    [/paint/, [["n12-1","Paint Scope Signoff"],["n12-2","Coating History & Callback Tracker"],["n12-3","Estimate Materials Explainer"]]],
+    [/remodel|contractor/, [["n13-1","Remodel Closeout & Balance Tracker"],["n13-2","Allowance Selection Tracker"],["n13-3","Sub Pay Milestone Coordinator"]]],
+    [/\bmoving\b|\bmovers?\b/, [["n14-1","Inventory-to-Bill-of-Lading Reconciler"],["n14-2","Interstate Delivery Window Watch"],["n14-3","Move-Day Arrival Coordinator"]]],
+    [/\bjunk/, [["n15-1","Load Photo Intake"],["n15-2","Dump Ticket Reconciler"],["n15-3","Donation and Salvage Handoff"]]],
+    [/restoration/, [["n16-1","Mitigation Authorization & File Builder"],["n16-2","Recoverable Depreciation Deadline Tracker"],["n16-3","Estimate Review & Revision Tracker"]]],
+    [/auto repair|mechanic/, [["n17-1","Parts-Order Completeness Checker"],["n17-2","Mobile Job Arrival Coordinator"],["n17-3","Customer-Symptom RO Verifier"]]],
+    [/auto body|body shop|collision/, [["n18-1","Parts Delay Status Coordinator"],["n18-2","Supplement Follow-up Tracker"],["n18-3","Repair Payment and Pickup Hold"]]],
+    [/dealer(ship)?s?\b(?! service)/, [["n19-1","Spot-Delivery Funding Desk"],["n19-2","Title and Deal-Jacket Tracker"],["n19-3","Lot-Ready Appointment Coordinator"]]],
+    [/\btow(ing)?\b/, [["n20-1","Impound Intake & Yard Locator"],["n20-2","Repo Property Inventory Handoff"],["n20-3","Roadside Assignment Status Tracker"]]],
+    [/detail(ing|er)|car wash/, [["n21-1","Package Scope Guard"],["n21-2","Vehicle Belongings Handoff"],["n21-3","Dealer-Service Handoff Record"]]],
+    [/\bvets?\b|veterinar/, [["n27-1","Callback & record-closure tracker"],["n27-2","Weekend ER-line request sorter"],["n27-3","Full-booked appointment handoff"]]],
+    [/groom|boarding|kennel/, [["n28-1","No-Show Gap Filler"],["n28-2","Matting Intake & Consent"],["n28-3","Groom Request Confirmation"]]],
+    [/salon|barber/, [["n30-1","Color Consultation & Correction Tracker"],["n30-2","Chemical-Service Readiness Check"],["n30-3","Gray-Transition Visit Planner"]]],
+    [/massage|\bspas?\b/, [["n31-1","Table-Time Confirmation & Vacancy Recovery"],["n31-2","Sick-Cancellation Waitlist Filler"],["n31-3","Gift-Certificate Booking Assistant"]]],
+    [/tattoo/, [["n32-1","Consult Show-Up Coordinator"],["n32-2","Tattoo Brief-to-Stencil Checker"],["n32-3","Design Change Deadline Tracker"]]],
+    [/\bgyms?\b|fitness/, [["n33-1","Trial-to-member recovery"],["n33-2","Coach roster and payroll prep"],["n33-3","Session-change confirmation"]]],
+    [/martial|karate|\bdance/, [["n34-1","Competition Weekend Coordinator"],["n34-2","Sparring Incident Log"],["n34-3","Level-Up Readiness Tracker"]]],
+    [/tutor|test prep/, [["n35-1","Lesson Continuity Tracker"],["n35-2","Waitlist Tutor Matcher"],["n35-3","Cancellation Policy Workflow"]]],
+    [/child ?care|preschool|day ?care/, [["n36-1","Classroom Coverage Coordinator"],["n36-2","Center Closure Notifier"],["n36-3","Sign-In/Out Exception Tracker"]]],
+    [/restaurant/, [["n37-1","Reservation No-Show Reducer"],["n37-2","Weekly Schedule Coordinator"],["n37-3","Delivery Marketplace Fee Auditor"]]],
+    [/cater/, [["n38-1","Event Change-Control Desk"],["n38-2","Cancellation Calendar Recovery"],["n38-3","Catering Delivery Route Check"]]],
+    [/venue/, [["n39-1","Event Scope Change Tracker"],["n39-2","Free Event Waitlist Filler"],["n39-3","Post-Event Closeout Collector"]]],
+    [/photograph|videograph/, [["n40-1","Wedding Inquiry-to-Call Booker"],["n40-2","Wedding Scope & Booking Gate"],["n40-3","Wedding Gallery Handoff Tracker"]]],
+    [/short term|rentals?\b|airbnb/, [["n41-1","Turnover Rescue"],["n41-2","Access Window Coordinator"],["n41-3","Turnover Issue Evidence Pack"]]],
+    [/property manage/, [["n42-1","After-Hours Maintenance Escalator"],["n42-2","Notice-to-Pay Follow-Up Tracker"],["n42-3","Vendor COI Renewal Tracker"]]],
+    [/real estate|realtor/, [["n43-1","Showing Qualification Gate"],["n43-2","Contract Deadline Watch"],["n43-3","Open House Lead Capture"]]],
+    [/mortgage/, [["n44-1","Mortgage File Document Chaser"],["n44-2","Cash-to-Close Change Alert"],["n44-3","Credit-Pull Borrower Heads-Up"]]],
+    [/insurance/, [["n45-1","Renewal & Nonrenewal Workbench"],["n45-2","Commercial Audit Paperwork Tracker"],["n45-3","ACA Enrollment Verification Tracker"]]],
+    [/accounting|accountant|bookkeep|\btax(es)?\b/, [["n46-1","Schedule C Books Readiness"],["n46-2","Audit Tie-Out Coordinator"],["n46-3","Crypto Basis Records Collector"]]],
+    [/law firm|lawyer|attorney/, [["n47-1","Discovery Deadline Ticker"],["n47-2","Client Message File Capture"],["n47-3","PI Lien Status Tracker"]]],
+    [/marketing/, [["n48-1","Client Tracking Sentinel"],["n48-2","Lead Fit Triage"],["n48-3","Retainer Billing Reconciler"]]],
+    [/\bmsps?\b|\bi ?t (services?|compan|support)|managed service/, [["n49-1","Seat-Creep & On-Call Drift"],["n49-2","Former-Client Handover Tracker"],["n49-3","Client AI Request Intake"]]],
+    [/wholesale|distribut/, [["n50-1","PO Acknowledgment & Exception Desk"],["n50-2","ASN-to-Receiving Discrepancy Tracker"],["n50-3","Backorder ETA Update Coordinator"]]]
+  ];
+  function plain(s) { return ' ' + s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+  function tradeDemo(g, i) { return { id: 'trade', agentId: TRADES[g][1][i][0], title: TRADES[g][1][i][1], steps: [], trade: g, n: i }; }
+  function tradeByName(t) {
+    var said = plain(t), best = null, len = 0;
+    TRADES.forEach(function (row, g) { row[1].forEach(function (a, i) {
+      var name = plain(a[1]);
+      if (name !== ' turnover rescue ' && name.length > len && said.indexOf(name) >= 0) { best = tradeDemo(g, i); len = name.length; }   /* that one is also in the portal */
+    }); });
+    return best;
+  }
+  function tradeByBusiness(t) {
+    if (!/\bagents?\b/.test(t)) return null;
+    var said = plain(t);
+    for (var g = 0; g < TRADES.length; g++) if (TRADES[g][0].test(said)) return tradeDemo(g, 0);
+    return null;
+  }
   function portalMatch(t, inside) {
     var asAgent = inside || /\b(agent|module)s?\b/.test(t), i, m;
     if (/\bagent tasks?\b/.test(t)) return { id: 'portal', title: 'Client portal demo', steps: [], portal: 'tab', tab: 'agent' };
@@ -1043,6 +1120,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function matchDemo(text, inside) {
     var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
+    var trade = tradeByName(t) || (!/\b(build|make|create)\b/.test(t) && !portalMatch(t, inside) && tradeByBusiness(t)); if (trade) return trade;
     if (/\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
     var page = portalMatch(t, inside); if (page) return page;     /* before price and custom: some page names contain "cost" or "custom" */
     if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
@@ -1057,11 +1135,12 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkCursor = $('#tkCursor');
   var tkTimers = [], tkRun = 0, tkAt = null, tkPos = { x: 40, y: 40 };
   var tkPage = 'index.html';
-  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && d.querySelector(tkPage === 'index.html' ? '#plan-matrix' : '#portalNav') ? d : null; } catch (e) { return null; } }
+  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && (tkPage !== 'portal.html' || /demo=1/.test(d.location.search)) && d.querySelector({ 'index.html': '#plan-matrix', 'portal.html': '#portalNav', 'agents.html': '#app > *' }[tkPage]) ? d : null; } catch (e) { return null; } }
   function loadPage(page) {
     tkPage = page;
-    if (!tkFrame.getAttribute('src')) return tkFrame.setAttribute('src', page);
-    if (!frameDoc()) tkFrame.contentWindow.location.replace(page);       /* replace: no extra Back-button entries */
+    var url = page === 'portal.html' ? page + '?demo=1' : page;          /* the portal's demo view: sample data only */
+    if (!tkFrame.getAttribute('src')) return tkFrame.setAttribute('src', url);
+    if (!frameDoc()) tkFrame.contentWindow.location.replace(url);       /* replace: no extra Back-button entries */
   }
   function whenSite(run, then, tries) {
     if (run !== tkRun) return;
@@ -1114,24 +1193,44 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
     guide(null);
-    loadPage(demo.portal ? 'portal.html' : 'index.html');
+    loadPage(demo.portal ? 'portal.html' : demo.id === 'trade' ? 'agents.html' : 'index.html');
     if (fresh) place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
     whenSite(run, function (doc) {
       handOver(doc);
       if (demo.portal) return startPortal(demo, run);
+      if (demo.id === 'trade') return openTrade(demo.trade, demo.n, run);
       tkTimers.push(setTimeout(function () { demo.stops ? tourFrom(0, demo.stops, run) : travel(demo.at, run, function () {}); }, 300));
     });
     $('#tkClose').focus();
   }
   /* ----- the client portal, always in its sample-data mode ----- */
   var tkNextFn = null;
-  function guide(text, next, label, demoLabel) {
+  function guide(text, next, label, mini) {
     var g = $('#tkGuide'); tkNextFn = next || null;
+    tkEl.classList.toggle('demo-mini', !!(text && mini));
     if (!text) { g.hidden = true; return; }
-    $('#tkKicker').textContent = demoLabel === false ? 'Your account' : 'Demo \u00b7 not a real account';
+    g.classList.toggle('mini', !!mini);       /* mini: tucked in the corner so a demo stays in full view */
+    $('#tkKicker').textContent = 'Demo \u00b7 not a real account';
     $('#tkGuideText').textContent = text;
     var n = $('#tkNext'); n.hidden = !next; n.textContent = label || 'Next'; n.disabled = false;
     g.hidden = false;
+  }
+  /* a trade agent: its own page on agents.html, where its demo plays itself */
+  function openTrade(g, i, run) {
+    var a = TRADES[g][1][i], w = tkFrame.contentWindow;
+    w.location.replace('agents.html#' + a[0]);
+    (function wait(tries) {
+      if (run !== tkRun) return;
+      var d = frameDoc(), h = d && d.querySelector('.two h1'), el = d && d.querySelector('.two .demo');
+      if (!h || !el || h.textContent !== a[1]) { if (tries < 100) after(run, 100, function () { wait(tries + 1); }); return; }
+      handOver(d);
+      tkCursor.style.transform = 'translate(-60px,-60px)';
+      d.documentElement.style.scrollBehavior = 'auto';
+      var head = d.querySelector('header');
+      w.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + w.scrollY - (head ? head.offsetHeight : 0) - 6));
+      $('#tkTitle').textContent = a[1];
+      guide(a[1] + ' running on made-up data. Nothing is sent.', function (r) { openTrade(g, (i + 1) % TRADES[g][1].length, r); }, 'Next agent', true);
+    })(0);
   }
   $('#tkNext').addEventListener('click', function () { var f = tkNextFn; if (f) { this.disabled = true; stopRun(); f(tkRun); } });   /* one step at a time */
   function after(run, ms, fn) { tkTimers.push(setTimeout(function () { if (run === tkRun) fn(); }, ms)); }
@@ -1161,7 +1260,6 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       });
     });
   }
-  function signedIn() { try { return !!(sessionStorage.getItem('portal_token') || localStorage.getItem('portal.session:owner')); } catch (e) { return false; } }
   function intoSample(run, then) {
     var d = frameDoc(), lg = d.querySelector('[data-panel="login"]');
     if (lg && !lg.hidden) return point('#portalPreview', run, then);
@@ -1180,13 +1278,12 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       point('#portalSubnav [data-tab="m-' + m[0] + '"]', run, function () {
         var d = frameDoc(), p = d.querySelector('#modRoot p'), about = p ? p.textContent.replace(/\s+/g, ' ').trim().split(/(?<=\.) /)[0] : '';
         var u = d.querySelector('#modRoot .ux') || [].filter.call(d.querySelectorAll('#modRoot h2, #modRoot h3, #modRoot h4'), function (h) { return h.textContent.trim() === 'How it works'; })[0]; if (u) { u.scrollIntoView({ block: 'start', behavior: 'smooth' }); tkCursor.style.transform = 'translate(-60px,-60px)'; }
-        guide(m[1] + ': ' + about, function (r) { openModule((i + 1) % MODULES.length, r); }, 'Next module');
+        guide(m[1] + ': ' + about, function (r) { openModule((i + 1) % MODULES.length, r); }, 'Next module', true);
       });
     };
     frameDoc().querySelector('#portalSubnav:not([hidden]) [data-tab]') ? show() : point(tab('modules'), run, show);
   }
   function startPortal(demo, run) {
-    if (signedIn()) return guide('You are already signed in, so this is your own portal. The guide will not click anything.', null, '', false);
     if (demo.portal === 'mod' || demo.portal === 'tab') {
       return after(run, 500, function () { intoSample(run, function () { demo.portal === 'mod' ? openModule(demo.mod, run) : openTab(demo.tab, run); }); });
     }
@@ -1194,7 +1291,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       var i = demo.agent;
       var play = function (r) {
         playAgent(i, r, function (a) {
-          guide('The ' + a[1] + ' agent running on made-up data. Nothing is sent.', function (r2) { i = (i + 1) % AGENTS.length; play(r2); }, 'Next agent');
+          guide('The ' + a[1] + ' agent running on made-up data. Nothing is sent.', function (r2) { i = (i + 1) % AGENTS.length; play(r2); }, 'Next agent', true);
         });
       };
       return after(run, 500, function () {
@@ -1214,9 +1311,14 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       playAgent(1, r, function (a) { guide('Every agent has a demo like this ' + a[1] + ' one. Say "agents" to see more.', function () { guide(null); }, 'Done'); });
     }
     after(run, 500, function () {
-      var d = frameDoc(), lg = d.querySelector('[data-panel="login"]');
-      if (lg && !lg.hidden) point('#portalToken', run, null, true);
-      guide('This is the client login. Clients sign in with the token we give them. Press Next to tour a sample account.', function (r) { intoSample(r, function () { show(0, r); }); });
+      var lg = frameDoc().querySelector('[data-panel="login"]');
+      if (lg && lg.hidden) tkFrame.contentWindow.NewSitesPortal.signOut();      /* an earlier step left the sample account open: show the login again */
+      var enter = function (r) {
+        intoSample(r, function () { guide('This is sample data. Click anything you like. Your own shows here once you are a client.', function (r2) { show(0, r2); }, 'Show me around', true); });
+      };
+      point('#portalToken', run, null, true);
+      guide('This is the client login. Clients sign in with the token we give them. Watch: I will open a sample account.', enter, 'Open sample account');
+      after(run, 3200, function () { enter(run); });
     });
   }
   /* "Client Login" tapped on the site inside this view opens the guided demo */
