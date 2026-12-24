@@ -837,7 +837,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     unlockAudio();
     elIn.value = '';
     addMsg('you', text);
-    takeOver(text);
+    if (takeOver(text)) return;                     /* "next" and "back to chat" drive the screen; nothing to answer */
     var bubble = addMsg('ai', '…'); bubble.classList.add('pending');
     tk.cur = { text: text, bubble: bubble, spoken: '', got: false };
     tk.busy = true; tk.streamDone = false; tk.q = [];
@@ -1016,9 +1016,35 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     ['u08', 'Review Requests', /review/], ['u09', 'Customer Win-Back', /win[ -]?back/], ['u10', 'Order and Job Status', /order|job status/], ['u11', 'Change and Approval Sign-Off', /approval|change order/],
     ['u12', 'Renewal and Deadline Reminders', /renewal|deadline/], ['u13', 'Turnover Rescue', /turnover/]];
   function agentFor(t) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i][2].test(t)) return i; return 1; }
-  function matchDemo(text) {
+  /* every page in the client portal: [id, spoken name, how people say it]. 'only' tabs exist in the portal alone;
+     the rest are also website topics, so they open in the portal only while the visitor is already in it. */
+  var TABS = [['overview', 'Overview', /overview/, true], ['scheduling', 'Scheduling', /\bscheduling\b/, true], ['team', 'Team', /\bteam\b/], ['company', 'Company Tasks', /company tasks?/, true],
+    ['agent', 'Agent Tasks', /agent tasks?/, true], ['leads', 'Lead Generation', /lead gen(eration)?|\bleads?\b/], ['crm', 'CRM', /\bcrm\b/], ['growth', 'Growth', /\bgrowth\b(?! plan)/],
+    ['voice', 'AI Voice & SMS', /voice (and|&) ?(sms|text)|voice sms/, true], ['social', 'Social Engine', /social( media)? engine|\bsocial\b/], ['ops', 'Operations', /\boperations\b/, true],
+    ['war', 'War Room', /war ?room/, true], ['finance', 'Finance', /\bfinances?\b/, true], ['modules', 'Modules', /\bmodules?\b/, true], ['forecast', 'Forecast', /\bforecast\b/, true],
+    ['automations', 'Automations', /\bautomations?\b/, true], ['roles', 'Access & Roles', /access (and|&) ?roles|\broles\b|permissions/, true], ['audit', 'Audit Log', /audit( log)?/, true], ['settings', 'Settings', /\bsettings\b/, true]];
+  /* every module and agent: [id, name, how people say it, a shorter way that only counts with "agent"/"module" or inside the portal] */
+  var MODULES = [['cost', 'Dynamic Cost-Arbitrage Engine', /cost[ -]?arbitrage/], ['guard', 'Executive Guardrail Gateways', /guard ?rails?/], ['tree', 'Interactive Operational Skill Tree', /skill ?tree/],
+    ['score', 'Autonomous Lead Scoring', /autonomous lead scoring/, /lead scoring/], ['map', 'CRM Data Mapping', /data mapping/], ['agents', 'Multi-Agent Collaboration', /multi[ -]?agent/], ['api', 'Legacy API Hooking', /legacy|api hook/],
+    ['nurture', 'Instant Auto-Nurture', /nurtur/], ['enrich', 'Real-Time Pipeline Enrichment', /enrichment|pipeline enrich/], ['intake', 'Document Intake & Extraction', /document intake|extraction/],
+    ['custom', 'Custom Systems & Integrations', /custom systems|integrations?\b/], ['finance', 'Finance AI Engine', /finance (ai|engine)/], ['pm', 'Project Management AI', /project manage/],
+    ['reporting', 'Custom Reporting & Forecasting', /reporting/], ['assets', 'Automated Asset & Revenue Engine', /asset (and |& )?(revenue|engine)|automated asset/],
+    ['u01', 'New Lead Responder', /lead responder/, /new lead/], ['u02', 'Missed Call Follow-Up', /missed call follow/, /missed call/], ['u03', 'Appointment Confirmations', /appointment confirm/, /appointment|confirmation/],
+    ['u04', 'Open Slot Filler', /slot filler|open slot/], ['u05', 'Quote Follow-Up', /quote follow/, /quote|estimate/], ['u06', 'Payment Reminders', /payment reminder/, /payment|invoice/], ['u07', 'Document Collector', /document collector/, /document/],
+    ['u08', 'Review Requests', /review requests?/, /review/], ['u09', 'Customer Win-Back', /customer win[ -]?back/, /win[ -]?back/], ['u10', 'Order and Job Status Updates', /job status/, /order|status/],
+    ['u11', 'Change and Approval Sign-Off', /sign[ -]?off|change and approval/, /approval/], ['u12', 'Renewal and Deadline Reminders', /renewal|deadline reminder/, /deadline/], ['u13', 'Turnover Rescue', /turnover/]];
+  function portalMatch(t, inside) {
+    var asAgent = inside || /\b(agent|module)s?\b/.test(t), i, m;
+    if (/\bagent tasks?\b/.test(t)) return { id: 'portal', title: 'Client portal demo', steps: [], portal: 'tab', tab: 'agent' };
+    for (i = 0; i < MODULES.length; i++) { m = MODULES[i]; if (m[2].test(t) || (asAgent && m[3] && m[3].test(t))) return { id: 'portal', title: m[1], steps: [], portal: 'mod', tab: 'm-' + m[0], mod: i }; }
+    for (i = 0; i < TABS.length; i++) if ((inside || TABS[i][3]) && TABS[i][2].test(t)) return { id: 'portal', title: TABS[i][1], steps: [], portal: 'tab', tab: TABS[i][0] };
+    return null;
+  }
+  function matchDemo(text, inside) {
     var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
+    if (/\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
+    var page = portalMatch(t, inside); if (page) return page;     /* before price and custom: some page names contain "cost" or "custom" */
     if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
     if (/\bcustom\b|\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
     if (/\bagents?\b/.test(t)) return { id: 'agents', title: 'Agent demo', steps: [], portal: 'agents', agent: agentFor(t) };
@@ -1141,8 +1167,29 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     if (lg && !lg.hidden) return point('#portalPreview', run, then);
     then();
   }
+  /* name what is on screen, and offer the next one */
+  function openTab(id, run) {
+    var i = 0; while (i < TABS.length - 1 && TABS[i][0] !== id) i++;
+    point(tab(id), run, function () {
+      guide(TABS[i][1] + ', in a sample account. Say any page name, or press Next.', function (r) { openTab(TABS[(i + 1) % TABS.length][0], r); });
+    });
+  }
+  function openModule(i, run) {
+    var m = MODULES[i];
+    var show = function () {
+      point('#portalSubnav [data-tab="m-' + m[0] + '"]', run, function () {
+        var d = frameDoc(), p = d.querySelector('#modRoot p'), about = p ? p.textContent.replace(/\s+/g, ' ').trim().split(/(?<=\.) /)[0] : '';
+        var u = d.querySelector('#modRoot .ux') || [].filter.call(d.querySelectorAll('#modRoot h2, #modRoot h3, #modRoot h4'), function (h) { return h.textContent.trim() === 'How it works'; })[0]; if (u) { u.scrollIntoView({ block: 'start', behavior: 'smooth' }); tkCursor.style.transform = 'translate(-60px,-60px)'; }
+        guide(m[1] + ': ' + about, function (r) { openModule((i + 1) % MODULES.length, r); }, 'Next module');
+      });
+    };
+    frameDoc().querySelector('#portalSubnav:not([hidden]) [data-tab]') ? show() : point(tab('modules'), run, show);
+  }
   function startPortal(demo, run) {
     if (signedIn()) return guide('You are already signed in, so this is your own portal. The guide will not click anything.', null, '', false);
+    if (demo.portal === 'mod' || demo.portal === 'tab') {
+      return after(run, 500, function () { intoSample(run, function () { demo.portal === 'mod' ? openModule(demo.mod, run) : openTab(demo.tab, run); }); });
+    }
     if (demo.portal === 'agents') {
       var i = demo.agent;
       var play = function (r) {
@@ -1193,7 +1240,10 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   $('#tkStart').addEventListener('click', function () { openTakeover(TOUR, ''); });
   /* "Show me automatically" takes the screen; "Ask me first" offers a button; "Listen only" leaves the screen alone. */
   function takeOver(text) {
-    var demo = matchDemo(text);
+    var t = text.toLowerCase().trim(), inside = !tkEl.hidden && tkPage === 'portal.html';
+    if (!tkEl.hidden && /^(please )?(close|exit|go back|back( to (the )?chat)?)( please)?[.!]?$/.test(t)) { closeTakeover(); return true; }
+    if (tkNextFn && !tkEl.hidden && /^(next( one| agent| module| page)?|continue)( please)?[.!]?$/.test(t)) { $('#tkNext').click(); return true; }
+    var demo = matchDemo(text, inside);
     if (!demo || st.listen) return;                  /* small talk leaves an open view where it is */
     if (st.mode === 'take') { openTakeover(demo, text); return; }
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mini tk-offer'; b.textContent = 'Show me: ' + demo.title;
@@ -1213,7 +1263,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   booted = true;
   renderTalk();
   checkHealth(true);
-  window.__vt = { st: st, tk: tk, go: go, STEPS: STEPS, audio: audio, ai: ai, send: sendMessage, check: checkHealth };
+  window.__vt = { match: function (t, inside) { return matchDemo(t, inside); }, hear: function (t) { takeOver(t); }, st: st, tk: tk, go: go, STEPS: STEPS, audio: audio, ai: ai, send: sendMessage, check: checkHealth };
 })();
 </script>
 </body>
