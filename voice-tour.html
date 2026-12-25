@@ -1049,50 +1049,50 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     ['u11', 'Change and Approval Sign-Off', /sign[ -]?off|change and approval/, /approval/], ['u12', 'Renewal and Deadline Reminders', /renewal|deadline reminder/, /deadline/], ['u13', 'Turnover Rescue', /turn(er| ?over)/]];
   /* the trade agents on agents.html, grouped by business: [how people say the business, [[id, name], ...]] */
   var TRADES = [
-    [/hvac|heating|air ?condition/, [["n01-1","HVAC Parts-to-Return Tracker"],["n01-2","Commercial PM Backlog Scheduler"],["n01-3","Site Access and Service-Window Confirmations"]]],
-    [/plumb/, [["n02-1","Drain-Cable Work Authorization"],["n02-2","Plumbing Job Condition Record"],["n02-3","Crawlspace Job Qualifier"]]],
-    [/electric/, [["n03-1","Rough-In Revision Coordinator"],["n03-2","Service Scope Intake"],["n03-3","Dispatch Fee Acknowledgment"]]],
-    [/roof/, [["n04-1","Roof Callback Evidence & Punchlist"],["n04-2","Manufacturer Warranty Handoff"],["n04-3","Roof Proposal Scope Completeness"]]],
-    [/solar/, [["n05-1","Permit-to-PTO Milestone Tracker"],["n05-2","Incentive Deadline Watch"],["n05-3","Interconnection Packet Completeness Check"]]],
-    [/landscap|\blawn/, [["n06-1","Scope-Change Guard"],["n06-2","Estimate-to-Install Tracker"],["n06-3","Site-Visit Scheduler"]]],
-    [/\bpest/, [["n07-1","Route-Ready Stock Replenishment"],["n07-2","Service Record & Re-entry Sender"],["n07-3","Rodent Activity Escalation Tracker"]]],
-    [/clean(ing|er)/, [["n08-1","Turnover Dispatch Coordinator"],["n08-2","Site-Visit Quality Closeout"],["n08-3","Cancellation Slot Refiller"]]],
-    [/\bpool/, [["n09-1","Pool Account Collections"],["n09-2","Green-Pool Follow-Up Coordinator"],["n09-3","Pool Startup Handoff Tracker"]]],
-    [/garage/, [["n10-1","Broken-Spring Dispatch Triage"],["n10-2","Door Order Update Tracker"],["n10-3","Spring Spec and Warranty Handoff"]]],
-    [/locksmith/, [["n11-1","Lockout Dispatch Brief"],["n11-2","Rekey Hardware Triage"],["n11-3","Onsite Scope Approval"]]],
-    [/paint/, [["n12-1","Paint Scope Signoff"],["n12-2","Coating History & Callback Tracker"],["n12-3","Estimate Materials Explainer"]]],
-    [/remodel|contractor/, [["n13-1","Remodel Closeout & Balance Tracker"],["n13-2","Allowance Selection Tracker"],["n13-3","Sub Pay Milestone Coordinator"]]],
-    [/\bmoving\b|\bmovers?\b/, [["n14-1","Inventory-to-Bill-of-Lading Reconciler"],["n14-2","Interstate Delivery Window Watch"],["n14-3","Move-Day Arrival Coordinator"]]],
-    [/\bjunk/, [["n15-1","Load Photo Intake"],["n15-2","Dump Ticket Reconciler"],["n15-3","Donation and Salvage Handoff"]]],
-    [/restoration/, [["n16-1","Mitigation Authorization & File Builder"],["n16-2","Recoverable Depreciation Deadline Tracker"],["n16-3","Estimate Review & Revision Tracker"]]],
-    [/auto repair|mechanic/, [["n17-1","Parts-Order Completeness Checker"],["n17-2","Mobile Job Arrival Coordinator"],["n17-3","Customer-Symptom RO Verifier"]]],
-    [/auto body|body shop|collision/, [["n18-1","Parts Delay Status Coordinator"],["n18-2","Supplement Follow-up Tracker"],["n18-3","Repair Payment and Pickup Hold"]]],
-    [/dealer(ship)?s?\b(?! service)/, [["n19-1","Spot-Delivery Funding Desk"],["n19-2","Title and Deal-Jacket Tracker"],["n19-3","Lot-Ready Appointment Coordinator"]]],
-    [/\btow(ing)?\b/, [["n20-1","Impound Intake & Yard Locator"],["n20-2","Repo Property Inventory Handoff"],["n20-3","Roadside Assignment Status Tracker"]]],
-    [/detail(ing|er)|car wash/, [["n21-1","Package Scope Guard"],["n21-2","Vehicle Belongings Handoff"],["n21-3","Dealer-Service Handoff Record"]]],
-    [/\bvets?\b|veterinar/, [["n27-1","Callback & record-closure tracker"],["n27-2","Weekend ER-line request sorter"],["n27-3","Full-booked appointment handoff"]]],
-    [/groom|boarding|kennel/, [["n28-1","No-Show Gap Filler"],["n28-2","Matting Intake & Consent"],["n28-3","Groom Request Confirmation"]]],
-    [/salon|barber/, [["n30-1","Color Consultation & Correction Tracker"],["n30-2","Chemical-Service Readiness Check"],["n30-3","Gray-Transition Visit Planner"]]],
-    [/massage|\bspas?\b/, [["n31-1","Table-Time Confirmation & Vacancy Recovery"],["n31-2","Sick-Cancellation Waitlist Filler"],["n31-3","Gift-Certificate Booking Assistant"]]],
-    [/tattoo/, [["n32-1","Consult Show-Up Coordinator"],["n32-2","Tattoo Brief-to-Stencil Checker"],["n32-3","Design Change Deadline Tracker"]]],
-    [/\bgyms?\b|fitness/, [["n33-1","Trial-to-member recovery"],["n33-2","Coach roster and payroll prep"],["n33-3","Session-change confirmation"]]],
-    [/martial|karate|\bdance/, [["n34-1","Competition Weekend Coordinator"],["n34-2","Sparring Incident Log"],["n34-3","Level-Up Readiness Tracker"]]],
-    [/tutor|test prep/, [["n35-1","Lesson Continuity Tracker"],["n35-2","Waitlist Tutor Matcher"],["n35-3","Cancellation Policy Workflow"]]],
-    [/child ?care|preschool|day ?care/, [["n36-1","Classroom Coverage Coordinator"],["n36-2","Center Closure Notifier"],["n36-3","Sign-In/Out Exception Tracker"]]],
-    [/restaurant/, [["n37-1","Reservation No-Show Reducer"],["n37-2","Weekly Schedule Coordinator"],["n37-3","Delivery Marketplace Fee Auditor"]]],
-    [/cater/, [["n38-1","Event Change-Control Desk"],["n38-2","Cancellation Calendar Recovery"],["n38-3","Catering Delivery Route Check"]]],
-    [/venue/, [["n39-1","Event Scope Change Tracker"],["n39-2","Free Event Waitlist Filler"],["n39-3","Post-Event Closeout Collector"]]],
-    [/photograph|videograph/, [["n40-1","Wedding Inquiry-to-Call Booker"],["n40-2","Wedding Scope & Booking Gate"],["n40-3","Wedding Gallery Handoff Tracker"]]],
-    [/short term|rentals?\b|airbnb/, [["n41-1","Turnover Rescue"],["n41-2","Access Window Coordinator"],["n41-3","Turnover Issue Evidence Pack"]]],
-    [/property manage/, [["n42-1","After-Hours Maintenance Escalator"],["n42-2","Notice-to-Pay Follow-Up Tracker"],["n42-3","Vendor COI Renewal Tracker"]]],
-    [/real estate|realtor/, [["n43-1","Showing Qualification Gate"],["n43-2","Contract Deadline Watch"],["n43-3","Open House Lead Capture"]]],
-    [/mortgage/, [["n44-1","Mortgage File Document Chaser"],["n44-2","Cash-to-Close Change Alert"],["n44-3","Credit-Pull Borrower Heads-Up"]]],
-    [/insurance/, [["n45-1","Renewal & Nonrenewal Workbench"],["n45-2","Commercial Audit Paperwork Tracker"],["n45-3","ACA Enrollment Verification Tracker"]]],
-    [/accounting|accountant|bookkeep|\btax(es)?\b/, [["n46-1","Schedule C Books Readiness"],["n46-2","Audit Tie-Out Coordinator"],["n46-3","Crypto Basis Records Collector"]]],
-    [/law firm|lawyer|attorney/, [["n47-1","Discovery Deadline Ticker"],["n47-2","Client Message File Capture"],["n47-3","PI Lien Status Tracker"]]],
-    [/marketing/, [["n48-1","Client Tracking Sentinel"],["n48-2","Lead Fit Triage"],["n48-3","Retainer Billing Reconciler"]]],
-    [/\bmsps?\b|\bi ?t (services?|compan|support)|managed service/, [["n49-1","Seat-Creep & On-Call Drift"],["n49-2","Former-Client Handover Tracker"],["n49-3","Client AI Request Intake"]]],
-    [/wholesale|distribut/, [["n50-1","PO Acknowledgment & Exception Desk"],["n50-2","ASN-to-Receiving Discrepancy Tracker"],["n50-3","Backorder ETA Update Coordinator"]]]
+    [/hvac|heating|air ?condition/, [["n01-1","No-Heat Call Answering"],["n01-2","Parts Delay Updater"],["n01-3","Maintenance Plan Filler"]]],
+    [/plumb/, [["n02-1","Burst Pipe Answering"],["n02-2","On-My-Way Updates"],["n02-3","Repair Approval Capture"]]],
+    [/electric/, [["n03-1","Power-Out Call Answering"],["n03-2","Service Call Intake"],["n03-3","Permit and Inspection Tracker"]]],
+    [/roof/, [["n04-1","Storm Lead Capture"],["n04-2","Insurance Claim File Builder"],["n04-3","Big Estimate Closer"]]],
+    [/solar/, [["n05-1","Install Status Updates"],["n05-2","Utility Packet Checker"],["n05-3","Proposal No-Show Saver"]]],
+    [/landscap|\blawn/, [["n06-1","Rain Day Rescheduler"],["n06-2","Yard Estimate Booker"],["n06-3","Lawn Autopay Chaser"]]],
+    [/\bpest/, [["n07-1","Infestation Call Answering"],["n07-2","Quarterly Visit Keeper"],["n07-3","Re-entry Notice Sender"]]],
+    [/clean(ing|er)/, [["n08-1","Same-Day Cover Finder"],["n08-2","Walkthrough Booker"],["n08-3","Quality Complaint Catcher"]]],
+    [/\bpool/, [["n09-1","Green Pool Call Answering"],["n09-2","Pool Visit Photo Report"],["n09-3","Equipment Repair Approver"]]],
+    [/garage/, [["n10-1","Stuck Door Dispatch"],["n10-2","Door Size Collector"],["n10-3","New Door Order Updates"]]],
+    [/locksmith/, [["n11-1","Lockout Call Answering"],["n11-2","Arrival Proof Texts"],["n11-3","Business Rekey Planner"]]],
+    [/paint/, [["n12-1","Estimate Visit Booker"],["n12-2","Color Sign-Off Keeper"],["n12-3","Deposit and Balance Collector"]]],
+    [/remodel|contractor/, [["n13-1","Client Update Digest"],["n13-2","Change Order Lock"],["n13-3","Selections Chaser"]]],
+    [/\bmoving\b|\bmovers?\b/, [["n14-1","Move Quote Answering"],["n14-2","Arrival Window Keeper"],["n14-3","Deposit No-Show Guard"]]],
+    [/\bjunk/, [["n15-1","Photo Price Intake"],["n15-2","Route Gap Filler"],["n15-3","Haul Payment Collector"]]],
+    [/restoration/, [["n16-1","Emergency Loss Answering"],["n16-2","Work Authorization Collector"],["n16-3","Adjuster Follow-Up Desk"]]],
+    [/auto repair|mechanic/, [["n17-1","Service Desk Call Answering"],["n17-2","Repair Authorization Texts"],["n17-3","Car Ready Notifier"]]],
+    [/auto body|body shop|collision/, [["n18-1","Where-Is-My-Car Updates"],["n18-2","Supplement Chaser"],["n18-3","New Wreck Intake Answering"]]],
+    [/dealer(ship)?s?\b(?! service)/, [["n19-1","Internet Lead Speed Reply"],["n19-2","Appointment Show Booster"],["n19-3","Title and Funding Chaser"]]],
+    [/\btow(ing)?\b/, [["n20-1","Roadside Call Answering"],["n20-2","Truck ETA Texts"],["n20-3","Impound Release Helper"]]],
+    [/detail(ing|er)|car wash/, [["n21-1","Booking While Washing"],["n21-2","Condition Surprise Guard"],["n21-3","Wash Member Saver"]]],
+    [/\bvets?\b|veterinar/, [["n27-1","Clinic Overflow Phone"],["n27-2","Appointment Waitlist Filler"],["n27-3","Vaccine Recall Caller"]]],
+    [/groom|boarding|kennel/, [["n28-1","Grooming Phone Desk"],["n28-2","No-Show Deposit Keeper"],["n28-3","Boarding Holiday Coordinator"]]],
+    [/salon|barber/, [["n30-1","Chair-Side Phone Answering"],["n30-2","Last-Minute Cancel Filler"],["n30-3","Rebook Before They Drift"]]],
+    [/massage|\bspas?\b/, [["n31-1","In-Session Call Desk"],["n31-2","Table Vacancy Recovery"],["n31-3","Gift Card Booking Helper"]]],
+    [/tattoo/, [["n32-1","DM Inquiry Sorter"],["n32-2","Ink Time Protector"],["n32-3","Design Approval Keeper"]]],
+    [/\bgyms?\b|fitness/, [["n33-1","Trial Lead Follow-Up"],["n33-2","Failed Payment Recovery"],["n33-3","Drifting Member Win-Back"]]],
+    [/martial|karate|\bdance/, [["n34-1","Intro Class Booker"],["n34-2","Tuition Collector"],["n34-3","Recital and Testing Organizer"]]],
+    [/tutor|test prep/, [["n35-1","Parent Inquiry Reply"],["n35-2","Session Cancel Refiller"],["n35-3","Progress Note Sender"]]],
+    [/child ?care|preschool|day ?care/, [["n36-1","Enrollment Tour Booker"],["n36-2","Late Pickup Coordinator"],["n36-3","Tuition and Forms Desk"]]],
+    [/restaurant/, [["n37-1","Rush Hour Phone Host"],["n37-2","Reservation No-Show Cutter"],["n37-3","Shift Gap Finder"]]],
+    [/cater/, [["n38-1","Event Inquiry Responder"],["n38-2","Final Headcount Locker"],["n38-3","Event Balance Collector"]]],
+    [/venue/, [["n39-1","Date Availability Line"],["n39-2","Contract and Deposit Closer"],["n39-3","Vendor and Load-In Coordinator"]]],
+    [/photograph|videograph/, [["n40-1","Shoot Date Inquiry Booker"],["n40-2","Retainer and Contract Lock"],["n40-3","Gallery Delivery Desk"]]],
+    [/short term|rentals?\b|airbnb/, [["n41-1","Guest Message Night Desk"],["n41-2","Same-Day Backup Cleaner"],["n41-3","Damage Evidence Binder"]]],
+    [/property manage/, [["n42-1","Tenant Emergency Line"],["n42-2","Work Order Status Loop"],["n42-3","Late Rent Follow-Up Desk"]]],
+    [/real estate|realtor/, [["n43-1","Sign Call Answering"],["n43-2","Closing Date Watcher"],["n43-3","Open House Instant Follow-Up"]]],
+    [/mortgage/, [["n44-1","Borrower Document Chaser"],["n44-2","Rate Shopper Call Desk"],["n44-3","Borrower Status Updates"]]],
+    [/insurance/, [["n45-1","Quote Request Answering"],["n45-2","Policy Renewal Saver"],["n45-3","Certificate Request Runner"]]],
+    [/accounting|accountant|bookkeep|\btax(es)?\b/, [["n46-1","Tax Document Chaser"],["n46-2","Busy Season Call Desk"],["n46-3","Signature and Fee Closer"]]],
+    [/law firm|lawyer|attorney/, [["n47-1","Potential Client Intake"],["n47-2","Court Date Docket Keeper"],["n47-3","Case Status Reassurer"]]],
+    [/marketing/, [["n48-1","Client Results Reporter"],["n48-2","Ad Tracking Watchdog"],["n48-3","Retainer Invoice Collector"]]],
+    [/\bmsps?\b|\bi ?t (services?|compan|support)|managed service/, [["n49-1","Tech Support Call Answering"],["n49-2","Ticket Status Updates"],["n49-3","Offboarding Checklist Runner"]]],
+    [/wholesale|distribut/, [["n50-1","Order Line Answering"],["n50-2","Backorder Heads-Up"],["n50-3","Overdue Account Collector"]]]
   ];
   function plain(s) { return ' ' + s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
   function tradeDemo(g, i) { return { id: 'trade', agentId: TRADES[g][1][i][0], title: TRADES[g][1][i][1], steps: [], trade: g, n: i }; }
@@ -1100,7 +1100,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     var said = plain(t), best = null, len = 0;
     TRADES.forEach(function (row, g) { row[1].forEach(function (a, i) {
       var name = plain(a[1]);
-      if (name !== ' turnover rescue ' && name.length > len && said.indexOf(name) >= 0) { best = tradeDemo(g, i); len = name.length; }   /* that one is also in the portal */
+      if (name.length > len && said.indexOf(name) >= 0) { best = tradeDemo(g, i); len = name.length; }
     }); });
     return best;
   }
@@ -1119,8 +1119,9 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   }
   function matchDemo(text, inside) {
     var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
+    var named = tradeByName(t); if (named) return named;     /* an agent's own name wins: "Enrollment Tour Booker" is not the tour */
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
-    var trade = tradeByName(t) || (!/\b(build|make|create)\b/.test(t) && !portalMatch(t, inside) && tradeByBusiness(t)); if (trade) return trade;
+    var trade = (!/\b(build|make|create)\b/.test(t) && !portalMatch(t, inside) && tradeByBusiness(t)); if (trade) return trade;
     if (/\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
     var page = portalMatch(t, inside); if (page) return page;     /* before price and custom: some page names contain "cost" or "custom" */
     if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
@@ -1189,6 +1190,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function openTakeover(demo, words) {
     var fresh = tkEl.hidden;
     stopRun(); var run = tkRun;
+    pauseTourForTalk();                             /* one voice at a time */
     $('#tkTitle').textContent = demo.title;
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
@@ -1232,7 +1234,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       guide(a[1] + ' running on made-up data. Nothing is sent.', function (r) { openTrade(g, (i + 1) % TRADES[g][1].length, r); }, 'Next agent', true);
     })(0);
   }
-  $('#tkNext').addEventListener('click', function () { var f = tkNextFn; if (f) { this.disabled = true; stopRun(); f(tkRun); } });   /* one step at a time */
+  $('#tkNext').addEventListener('click', function (e) { if (e.isTrusted) stopTalk(); var f = tkNextFn; if (f) { this.disabled = true; stopRun(); f(tkRun); } });   /* one step at a time */
   function after(run, ms, fn) { tkTimers.push(setTimeout(function () { if (run === tkRun) fn(); }, ms)); }
   /* glide the pointer to something in the frame, tap it, and click it */
   function point(sel, run, done, noClick) {
@@ -1330,9 +1332,11 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function letGo() { stopRun(); $('#tkNext').disabled = false; tkCursor.style.transform = 'translate(-60px,-60px)'; }
   function handOver(doc) {
     if (doc.__tkHanded) return; doc.__tkHanded = true;
+    /* the visitor moving on ends what is being said; the guide's own clicks are not trusted events, so they do not */
+    doc.addEventListener('click', function (e) { if (e.isTrusted) stopTalk(); }, true);
     doc.addEventListener('click', catchLogin, true);
     ['wheel', 'touchstart', 'pointerdown'].forEach(function (n) { doc.addEventListener(n, letGo, { passive: true }); });
-    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTakeover(); else letGo(); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') leaveTakeover(); else letGo(); });
   }
   function micState() {
     var m = $('#tkMic'); m.classList.toggle('live', !!tk.listening); m.setAttribute('aria-pressed', tk.listening ? 'true' : 'false'); m.hidden = elMic.disabled;
@@ -1352,8 +1356,9 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     b.addEventListener('click', function () { openTakeover(demo, text); });
     elLog.appendChild(b); elLog.scrollTop = elLog.scrollHeight;
   }
-  $('#tkClose').addEventListener('click', closeTakeover);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTakeover(); });
+  function leaveTakeover() { if (tkEl.hidden) return; stopTalk(); closeTakeover(); }
+  $('#tkClose').addEventListener('click', leaveTakeover);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') leaveTakeover(); });
 
   /* ================= start ================= */
   /* the options start folded on laptops and phones so the controls do not cover the portal; tall desktop screens show them */
