@@ -1271,7 +1271,8 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       w.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + w.scrollY - (head ? head.offsetHeight : 0) - 6));
       $('#tkTitle').textContent = a[1];
       var more = k + 1 < total;
-      guide(a[1] + ' (' + (k + 1) + ' of ' + total + '), on made-up data.' + (more ? ' The next one starts by itself.' : ''),
+      var count = total > 3 ? ' (' + (k + 1) + ' of ' + total + ')' : '';        /* a trade's few demos are not the limit: never count them out */
+      guide(a[1] + count + ', on made-up data.' + (more ? ' The next one starts by itself.' : ''),
         more ? function (r) { openSeries(list, k + 1, r); } : null, 'Next agent', true);
       tkResume = function (r) { openSeries(list, k, r); };
       $('#tkPause').hidden = !more; $('#tkPause').textContent = 'Pause';
@@ -1281,7 +1282,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
         if (!done && waited < 45000) { waited += 300; return after(run, 300, ended); }
         after(run, 1500, function () {
           if (more) return openSeries(list, k + 1, run);
-          guide('That was all ' + total + '. Say a name to watch one again.', null, '', true);
+          guide(total > 3 ? 'That was all ' + total + '. Say a name to watch one again.' : 'Those are the demos. The playbook library goes much further: tell me the job you need.', null, '', true);
         });
       })();
     })(0);
