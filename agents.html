@@ -181,7 +181,7 @@ input{width:100%;max-width:560px;font:inherit;background:#0e1018;color:inherit;b
         function later(ms, fn) { U.T(ms, function () { if (tk === tour) fn(); }); }
         function point(p) { cur.classList.add('on'); cur.style.transform = 'translate(' + (p.x - 4) + 'px,' + (p.y - 3) + 'px)'; }
         function next() {
-          if (i >= def.tour.length) { cur.classList.remove('on'); later(4200, run); return; }
+          if (i >= def.tour.length) { wrap.setAttribute('data-ended', '1'); cur.classList.remove('on'); later(4200, run); return; }
           var st = def.tour[i++], wait = st[0], a = st[1];
           bar.style.width = (i / def.tour.length * 100) + '%';
           if (st[2]) say(st[2]);
@@ -214,7 +214,7 @@ input{width:100%;max-width:560px;font:inherit;background:#0e1018;color:inherit;b
         next();
       }
       function run() {
-        token++; tour++; seen = {}; spot = {}; meter = 0; num = {}; from = null; s = def.init(); api.draw();
+        wrap.removeAttribute('data-ended'); token++; tour++; seen = {}; spot = {}; meter = 0; num = {}; from = null; s = def.init(); api.draw();
         if (def.play) def.play(s, api);
         if (move) { playing = true; how.classList.remove('off'); pauseBtn.textContent = 'Pause'; bar.style.width = '0'; runTour(); }
         else { wrap.classList.add('manual'); how.classList.add('off'); say('Use the buttons to step through it.'); }

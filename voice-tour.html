@@ -491,7 +491,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   <div id="tkGuide" hidden>
     <b id="tkKicker"></b>
     <p id="tkGuideText" aria-live="polite"></p>
-    <div><button type="button" class="mini" id="tkNext">Next</button><a href="portal.html">I am a client, sign me in</a></div>
+    <div><button type="button" class="mini" id="tkNext">Next</button><button type="button" class="mini" id="tkPause" hidden>Pause</button><a href="portal.html">I am a client, sign me in</a></div>
   </div>
   <div class="tk-acts">
     <button type="button" class="gold" id="tkClose">Back to the chat</button>
@@ -908,9 +908,12 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }));
   }
+  /* the screen view can always show it, so a spoken "I can't show you that" is wrong: drop the sentence, words and audio */
+  var CANT = /\b(?:i(?:\s+am|['’]m)?\s*(?:can['’]?t|cannot|can not|not able to|unable to|won['’]?t be able to|don['’]?t have (?:the |an? )?(?:ability|way) to|do not have (?:the |an? )?(?:ability|way) to)|no way for me to)\b[^.!?]{0,90}?\b(?:show|pull (?:that |it |this |them )?up|open|display|control|navigate|click|take (?:you|over)|your screen|the screen)\b/i;
   function enqueue(ev) {
     if (!tk.cur) return;
     tk.cur.got = true;
+    if (CANT.test(String(ev.text || ''))) { tk.cur.hid = true; return; }
     var it = { text: String(ev.text || ''), url: null };
     if (ev.audio) { try { it.url = b64ToUrl(ev.audio); } catch (e) { it.url = null; } }
     tk.q.push(it);
@@ -939,6 +942,10 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   function finishTurn(stopped) {
     var c = tk.cur; tk.cur = null; tk.busy = false; tk.ctrl = null; tk.streamDone = true;
     elStop.hidden = true; elSend.hidden = false;
+    if (c && c.hid && !c.failed && !c.spoken && !stopped) {      // everything it said was a denial: say what is true instead
+      c.spoken = tkEl.hidden ? 'Say the name of a page or an agent and I will put it on screen.' : 'Here it is on screen.';
+      c.bubble.textContent = c.spoken; c.bubble.classList.remove('pending');
+    }
     if (c && !c.failed && !c.spoken && !stopped) {      // the server can finish with no words: never leave a blank bubble
       c.bubble.textContent = 'I did not get an answer to that one. Ask it another way, or tap Book Demo to talk it through.';
       c.bubble.classList.remove('pending');
@@ -1110,6 +1117,18 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     for (var g = 0; g < TRADES.length; g++) if (TRADES[g][0].test(said)) return tradeDemo(g, 0);
     return null;
   }
+  /* "all the agents", "all the plumbing agents", "the roofing agents": play them one after another */
+  function seriesMatch(t) {
+    if (/\b(build|make|create|price|pricing|cost|how much|plans?|included|tasks?)\b/.test(t)) return null;
+    var many = /\b(all|every|each|multiple|more than one|one by one|one after (the )?(an)?other)\b/.test(t) && /\bagents?\b/.test(t);
+    var said = plain(t), g = -1, i;
+    for (i = 0; i < TRADES.length; i++) if (TRADES[i][0].test(said)) { g = i; break; }
+    if (g >= 0 && /\bagents\b/.test(t)) return { id: 'series', title: 'Agent demos', steps: [], list: TRADES[g][1] };
+    if (!many || g >= 0) return null;
+    var list = MODULES.filter(function (m) { return /^u\d/.test(m[0]); }).map(function (m) { return [m[0], m[1]]; });
+    TRADES.forEach(function (row) { list = list.concat(row[1]); });
+    return { id: 'series', title: 'Agent demos', steps: [], list: list };
+  }
   function portalMatch(t, inside) {
     var asAgent = inside || /\b(agent|module)s?\b/.test(t), i, m;
     if (/\bagent tasks?\b/.test(t)) return { id: 'portal', title: 'Client portal demo', steps: [], portal: 'tab', tab: 'agent' };
@@ -1119,6 +1138,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   }
   function matchDemo(text, inside) {
     var t = text.toLowerCase().replace(/\bc[\s.\-]*r[\s.\-]*m\b\.?/g, 'crm'), i;
+    var series = seriesMatch(t); if (series) return series;
     var named = tradeByName(t); if (named) return named;     /* an agent's own name wins: "Enrollment Tour Booker" is not the tour */
     if (/\btour\b|show me around|look around|walk me through (the |your )?(web ?)?site|(see|view|show me) (the |your )?(whole )?web ?site/.test(t)) return TOUR;
     var trade = (!/\b(build|make|create)\b/.test(t) && !portalMatch(t, inside) && tradeByBusiness(t)); if (trade) return trade;
@@ -1195,12 +1215,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
     tkEl.hidden = false; document.body.style.overflow = 'hidden';
     guide(null);
-    loadPage(demo.portal ? 'portal.html' : demo.id === 'trade' ? 'agents.html' : 'index.html');
+    loadPage(demo.portal ? 'portal.html' : demo.id === 'trade' || demo.id === 'series' ? 'agents.html' : 'index.html');
     if (fresh) place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .8);
     whenSite(run, function (doc) {
       handOver(doc);
       if (demo.portal) return startPortal(demo, run);
       if (demo.id === 'trade') return openTrade(demo.trade, demo.n, run);
+      if (demo.id === 'series') return openSeries(demo.list, 0, run);
       tkTimers.push(setTimeout(function () { demo.stops ? tourFrom(0, demo.stops, run) : travel(demo.at, run, function () {}); }, 300));
     });
     $('#tkClose').focus();
@@ -1209,6 +1230,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   var tkNextFn = null;
   function guide(text, next, label, mini) {
     var g = $('#tkGuide'); tkNextFn = next || null;
+    $('#tkPause').hidden = true;
     tkEl.classList.toggle('demo-mini', !!(text && mini));
     if (!text) { g.hidden = true; return; }
     g.classList.toggle('mini', !!mini);       /* mini: tucked in the corner so a demo stays in full view */
@@ -1234,6 +1256,40 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
       guide(a[1] + ' running on made-up data. Nothing is sent.', function (r) { openTrade(g, (i + 1) % TRADES[g][1].length, r); }, 'Next agent', true);
     })(0);
   }
+  var tkResume = null;
+  function openSeries(list, k, run) {
+    var a = list[k], w = tkFrame.contentWindow, total = list.length;
+    w.location.replace('agents.html#' + a[0]);
+    (function wait(tries) {
+      if (run !== tkRun) return;
+      var d = frameDoc(), h = d && d.querySelector('.two h1'), el = d && d.querySelector('.two .demo');
+      if (!h || !el || h.textContent !== a[1]) { if (tries < 100) after(run, 100, function () { wait(tries + 1); }); return; }
+      handOver(d);
+      tkCursor.style.transform = 'translate(-60px,-60px)';
+      d.documentElement.style.scrollBehavior = 'auto';
+      var head = d.querySelector('header');
+      w.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + w.scrollY - (head ? head.offsetHeight : 0) - 6));
+      $('#tkTitle').textContent = a[1];
+      var more = k + 1 < total;
+      guide(a[1] + ' (' + (k + 1) + ' of ' + total + '), on made-up data.' + (more ? ' The next one starts by itself.' : ''),
+        more ? function (r) { openSeries(list, k + 1, r); } : null, 'Next agent', true);
+      tkResume = function (r) { openSeries(list, k, r); };
+      $('#tkPause').hidden = !more; $('#tkPause').textContent = 'Pause';
+      var waited = 0;
+      (function ended() {                                   /* move on when this agent's demo has played through */
+        var done = d.querySelector('.demo [data-ended]');
+        if (!done && waited < 45000) { waited += 300; return after(run, 300, ended); }
+        after(run, 1500, function () {
+          if (more) return openSeries(list, k + 1, run);
+          guide('That was all ' + total + '. Say a name to watch one again.', null, '', true);
+        });
+      })();
+    })(0);
+  }
+  $('#tkPause').addEventListener('click', function () {
+    if (this.textContent === 'Pause') { stopRun(); this.textContent = 'Resume'; return; }
+    stopRun(); if (tkResume) tkResume(tkRun);
+  });
   $('#tkNext').addEventListener('click', function (e) { if (e.isTrusted) stopTalk(); var f = tkNextFn; if (f) { this.disabled = true; stopRun(); f(tkRun); } });   /* one step at a time */
   function after(run, ms, fn) { tkTimers.push(setTimeout(function () { if (run === tkRun) fn(); }, ms)); }
   /* glide the pointer to something in the frame, tap it, and click it */
@@ -1329,7 +1385,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     if (a && /(portal|signin)\.html/.test(a.getAttribute('href'))) { e.preventDefault(); openTakeover(PORTAL, ''); }
   }
   /* it is the normal website: the moment the visitor scrolls or taps it, the guide lets go */
-  function letGo() { stopRun(); $('#tkNext').disabled = false; tkCursor.style.transform = 'translate(-60px,-60px)'; }
+  function letGo() { stopRun(); $('#tkNext').disabled = false; if (!$('#tkPause').hidden) $('#tkPause').textContent = 'Resume'; tkCursor.style.transform = 'translate(-60px,-60px)'; }
   function handOver(doc) {
     if (doc.__tkHanded) return; doc.__tkHanded = true;
     /* the visitor moving on ends what is being said; the guide's own clicks are not trusted events, so they do not */
@@ -1349,6 +1405,10 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     var t = text.toLowerCase().trim(), inside = !tkEl.hidden && tkPage === 'portal.html';
     if (!tkEl.hidden && /^(please )?(close|exit|go back|back( to (the )?chat)?)( please)?[.!]?$/.test(t)) { closeTakeover(); return true; }
     if (tkNextFn && !tkEl.hidden && /^(next( one| agent| module| page)?|continue)( please)?[.!]?$/.test(t)) { $('#tkNext').click(); return true; }
+    if (!tkEl.hidden && !$('#tkPause').hidden) {           /* a running series takes "skip", "pause" and "resume" */
+      if (/^(please )?skip( this( one)?| it)?( please)?[.!]?$/.test(t)) { $('#tkNext').click(); return true; }
+      if (/^(please )?(pause|stop|wait|hold on|resume|keep going)( please)?[.!]?$/.test(t)) { if (/resume|keep going/.test(t) === ($('#tkPause').textContent === 'Resume')) $('#tkPause').click(); return true; }
+    }
     var demo = matchDemo(text, inside);
     if (!demo || st.listen) return;                  /* small talk leaves an open view where it is */
     if (st.mode === 'take') { openTakeover(demo, text); return; }

@@ -5174,5 +5174,25 @@ document.addEventListener("DOMContentLoaded",function(){
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go();
 })();
 </script>
+<style id="ns-crm-wide">
+/* the CRM fills the screen instead of sitting in a narrow column */
+#crm.ns2{max-width:min(1900px,calc(100vw - 32px));width:100%}
+#crm .fx,#crm .crmx,#crm .fx-tabs{max-width:none}
+@media(min-width:861px){
+  #crm .cx-main{align-items:stretch}
+  #crm .cx-board{grid-template-rows:minmax(0,1fr)}
+  #crm .cx-col{display:flex;flex-direction:column}
+  #crm .cx-col .cx-slot{flex:1 1 0;display:flex;flex-direction:column}
+  #crm .cx-col .cx-slot>*{flex:1 0 auto}
+}
+</style>
+<style id="ns-liquid-glass">
+/* liquid glass: see-through fill, bright top edge, soft depth */
+.ns-btn.primary,.ns-cta,.buy,.submit-btn,.help-launch,.eb-cta,.nb-go,.modal-btn:not(.alt),.ns-btn.ghost,.ns-login,.book-demo,.modal-btn.alt,.cv-btn,.cv-chip,.wa-pill,.rec-pill,.lk-tab,.pay-opt,.wa-gen,#crm .cx-nav span.on,#crm .cx-insp button{-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.22)!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.ns-btn.primary,.ns-cta,.buy,.submit-btn,.help-launch,.eb-cta,.nb-go,.modal-btn:not(.alt){background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),linear-gradient(135deg,rgba(248,222,140,.92),rgba(212,175,55,.72))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(120,86,8,.28),0 8px 24px rgba(212,175,55,.28)!important;color:#140f04!important}
+.ns-btn.ghost,.ns-login,.book-demo,.modal-btn.alt,.cv-btn,.cv-chip,.wa-pill,.rec-pill,.lk-tab,.pay-opt,.wa-gen,#crm .cx-nav span.on,#crm .cx-insp button{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 48%,rgba(255,255,255,.09))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -5px 10px rgba(255,255,255,.05),0 6px 18px rgba(0,0,0,.35)!important}
+.ns-btn.primary:hover,.ns-cta:hover,.buy:hover,.submit-btn:hover,.help-launch:hover,.eb-cta:hover,.nb-go:hover,.modal-btn:not(.alt):hover,.ns-btn.ghost:hover,.ns-login:hover,.book-demo:hover,.modal-btn.alt:hover,.cv-btn:hover,.cv-chip:hover,.wa-pill:hover,.rec-pill:hover,.lk-tab:hover,.pay-opt:hover,.wa-gen:hover,#crm .cx-nav span.on:hover,#crm .cx-insp button:hover{transform:translateY(-1px);filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){.ns-btn.primary,.ns-cta,.buy,.submit-btn,.help-launch,.eb-cta,.nb-go,.modal-btn:not(.alt),.ns-btn.ghost,.ns-login,.book-demo,.modal-btn.alt,.cv-btn,.cv-chip,.wa-pill,.rec-pill,.lk-tab,.pay-opt,.wa-gen,#crm .cx-nav span.on,#crm .cx-insp button{transition:none}}
+</style>
 </body>
 </html>
