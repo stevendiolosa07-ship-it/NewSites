@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>Approvals | NEW SITES</title>
 <link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
 <style>
@@ -126,6 +126,11 @@ function draw(force){
   $("side").hidden = !S.enabled;
   if(typing){ var t = document.querySelector('textarea[data-key="' + typing + '"]'); if(t){ t.focus(); t.setSelectionRange(at[0], at[1]); } }
 }
+function login(wrong){
+  if($("key")) return; tok = ""; try { sessionStorage.removeItem(KEY); } catch(e){}
+  var box = el("input", {id: "key", type: "password", name: "portal-token", autocomplete: "off", required: true, spellcheck: false});
+  $("wait").replaceChildren(el("form", {className: "card", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), m = /token=([^&\s]+)/.exec(v); if(m) v = decodeURIComponent(m[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(x){} $("wait").replaceChildren(); $("h").textContent = "Loading"; $("lead").textContent = ""; load(); }}}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That key didn’t work. Check it and try again."}) : null, el("label", {}, ["Private key or private link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open my approvals"})]));
+}
 var shown = "";
 function load(){
   clearTimeout(timer);
@@ -134,7 +139,7 @@ function load(){
     if(sig !== shown){ shown = sig; books(); var w = $("who"), v = w.value; w.replaceChildren.apply(w, [el("option", {value: "", textContent: "Nobody in particular"})].concat(j.contacts.map(function(c){ return el("option", {value: c.phone, textContent: (c.name ? c.name + ", " : "") + tel(c.phone)}); }))); w.value = v; if(w.selectedIndex < 0) w.value = ""; }
     timer = setTimeout(load, j.items.some(function(x){ return x.status === "working"; }) ? 2500 : 20000);
   }, function(e){
-    if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Please log in" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Open this page from your client portal." : e.message; if(e.status === 401){ S = null; $("wait").replaceChildren(el("a", {className: "btn gold", href: "portal.html", textContent: "Go to the client portal"})); $("side").hidden = true; $("oldBox").hidden = true; return; } }
+    if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Please log in" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Use the same private key as your client portal." : e.message; if(e.status === 401){ S = null; login(!!tok);  $("side").hidden = true; $("oldBox").hidden = true; return; } }
     timer = setTimeout(load, 20000);
   });
 }
