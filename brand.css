@@ -1,0 +1,14 @@
+/* NEW SITES brand layer for the pages around the homepage: black #0C0A06, gold #D4AF37, cream #FFF6DC, liquid glass, 3D employees */
+:root{--bg:#0C0A06;--panel:#15110a;--panel2:#1d170c;--ink:#140f04;--text:#FFF6DC;--head:#FFF6DC;--muted:#D9CDA9;--line:rgba(255,246,220,.14);--line2:rgba(255,246,220,.26);--black:#0C0A06;--black-2:#15110a;--white:#FFF6DC;--white-dim:#D9CDA9;--border:rgba(255,246,220,.16);
+--ns-glass:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 46%,rgba(255,255,255,.11));--ns-edge:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -8px 16px rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.38);
+--ns-gold:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),linear-gradient(135deg,#F8DE8C,#D4AF37);--ns-gold-edge:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(120,86,8,.28),0 8px 24px rgba(212,175,55,.28)}
+html,html body{background:#0C0A06!important;color:var(--text)}
+html h1,html h2,html h3{color:var(--head)}
+html h1{font-weight:700!important;letter-spacing:-.045em!important;line-height:.98!important;text-transform:uppercase}html h2{font-weight:700!important;letter-spacing:-.03em!important;line-height:1.08}
+#aw-sky{display:none}
+.eyebrow{display:none}
+.nsnav{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 max(3vw,16px);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),rgba(12,10,6,.86);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
+.nsnav .b{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;letter-spacing:.02em;color:#F2D479;text-decoration:none;min-height:44px}
+.nsnav div{display:flex;gap:8px}.nsnav div a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:0;text-transform:none;white-space:nowrap;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge)}
+.nsnav div a.g{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}
+@media(max-width:520px){.nsnav .b span{display:none}.nsnav .b svg{width:32px;height:32px}.nsnav div a{padding:8px 13px;font-size:15px}}

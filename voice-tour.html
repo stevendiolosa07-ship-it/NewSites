@@ -7,7 +7,7 @@
 <meta name="description" content="Hear a voice walk through the NewSites client portal while the screen follows along, then talk to it and ask anything about NewSites. The portal shown is a preview with sample data.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://164.92.110.116.nip.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://stevendiolosa07-ship-it.github.io/NewSites/voice-tour.html">
+<link rel="canonical" href="voice-tour.html">
 
 
 
@@ -18,7 +18,7 @@
 :root {
   color-scheme: dark;
   --gold: #D4AF37; --gold-bright: #F2D479; --gold-deep: #8a6d1f; --ink: #04050a;
-  --bg: #05060c; --panel: #0d0f18; --panel2: #141724;
+  --bg: #0C0A06; --panel: #15110a; --panel2: #1d170c;
   --line: rgba(244, 236, 210, .14); --line2: rgba(244, 236, 210, .28);
   --text: #f4ecd2; --head: #fbf4dc; --muted: rgba(244, 236, 210, .74);
   --gold-soft: rgba(212, 175, 55, .16);
@@ -27,7 +27,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background-color: var(--bg); background-image: radial-gradient(ellipse at 50% 20%, #0b0d18 0%, #05060c 55%, #020308 100%); background-attachment: fixed; font-synthesis: none; font-variant-numeric: lining-nums; }
+html { background-color: var(--bg); background-image: radial-gradient(ellipse at 50% 20%, #17120b 0%, #0C0A06 55%, #0C0A06 100%); background-attachment: fixed; font-synthesis: none; font-variant-numeric: lining-nums; }
 body { margin: 0; background: transparent; color: var(--text); font: 400 18px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100vh;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 28px; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -177,7 +177,7 @@ textarea { width: 100%; min-height: 100px; resize: none; background: var(--panel
 .talk-note { margin: 0; color: var(--muted); font-size: 16px; max-width: 90ch; }
 
 /* voice bar */
-.bar { position: relative; z-index: 6; border: 1px solid var(--line2); border-radius: 16px; background: #0d0f18; padding: 12px 18px 14px; display: grid; gap: 8px; }
+.bar { position: relative; z-index: 6; border: 1px solid var(--line2); border-radius: 16px; background: #15110a; padding: 12px 18px 14px; display: grid; gap: 8px; }
 .bar.live { position: sticky; bottom: max(8px, env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 28px rgba(0, 0, 0, .55); }
 @media (max-height: 820px) { .bar { padding: 10px 16px 12px; gap: 6px; } .caption { font-size: 18px; } .tick { height: 10px; } }
 .bar-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -251,21 +251,21 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 @media (max-width: 420px) { .brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* screen takeover: shows the function a visitor asks for (sample steps only) */
-.tk { position: fixed; inset: 0; z-index: 60; background: #05060c; }
+.tk { position: fixed; inset: 0; z-index: 60; background: #0C0A06; }
 .tk[hidden] { display: none; }
 .tk-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tk iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #05060c; }
+.tk iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0C0A06; }
 .tk-cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; filter: drop-shadow(0 2px 6px #000); }
 .tk-cursor.tap::after { content: ""; position: absolute; left: -12px; top: -12px; width: 30px; height: 30px; border: 2px solid var(--gold-bright); border-radius: 50%; animation: tktap .7s ease-out forwards; }
 @keyframes tktap { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 .tk-acts { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 10px; align-items: center; white-space: nowrap; }
 .tk-acts button { box-shadow: 0 4px 18px rgba(0,0,0,.7); }
 @media (max-width: 640px) { .tk-acts { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }   /* clear of the site's own corner buttons */
-#tkMic { width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 1px solid var(--gold); background: #0c0e18; color: var(--gold-bright); display: grid; place-items: center; cursor: pointer; }
+#tkMic { width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 1px solid var(--gold); background: #17120b; color: var(--gold-bright); display: grid; place-items: center; cursor: pointer; }
 #tkMic[hidden] { display: none; }
 #tkMic svg { width: 26px; height: 26px; fill: currentColor; }
-#tkMic.live { background: var(--gold); color: #05060c; animation: tkpulse 1.1s ease-in-out infinite; }
-#tkGuide { position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #0c0e18; border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.75); }
+#tkMic.live { background: var(--gold); color: #0C0A06; animation: tkpulse 1.1s ease-in-out infinite; }
+#tkGuide { position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); background: #17120b; border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.75); }
 #tkGuide[hidden] { display: none; }
 #tkGuide.mini { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: none; width: auto; max-width: 196px; padding: 8px 10px; }
 #tkGuide.mini b { font-size: 9px; margin-bottom: 5px; }
@@ -291,23 +291,29 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 @media (prefers-reduced-motion: reduce) { .tk-cursor.tap::after, #tkMic.live { animation: none; } }
 </style>
 <link rel="stylesheet" href="ns-font.css">
-</head>
+<link rel="stylesheet" href="brand.css"><style>
+html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-width:100%}body{padding-inline:0!important}.nsnav{margin:0}.wrap{max-width:1240px;padding:0 max(3vw,16px);gap:34px}
+.hero{position:relative;min-height:clamp(330px,34vw,470px);align-content:center;padding:44px 0 20px}.hero h1{font-size:clamp(46px,7.4vw,112px)!important;max-width:6.2em}.lede{max-width:33em!important;color:#E6DAB6;font-size:clamp(18px,1.6vw,21px)}@media(min-width:900px){.lede{max-width:min(48vw,33em)!important}}
+.gfig{position:absolute;right:0;bottom:-34px;width:min(44%,560px);display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}.gfig img{width:34%;margin:0 -2%;object-fit:contain}.gfig img:nth-child(2){width:44%;z-index:1}.hero::before{content:"";position:absolute;z-index:-1;right:-6%;bottom:-20%;width:62%;aspect-ratio:1.3;background:radial-gradient(closest-side,rgba(212,175,55,.42),transparent)}
+.view,.kpis{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}.view>*,.vhead>*{min-width:0}@media(max-width:480px){.wrap,.wrap>*{min-width:0;max-width:100%}.wrap{grid-template-columns:minmax(0,1fr)}.tform>*,.field,.seg,select{min-width:0;max-width:100%}.bar-right{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.btn{padding-inline:14px}}@media(max-width:899px){.gfig{position:static;order:9;width:min(100%,420px);margin:auto}.hero::before{width:100%;right:0}}
+.btn,.mini,.chip-btn,.sug,.mic{border:0!important;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);font-weight:600;letter-spacing:0!important;text-transform:none}.btn.primary,.gold,.tcta{border:0!important;color:#140f04!important;background:var(--ns-gold)!important;box-shadow:var(--ns-gold-edge);font-weight:700;letter-spacing:0!important;text-transform:none!important;border-radius:999px!important}
+.window,.talk,.bar,#aiweb{border:0!important;border-radius:28px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.4)!important}
+.window{background:#120e08}.wbar,.side{background:#17120b}.previewstrip{color:#140f04;background:#D4AF37;border:0;font-weight:600}
+.card,.kpi,.row,.lv,.opt{border-color:rgba(255,246,220,.12)!important;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important}.kpi b{font-weight:700;letter-spacing:-.04em;font-size:36px;color:#F2D479}
+.nav[aria-current=page]{background:var(--ns-glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}h2.vt{font-size:30px}h3.ct{text-transform:none;letter-spacing:-.01em;font-weight:700;font-size:19px}.eyebrow,.now-n,.field>span,.tag{letter-spacing:0!important;text-transform:none!important}
+.row{position:relative}[data-focus=a-reception],[data-focus=a-follow],[data-focus=a-reviews]{padding-left:74px!important}[data-focus=a-reception]::before,[data-focus=a-follow]::before,[data-focus=a-reviews]::before,.gface{content:"";position:absolute;left:14px;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:28%;background:center/cover url(brand/frontdesk-face.webp)}[data-focus=a-follow]::before{background-image:url(brand/quotes-face.webp)}[data-focus=a-reviews]::before{background-image:url(brand/reviews-face.webp)}
+.gface{position:static;translate:none;width:64px;height:64px}
+.talk{background:linear-gradient(135deg,#3a2c0b,#17120b 60%)!important}.talk-head h2{font-size:clamp(30px,4vw,52px)!important}.tform input{background:#FFFDF6!important;color:#140f04;border:0;border-radius:999px;padding-inline:22px}.msg.you{background:linear-gradient(135deg,#E8C560,#C79A2A);color:#140f04;border:0;font-weight:600}.msg.ai{background:#2c2413;border:0}
+.bar{background:#1c160c!important}.tick{border-radius:99px}.tick.cur{background:#F2D479}select{border-radius:999px}#aiweb{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important}
+</style></head>
 <body>
-<div class="top">
-  <a class="brand" href="index.html" aria-label="NewSites home">
-    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>
-    <span>NewSites</span>
-  </a>
-  <span class="sp"></span>
-  <a class="tlink" href="index.html">Back to site</a>
-  <a class="tcta" href="index.html#contact">Book a Demo</a>
-</div>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="portal.html">Client login</a><a class="g" href="index.html#start">Plan my build</a></div></header>
 
 <main class="wrap">
-  <header class="hero">
+  <header class="hero"><div class="gfig" aria-hidden="true"><img src="brand/handbook.webp" alt=""><img src="brand/frontdesk.webp" alt=""><img src="brand/reports.webp" alt=""></div>
     <p class="eyebrow">Live voice &middot; preview with sample data</p>
-    <h1>Hear your AI team. Then talk to it.</h1>
-    <p class="lede">A voice walks you through the NewSites client portal while the screen follows along. When it finishes, ask it anything about NewSites, out loud or by typing. The portal below is a preview with sample data, and a few of the features shown are still rolling out.</p>
+    <h1>Meet your AI Guide</h1>
+    <p class="lede">It talks you through the client portal while the screen follows along. When it finishes, ask it anything about NEW SITES, out loud or by typing. The portal below shows sample data, and a few of the features are still rolling out.</p>
     <div class="hero-cta">
       <button type="button" class="btn primary" id="heroPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start the tour</button>
       <button type="button" class="btn" id="heroTalk">Talk to it now</button>
@@ -427,13 +433,13 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 
   <section class="talk off" id="talk" aria-labelledby="talkH">
     <div class="talk-head">
-      <h2 id="talkH">Talk to it</h2>
+      <span class="gface"></span><h2 id="talkH">Talk to it</h2>
       <button type="button" class="mini" id="resumeTour" hidden>Resume the tour</button>
       <span class="tstatus" id="tStatus" role="status" data-s="idle"><i></i><span id="tStatusText">Checking the voice server</span></span>
     </div>
     <p class="talk-sub" id="talkSub">Ask anything about NewSites: what it does, what it costs, how to get started. Press the microphone and speak, or type.</p>
     <p><button type="button" class="mini" id="tkStart">Watch it move around the website</button></p>
-    <div class="talk-off" id="talkOff"><p id="talkOffMsg"></p><div class="acts"><button type="button" class="mini" id="talkRetry">Try again</button><a class="mini" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html#contact">Book a demo</a></div></div>
+    <div class="talk-off" id="talkOff"><p id="talkOffMsg"></p><div class="acts"><button type="button" class="mini" id="talkRetry">Try again</button><a class="mini" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html#start">Book a demo</a></div></div>
     <div class="log" id="tLog" role="log" aria-live="polite" aria-label="Conversation"></div>
     <div class="chips" id="tChips">
       <button type="button" class="sug">What does NewSites cost?</button>
@@ -494,7 +500,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   <h2 class="tk-sr" id="tkTitle"></h2>
   <p class="tk-sr" id="tkSay" aria-live="polite"></p>
   <iframe id="tkFrame" title="The NewSites website, shown by the AI Guide"></iframe>
-  <svg class="tk-cursor" id="tkCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f4d67a" stroke="#05060c" stroke-width="1.5"/></svg>
+  <svg class="tk-cursor" id="tkCursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f4d67a" stroke="#0C0A06" stroke-width="1.5"/></svg>
   <div id="tkGuide" hidden>
     <b id="tkKicker"></b>
     <p id="tkGuideText" aria-live="polite"></p>
@@ -1014,30 +1020,30 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   /* ---------- screen takeover: the visitor asks for a function and the screen shows how it goes ----------
      It only illustrates the steps with sample wording. Nothing is booked, sent or posted. */
   var DEMOS = [
-    { id: 'textback', at: '#conversations', re: /missed[ -]?calls?|text (them |me |people |callers? )?back/, title: 'Missed-call text-back', steps: ['A call comes in and nobody can pick up', 'The caller gets a text back in seconds', 'The AI replies and collects what they need', 'They appear in your CRM as a new lead'] },
-    { id: 'calls', at: '#conversations', re: /answer(ing)? (my |the |our )?(phone|calls?)|receptionist|pick(s|ing)? up/, title: 'Call answering', steps: ['The AI says it is your AI assistant and the call may be recorded', 'It answers from your services, prices and hours', 'Anything it is unsure of goes to a person', 'The transcript is saved to your portal'] },
+    { id: 'textback', at: '#phone', re: /missed[ -]?calls?|text (them |me |people |callers? )?back/, title: 'Missed-call text-back', steps: ['A call comes in and nobody can pick up', 'The caller gets a text back in seconds', 'The AI replies and collects what they need', 'They appear in your CRM as a new lead'] },
+    { id: 'calls', at: '#phone', re: /answer(ing)? (my |the |our )?(phone|calls?)|receptionist|pick(s|ing)? up/, title: 'Call answering', steps: ['The AI says it is your AI assistant and the call may be recorded', 'It answers from your services, prices and hours', 'Anything it is unsure of goes to a person', 'The transcript is saved to your portal'] },
     { id: 'booking', at: '#workspace', re: /\bbook(ing)?\b(?! (a )?demo)|appointment|schedul/, title: 'Booking', steps: ['A caller asks for a time', 'The AI checks your real open hours', 'It books a slot that is not taken', 'You get a text and it shows on your calendar'] },
-    { id: 'score', at: '#leads', re: /scor(e|ing)|hot leads?|qualif/, title: 'Lead scoring', steps: ['A new inquiry arrives', 'It is scored by how ready they are to buy', 'A hot lead alerts you right away', 'It opens an urgent task for follow-up'] },
-    { id: 'quote', at: '#crm', re: /quote|estimate|follow(ing)?[ -]?up/, title: 'Quote follow-up', steps: ['A quote goes quiet', 'A follow-up is drafted for your approval', 'You approve and it goes out', 'Any reply is handed to your sales person'] },
+    { id: 'score', at: '#team', re: /scor(e|ing)|hot leads?|qualif/, title: 'Lead scoring', steps: ['A new inquiry arrives', 'It is scored by how ready they are to buy', 'A hot lead alerts you right away', 'It opens an urgent task for follow-up'] },
+    { id: 'quote', at: '#workspace', re: /quote|estimate|follow(ing)?[ -]?up/, title: 'Quote follow-up', steps: ['A quote goes quiet', 'A follow-up is drafted for your approval', 'You approve and it goes out', 'Any reply is handed to your sales person'] },
     { id: 'reviews', at: '#workspace', re: /reviews?\b/, title: 'Review requests', steps: ['A job is marked finished', 'The customer is asked for an honest review', 'A complaint comes to you first', 'Reply drafts wait for your OK'] },
-    { id: 'winback', at: '#crm', re: /win(ning)?[ -]?back|old customers|went quiet|reactivat/, title: 'Customer win-back', steps: ['Customers who went quiet are found', 'A friendly invite is drafted', 'You approve what goes out', 'Replies come back to your CRM'] },
-    { id: 'social', at: '#social', re: /social|facebook|instagram|tiktok|linkedin|\bpost(s|ing)?\b/, title: 'Social posts', steps: ['The AI writes a post for your business', 'It designs a branded visual card', 'You approve it', 'One click publishes it to your Facebook Page'] },
-    { id: 'website', at: '#website', re: /web ?site|landing page/, title: 'Your website', steps: ['You share your services and branding', 'A one-page site is built', 'It goes live, usually within 24 hours', 'Its forms feed your CRM'] },
-    { id: 'crm', at: '#crm', re: /\bcrm\b|contacts|pipeline|my leads/, title: 'CRM and pipeline', steps: ['Calls, forms and texts become contacts', 'Each keeps its source and history', 'You move them through stages', 'The list shows who needs you first'] }
+    { id: 'winback', at: '#workspace', re: /win(ning)?[ -]?back|old customers|went quiet|reactivat/, title: 'Customer win-back', steps: ['Customers who went quiet are found', 'A friendly invite is drafted', 'You approve what goes out', 'Replies come back to your CRM'] },
+    { id: 'social', at: '#team', re: /social|facebook|instagram|tiktok|linkedin|\bpost(s|ing)?\b/, title: 'Social posts', steps: ['The AI writes a post for your business', 'It designs a branded visual card', 'You approve it', 'One click publishes it to your Facebook Page'] },
+    { id: 'website', at: '#pricing', re: /web ?site|landing page/, title: 'Your website', steps: ['You share your services and branding', 'A one-page site is built', 'It goes live, usually within 24 hours', 'Its forms feed your CRM'] },
+    { id: 'crm', at: '#workspace', re: /\bcrm\b|contacts|pipeline|my leads/, title: 'CRM and pipeline', steps: ['Calls, forms and texts become contacts', 'Each keeps its source and history', 'You move them through stages', 'The list shows who needs you first'] }
   ];
-  var CUSTOM = { id: 'custom', at: '#enterprise-build', title: 'Custom agent', steps: ['You describe the job in your own words', 'The NewSites team builds it, with a quote and timeline by email', 'It is attached to your tools', 'A person on your team approves what matters'] };
+  var CUSTOM = { id: 'custom', at: '#build', title: 'Custom agent', steps: ['You describe the job in your own words', 'The NewSites team builds it, with a quote and timeline by email', 'It is attached to your tools', 'A person on your team approves what matters'] };
   /* naming a feature is enough to go there: "CRM", "leads", "team". The first list that matches wins. */
   var PLACES = [
-    { at: '#conversations', re: /\bcalls?\b|phone|\btexts?\b|\bsms\b|message|conversation/, title: 'Calls and texts' },
-    { at: '#leads', re: /\bleads?\b/, title: 'Lead scoring' },
+    { at: '#phone', re: /\bcalls?\b|phone|\btexts?\b|\bsms\b|message|conversation/, title: 'Calls and texts' },
+    { at: '#team', re: /\bleads?\b/, title: 'Lead scoring' },
     { at: '#workspace', re: /\bteam\b|workspace|calendar/, title: 'Your AI agent team' },
-    { at: '#plan-matrix', re: /pric(e|es|ing)|\bplans?\b|\bcost|how much/, title: 'Plans and pricing' },
+    { at: '#pricing', re: /pric(e|es|ing)|\bplans?\b|\bcost|how much/, title: 'Plans and pricing' },
     { at: '#faq', re: /\bfaq\b|common questions/, title: 'Common questions' },
-    { at: '#contact', re: /contact|sign(ing)? ?up|get(ting)? started/, title: 'Get started' },
-    { at: '#enterprise', re: /enterprise/, title: 'Enterprise' },
+    { at: '#start', re: /contact|sign(ing)? ?up|get(ting)? started/, title: 'Get started' },
+    { at: '#pricing', re: /enterprise/, title: 'Enterprise' },
     { at: '#calculator', re: /calculator|lost revenue/, title: 'Missed revenue calculator' }
   ];
-  var TOUR = { id: 'tour', title: 'Website tour', steps: [], stops: ['#workspace', '#conversations', '#calculator', '#crm', '#leads', '#social', '#website', '#enterprise-build', '#plan-matrix', '#contact'] };
+  var TOUR = { id: 'tour', title: 'Website tour', steps: [], stops: ['#team', '#build', '#workspace', '#how', '#phone', '#calculator', '#pricing', '#start'] };
   var PORTAL = { id: 'portal', title: 'Client portal demo', steps: [], portal: 'login' };
   var AGENTS = [['u01', 'New Lead Responder', /new lead|lead responder/], ['u02', 'Missed Call Follow-Up', /missed call/], ['u03', 'Appointment Confirmations', /appointment|confirmation/],
     ['u04', 'Open Slot Filler', /open slot|slot filler/], ['u05', 'Quote Follow-Up', /quote|estimate/], ['u06', 'Payment Reminders', /payment|invoice/], ['u07', 'Document Collector', /document/],
@@ -1151,7 +1157,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
     var trade = (!/\b(build|make|create)\b/.test(t) && !portalMatch(t, inside) && tradeByBusiness(t)); if (trade) return trade;
     if (/\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
     var page = portalMatch(t, inside); if (page) return page;     /* before price and custom: some page names contain "cost" or "custom" */
-    if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#plan-matrix', title: 'Plans and pricing', steps: [] };
+    if (/\b(how much|cost|price|pricing)\b/.test(t)) return { id: 'place', at: '#pricing', title: 'Plans and pricing', steps: [] };
     if (/\bcustom\b|\b(build|make|create|need|want)\b.{0,30}\bagent\b/.test(t)) return CUSTOM;
     if (/\bagents?\b/.test(t)) return { id: 'agents', title: 'Agent demo', steps: [], portal: 'agents', agent: agentFor(t) };
     if (/client (log ?in|portal)|\blog ?in\b|\bsign ?in\b|\bportal\b|dashboard/.test(t)) return PORTAL;
@@ -1163,7 +1169,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkCursor = $('#tkCursor');
   var tkTimers = [], tkRun = 0, tkAt = null, tkPos = { x: 40, y: 40 };
   var tkPage = 'index.html';
-  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && (tkPage !== 'portal.html' || /demo=1/.test(d.location.search)) && d.querySelector({ 'index.html': '#plan-matrix', 'portal.html': '#portalNav', 'agents.html': '#app > *' }[tkPage]) ? d : null; } catch (e) { return null; } }
+  function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && (tkPage !== 'portal.html' || /demo=1/.test(d.location.search)) && d.querySelector({ 'index.html': '#pricing', 'portal.html': '#portalNav', 'agents.html': '#app > *' }[tkPage]) ? d : null; } catch (e) { return null; } }
   function loadPage(page) {
     tkPage = page;
     var url = page === 'portal.html' ? page + '?demo=1' : page;          /* the portal's demo view: sample data only */
@@ -1395,7 +1401,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
   /* it is the normal website: the moment the visitor scrolls or taps it, the guide lets go */
   function letGo() { stopRun(); $('#tkNext').disabled = false; if (!$('#tkPause').hidden) $('#tkPause').textContent = 'Resume'; tkCursor.style.transform = 'translate(-60px,-60px)'; }
   function handOver(doc) {
-    if (doc.__tkHanded) return; doc.__tkHanded = true;
+    if (doc.__tkHanded) return; doc.__tkHanded = true; var gb = doc.querySelector('.guide'); if (gb) gb.style.display = 'none';
     /* the visitor moving on ends what is being said; the guide's own clicks are not trusted events, so they do not */
     doc.addEventListener('click', function (e) { if (e.isTrusted) stopTalk(); }, true);
     doc.addEventListener('click', catchLogin, true);
