@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'none'">
+<title>Approvals | NEW SITES</title>
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:17px/1.5 var(--ns-font);min-height:100vh;-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) max(3vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,58px);margin:0 0 10px}h2{font-size:26px;margin:0 0 14px}h3{font-size:19px;margin:0;font-weight:700}
+p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+.card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}.top time{color:var(--muted);font-size:15px}
+.by{color:var(--muted);font-size:16px;margin:2px 0 14px}
+.need{border-radius:14px;background:#5B1A10;color:#FFE9E3;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.flag{border-radius:14px;background:rgba(212,175,55,.16);padding:12px 16px;margin:0 0 14px}
+textarea,select,input{display:block;width:100%;font:inherit;color:#140f04;background:#FFF6DC;border:0;border-radius:14px;padding:13px 15px;color-scheme:light}textarea{resize:vertical;min-height:92px}
+label{display:block;font-weight:600;margin-bottom:14px}label>*{margin-top:6px;font-weight:400}
+.count{font-size:14px;color:var(--muted);text-align:right;margin:5px 2px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px/1.2 var(--ns-font);min-height:48px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.gold{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.btn.plain{background:none;box-shadow:none;padding:12px 10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,summary:focus-visible,.sw input:focus-visible+span,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.done{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}.done:first-child{border-top:0}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:24px;font-weight:700;color:#F2D479}details[open]>summary::before{content:"–"}
+.pb{padding:16px 0;border-top:1px solid var(--line)}.pb:first-of-type{border-top:0}.pb .top{flex-wrap:nowrap;align-items:center}.pb p{font-size:16px;margin-top:4px;color:var(--muted)}
+.sw{flex:none;margin:0;position:relative;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font-size:16px}.sw input{position:absolute;opacity:0;width:56px;height:44px;margin:0;cursor:pointer}.sw span{width:56px;height:32px;margin:0;border-radius:999px;background:#4a4231;position:relative;transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FFF6DC;transition:transform .2s}.sw input:checked+span{background:#D4AF37}.sw input:checked+span::after{transform:translateX(24px)}.sw input:disabled{cursor:default}.sw input:disabled+span{opacity:.45}
+@media(prefers-reduced-motion:reduce){.sw span,.sw span::after{transition:none}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#FFF6DC;color:#140f04;border-radius:16px;padding:14px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="portal.html">Client portal</a></div></header>
+<main>
+<section aria-live="polite"><h1 id="h">Loading</h1><p class="soft" id="lead"></p><div id="wait"></div><details id="oldBox" hidden><summary>Finished</summary><div id="old"></div></details></section>
+<aside id="side" hidden>
+<div class="card"><h2>Give your team a job</h2><form id="job"><label>What needs doing?<textarea id="said" rows="3" maxlength="600" required placeholder="Example: follow up with Dana about the water heater quote"></textarea></label><label>Who is it about?<select id="who"><option value="">Nobody in particular</option></select></label><button class="btn gold" id="jobGo">Write a draft</button></form></div>
+<div class="card"><h2>Your AI employees</h2><p class="soft" style="font-size:16px;margin-bottom:8px">Switch on the jobs you want done. Every text waits here for you first.</p><div id="books"></div></div>
+</aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+var API = "https://164.92.110.116.nip.io/portal-api/agents", KEY = "portal_token", $ = function(i){ return document.getElementById(i); };
+var tok = "", S = null, edits = {}, warn = {}, busy = {}, timer = 0, open = {};
+try { var m = /[#&]token=([^&]+)/.exec(location.hash); if(m){ sessionStorage.setItem(KEY, decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname); } tok = sessionStorage.getItem(KEY) || ""; } catch(e){ if(m) tok = decodeURIComponent(m[1]); }
+function el(tag, props, kids){ var e = document.createElement(tag); Object.keys(props || {}).forEach(function(k){ if(k === "on") Object.keys(props.on).forEach(function(n){ e.addEventListener(n, props.on[n]); }); else if(k in e && k !== "list") e[k] = props[k]; else e.setAttribute(k, props[k]); }); (kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
+function toast(t){ $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ $("toast").hidden = true; }, 6000); }
+function api(method, path, body){
+  return fetch(API + path, {method: method, headers: Object.assign({"X-Portal-Token": tok}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; e.code = j.code; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
+}
+function ago(t){ var s = (Date.now() - Date.parse(t)) / 1000; return s < 90 ? "Just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " hours ago" : Math.round(s / 86400) + " days ago"; }
+function tel(p){ var d = String(p || "").replace(/\D/g, "").slice(-10); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : String(p || ""); }
+function who(x){ var c = x.contact; return c ? (c.name || tel(c.phone)) : x.title; }
+function act(key, path, body, ok){
+  if(busy[key]) return; busy[key] = 1; draw();
+  return api("POST", path, body).then(function(r){ delete warn[key]; if(ok) ok(r); }, function(e){ if(e.code === "newer_activity") warn[key] = e.message; else toast(e.message); }).then(function(){ delete busy[key]; return load(); });
+}
+function textCard(x, a, i){
+  var key = x.id + "/" + i, base = "/items/" + x.id, b = !!busy[key], val = key in edits ? edits[key] : a.body, phone = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if(a.state === "opened"){
+    var link = "sms:" + a.to + "?&body=" + encodeURIComponent(a.body);
+    return el("div", {}, [el("p", {className: "flag", textContent: phone ? "Open it in Messages and press send there. Then come back and tell us." : "Copy this text into your phone and send it to " + tel(a.to) + "."}), el("p", {className: "said", textContent: a.body}), el("div", {className: "row"}, [
+      phone ? el("a", {className: "btn gold", href: link, textContent: "Open in Messages"}) : el("button", {className: "btn gold", type: "button", textContent: "Copy the text", on: {click: function(){ navigator.clipboard.writeText(a.body).then(function(){ toast("Copied."); }, function(){ toast("Select the text and copy it by hand."); }); }}}),
+      el("button", {className: "btn", type: "button", textContent: "I sent it", disabled: b, on: {click: function(){ act(key, base + "/sent", {i: i}); }}}), el("button", {className: "btn plain", type: "button", textContent: "I didn’t send it", disabled: b, on: {click: function(){ act(key, base + "/sent", {i: i, sent: false}); }}})])]);
+  }
+  if(a.state === "scheduled") return el("div", {}, [el("p", {className: "flag", textContent: "Approved. It goes out " + new Date(a.retry_at).toLocaleString([], {weekday: "long", hour: "numeric", minute: "2-digit"}) + ", after quiet hours."}), el("p", {className: "said", textContent: a.body}), el("div", {className: "row"}, [el("button", {className: "btn plain", type: "button", textContent: "Don’t send it", on: {click: function(){ act(key, base + "/close", {i: i}); }}})])]);
+  if(a.state !== "waiting") return el("p", {className: "said soft", textContent: (a.state === "sent" ? "Sent: " : a.state === "sending" ? "Sending: " : a.state === "unknown" ? a.error + " " : "Not sent: ") + a.body});
+  var count = el("p", {className: "count", textContent: val.length + " of 320"});
+  var box = el("textarea", {value: val, rows: 4, "aria-label": "Text to " + who(x), "data-key": key, on: {input: function(){ edits[key] = this.value; count.textContent = this.value.length + " of 320"; }}});
+  function go(via, confirm){ var body = key in edits ? edits[key] : a.body; act(key, base + "/approve", {i: i, body: body, via: via, confirm: !!confirm}, function(r){ delete edits[key]; toast(r.state === "sent" ? "Sent." : r.state === "scheduled" ? "Approved. It goes out after quiet hours." : "Ready to send from your phone."); }); }
+  return el("div", {}, [a.error ? el("p", {className: "flag", textContent: a.error}) : null, warn[key] ? el("p", {className: "need", textContent: warn[key]}) : null, box, count, el("div", {className: "row"}, warn[key] ? [
+      el("button", {className: "btn gold", type: "button", textContent: "Send it anyway", disabled: b, on: {click: function(){ go("number", true); }}}), el("button", {className: "btn", type: "button", textContent: "Use my phone anyway", disabled: b, on: {click: function(){ go("phone", true); }}}), el("button", {className: "btn plain", type: "button", textContent: "Go back", on: {click: function(){ delete warn[key]; draw(true); }}})
+    ] : [
+      el("button", {className: "btn gold", type: "button", textContent: b ? "Sending…" : "Send it", disabled: b, on: {click: function(){ go("number"); }}}), el("button", {className: "btn", type: "button", textContent: "Send from my phone", disabled: b, on: {click: function(){ go("phone"); }}}),
+      el("button", {className: "btn plain", type: "button", textContent: "Don’t send", disabled: b, on: {click: function(){ act(key, base + "/close", {i: i}); }}})])]);
+}
+function card(x){
+  var c = x.contact, key = x.id;
+  if(x.status === "working" || x.status === "retry") return el("article", {className: "card"}, [el("h3", {textContent: x.asked || who(x)}), el("p", {className: "by", style: "margin-bottom:0", textContent: x.status === "retry" ? x.result : "Writing a draft…"})]);
+  var kids = [el("div", {className: "top"}, [el("h3", {textContent: who(x)}), el("time", {textContent: ago(x.created_at)})]), el("p", {className: "by", textContent: (c ? tel(c.phone) + ". " : "") + (x.asked ? "You asked: " + x.asked : "Written by " + x.title)})];
+  if(x.needs_human) kids.push(el("p", {className: "need", textContent: "This one needs you" + (x.reason ? ": " + x.reason : ".")}));
+  if(x.problems && x.problems.length) kids.push(el("p", {className: "flag", textContent: "It failed a check, so fix it before you send it: " + x.problems.join(". ") + "."}));
+  x.actions.forEach(function(a, i){
+    if(a.type === "send_sms") kids.push(textCard(x, a, i));
+    else if(a.type === "alert_owner") kids.push(el("p", {className: "flag", textContent: a.body}));
+    else kids.push(el("div", {style: "margin-top:14px"}, [el("h3", {style: "font-size:17px", textContent: "To do: " + a.title}), a.notes ? el("p", {className: "said soft", textContent: a.notes}) : null, a.state === "waiting" ? el("div", {className: "row"}, [el("button", {className: "btn", type: "button", textContent: "Done", on: {click: function(){ act(x.id + "/" + i, "/items/" + x.id + "/close", {i: i, state: "done"}); }}})]) : null]));
+  });
+  var foot = []; if(c && x.needs_human) foot.push(el("a", {className: "btn gold", href: "tel:" + c.phone, textContent: "Call " + (c.name || "them").split(" ")[0]}));
+  var liveText = x.actions.some(function(a){ return a.type === "send_sms" && ["waiting", "opened"].includes(a.state); });
+  if(!liveText) foot.push(el("button", {className: "btn", type: "button", textContent: "Clear this", disabled: !!busy[key], on: {click: function(){ act(key, "/items/" + x.id + "/close", {}); }}}));
+  if(c && x.actions.some(function(a){ return a.type === "send_sms"; })) foot.push(el("button", {className: "btn plain", type: "button", textContent: "They asked to stop getting texts", on: {click: function(){ if(confirm("Stop all texts to " + (c.name || tel(c.phone)) + "?")) act(key, "/items/" + x.id + "/stop", {}, function(){ toast("Done. They won’t be texted again."); }); }}}));
+  if(foot.length) kids.push(el("div", {className: "row"}, foot));
+  return el("article", {className: "card"}, kids);
+}
+function sw(label, on, off, fn){ return el("label", {className: "sw"}, [el("input", {type: "checkbox", checked: on, disabled: off, "aria-label": label, on: {change: function(){ var v = this.checked; fn(v); }}}), el("span", {})]); }
+function books(){
+  var P = S.playbooks.slice().sort(function(a, b){ return (b.yours ? 1 : 0) - (a.yours ? 1 : 0); }), groups = [["Start by themselves", P.filter(function(p){ return p.kind === "auto"; })], ["Work when you ask", P.filter(function(p){ return p.kind === "ask"; })], ["Already running", P.filter(function(p){ return p.kind === "elsewhere"; })]];
+  $("books").replaceChildren.apply($("books"), groups.filter(function(g){ return g[1].length; }).map(function(g, n){
+    var on = g[1].filter(function(p){ return p.on; }).length;
+    return el("details", {open: n in open ? open[n] : n === 0, on: {toggle: function(){ open[n] = this.open; }}}, [el("summary", {textContent: g[0] + (n < 2 ? " (" + on + " of " + g[1].length + " on)" : "")})].concat(g[1].map(function(p){
+      function set(b){ api("POST", "/switch", Object.assign({skill: p.id}, b)).catch(function(e){ toast(e.message); }).then(load); }
+      return el("div", {className: "pb"}, [el("div", {className: "top"}, [el("h3", {textContent: p.title}), n === 2 ? null : sw(p.title, p.on, !p.plan_ok, function(v){ set({on: v}); })]), el("p", {textContent: p.job.charAt(0).toUpperCase() + p.job.slice(1).replace(/[.\s]*$/, ".")}), el("p", {textContent: p.plan_ok ? p.starts + "." : "Comes with a higher plan."}),
+        p.on && p.texts && !p.always_asks ? (p.can_auto ? el("div", {className: "top", style: "margin-top:6px"}, [el("p", {textContent: "Send without asking me"}), sw("Send without asking: " + p.title, p.auto, false, function(v){ if(v && !confirm("From now on " + p.title + " sends its texts without waiting for you. You can switch this off any time.")) return load(); set({auto: v}); })]) : el("p", {textContent: "Approve " + (p.need - p.good) + " more in a row without changes and it can send by itself."})) : null]);
+    })));
+  }));
+}
+function draw(force){
+  if(!S) return; var f = document.activeElement, typing = f && f.tagName === "TEXTAREA" && f.dataset.key, at = typing ? [f.selectionStart, f.selectionEnd] : null;
+  var live = S.items.filter(function(x){ return ["waiting", "working", "retry"].includes(x.status); }), rest = S.items.filter(function(x){ return !live.includes(x); }).slice(0, 30), n = live.filter(function(x){ return x.status === "waiting"; }).length;
+  $("h").textContent = !S.enabled ? "Not switched on yet" : n ? n + " waiting for you" : "Nothing waiting";
+  $("lead").textContent = !S.enabled ? "NEW SITES switches your AI employees on when your setup is ready. You’ll approve their work here." : !S.ai_on ? "Auto-AI is off, so nothing new is written or sent. Switch it back on in the portal under Settings." : n ? "Your AI employees wrote these. Nothing goes out until you say so." : "When an AI employee writes something, it waits here for your OK.";
+  live.sort(function(a, b){ return (b.needs_human ? 1 : 0) - (a.needs_human ? 1 : 0); });
+  $("wait").replaceChildren.apply($("wait"), live.map(card));
+  $("oldBox").hidden = !rest.length; $("old").replaceChildren.apply($("old"), rest.map(function(x){ var a = x.actions.filter(function(a){ return a.type === "send_sms"; })[0]; return el("div", {className: "done"}, [el("span", {textContent: who(x) + ": " + (x.result || (a ? (a.state === "sent" ? (a.by_hand ? "you texted them" : "text sent") : a.state === "blocked" ? "blocked, they don’t want texts" : a.state === "expired" ? "expired" : "not sent") : "done"))}), el("time", {className: "soft", textContent: ago(x.created_at)})]); }));
+  $("side").hidden = !S.enabled;
+  if(typing){ var t = document.querySelector('textarea[data-key="' + typing + '"]'); if(t){ t.focus(); t.setSelectionRange(at[0], at[1]); } }
+}
+var shown = "";
+function load(){
+  clearTimeout(timer);
+  return api("GET", "/state").then(function(j){
+    S = j; draw(); var sig = JSON.stringify([j.playbooks, j.contacts]);
+    if(sig !== shown){ shown = sig; books(); var w = $("who"), v = w.value; w.replaceChildren.apply(w, [el("option", {value: "", textContent: "Nobody in particular"})].concat(j.contacts.map(function(c){ return el("option", {value: c.phone, textContent: (c.name ? c.name + ", " : "") + tel(c.phone)}); }))); w.value = v; if(w.selectedIndex < 0) w.value = ""; }
+    timer = setTimeout(load, j.items.some(function(x){ return x.status === "working"; }) ? 2500 : 20000);
+  }, function(e){
+    if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Please log in" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Open this page from your client portal." : e.message; if(e.status === 401){ S = null; $("wait").replaceChildren(el("a", {className: "btn gold", href: "portal.html", textContent: "Go to the client portal"})); $("side").hidden = true; $("oldBox").hidden = true; return; } }
+    timer = setTimeout(load, 20000);
+  });
+}
+$("job").addEventListener("submit", function(e){ e.preventDefault(); var g = $("jobGo"); g.disabled = true; api("POST", "/task", {task: $("said").value, contact: $("who").value || undefined}).then(function(){ $("said").value = ""; toast("On it. The draft shows up in the list."); }, function(x){ toast(x.message); }).then(function(){ g.disabled = false; return load(); }); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden && S) load(); });
+load();
+})();
+</script>
+</body>
+</html>
