@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEWSITES.COM — Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+
 <style>
   :root {
     --gold: #C9A84C;
@@ -30,7 +30,7 @@
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-weight: 300;
     height: 100%;
     display: flex;
@@ -53,7 +53,7 @@
   .sidebar-logo {
     padding: 1.5rem 1.25rem 1.25rem;
     border-bottom: 1px solid var(--border);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--gold);
@@ -153,7 +153,7 @@
     top: 0;
     z-index: 40;
   }
-  .topbar-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; }
+  .topbar-title { font-family: var(--ns-sans); font-size: 1.4rem; font-weight: 600; }
   .topbar-title span { color: var(--gold); font-style: italic; }
   .topbar-right { display: flex; align-items: center; gap: 1rem; }
   .live-badge {
@@ -179,7 +179,7 @@
   }
   .stat-card:hover { background: var(--black-3); }
   .sc-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 0.5rem; }
-  .sc-value { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+  .sc-value { font-family: var(--ns-sans); font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
   .sc-value.gold { color: var(--gold); }
   .sc-value.green { color: var(--green); }
   .sc-value.red { color: var(--red); }
@@ -189,7 +189,7 @@
 
   /* SECTION HEADERS */
   .section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-  .section-hd h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; }
+  .section-hd h2 { font-family: var(--ns-sans); font-size: 1.3rem; font-weight: 600; }
   .section-hd h2 em { font-style: italic; color: var(--gold); }
   .section-action { font-size: 0.75rem; color: var(--gold); cursor: pointer; letter-spacing: 0.06em; border: 1px solid var(--border-bright); padding: 0.3rem 0.75rem; transition: all 0.15s; }
   .section-action:hover { background: var(--gold); color: var(--black); }
@@ -217,7 +217,7 @@
   .call-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
   .call-detail { font-size: 0.72rem; color: var(--white-dim); }
   .call-time { font-size: 0.72rem; color: var(--white-dim); text-align: right; }
-  .call-pos { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); min-width: 28px; text-align: center; }
+  .call-pos { font-family: var(--ns-sans); font-size: 1.3rem; font-weight: 700; color: var(--gold); min-width: 28px; text-align: center; }
   .call-action-btn { font-size: 0.68rem; padding: 0.25rem 0.6rem; border: 1px solid var(--border-bright); color: var(--gold); cursor: pointer; transition: all 0.15s; background: transparent; white-space: nowrap; }
   .call-action-btn:hover { background: var(--gold); color: var(--black); }
 
@@ -240,7 +240,7 @@
   .appt-item { display: flex; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
   .appt-item:last-child { border-bottom: none; }
   .appt-time-block { text-align: center; min-width: 44px; }
-  .appt-time { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .appt-time { font-family: var(--ns-sans); font-size: 1.1rem; font-weight: 700; color: var(--gold); line-height: 1; }
   .appt-ampm { font-size: 0.65rem; color: var(--white-dim); }
   .appt-info { flex: 1; }
   .appt-name { font-size: 0.83rem; font-weight: 500; color: var(--white); }
@@ -294,7 +294,7 @@
   /* CRM PANEL */
   .crm-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); margin-bottom: 1rem; }
   .crm-stat { background: var(--black-3); padding: 0.85rem 1rem; text-align: center; }
-  .crm-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .crm-stat-num { font-family: var(--ns-sans); font-size: 1.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
   .crm-stat-label { font-size: 0.62rem; color: var(--white-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
   .crm-open-btn {
     display: block;
@@ -324,10 +324,10 @@
     margin-bottom: 1.5rem;
     gap: 1rem;
   }
-  .book-banner-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .book-banner-text h3 { font-family: var(--ns-sans); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.25rem; }
   .book-banner-text h3 em { font-style: italic; color: var(--gold); }
   .book-banner-text p { font-size: 0.82rem; color: var(--white-dim); }
-  .book-btn { background: var(--gold); color: var(--black); border: none; padding: 0.75rem 1.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .book-btn { background: var(--gold); color: var(--black); border: none; padding: 0.75rem 1.75rem; font-family: var(--ns-sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
   .book-btn:hover { background: var(--gold-light); }
 
   /* BOOKING MODAL */
@@ -336,13 +336,13 @@
   .modal { background: var(--black-2); border: 1px solid var(--border-bright); width: 100%; max-width: 540px; padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto; }
   .modal-close { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.2rem; color: var(--white-dim); cursor: pointer; background: none; border: none; color: var(--white-dim); transition: color 0.15s; }
   .modal-close:hover { color: var(--white); }
-  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .modal-title { font-family: var(--ns-sans); font-size: 1.6rem; font-weight: 600; margin-bottom: 0.3rem; }
   .modal-sub { font-size: 0.83rem; color: var(--white-dim); margin-bottom: 1.75rem; }
   .modal-field { margin-bottom: 1rem; }
   .modal-field label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 0.4rem; }
   .modal-field input, .modal-field select, .modal-field textarea {
     width: 100%; background: var(--black-3); border: 1px solid var(--border); color: var(--white);
-    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; padding: 0.7rem 0.9rem; outline: none; transition: border-color 0.2s;
+    font-family: var(--ns-sans); font-size: 0.88rem; padding: 0.7rem 0.9rem; outline: none; transition: border-color 0.2s;
   }
   .modal-field input:focus, .modal-field select:focus, .modal-field textarea:focus { border-color: var(--gold); }
   .modal-field select option { background: var(--black-3); }
@@ -352,12 +352,12 @@
   .time-slot:hover { border-color: var(--border-bright); color: var(--white); }
   .time-slot.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
   .time-slot.taken { opacity: 0.3; cursor: not-allowed; }
-  .modal-submit { width: 100%; padding: 0.9rem; background: var(--gold); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 1rem; }
+  .modal-submit { width: 100%; padding: 0.9rem; background: var(--gold); color: var(--black); border: none; font-family: var(--ns-sans); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; margin-top: 1rem; }
   .modal-submit:hover { background: var(--gold-light); }
   .book-success { text-align: center; padding: 1rem 0; display: none; }
   .book-success.show { display: block; }
   .book-success-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-  .book-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .book-success-title { font-family: var(--ns-sans); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
   .book-success-sub { font-size: 0.85rem; color: var(--white-dim); line-height: 1.7; }
 
   /* EMPTY STATE */
@@ -395,6 +395,7 @@
     .crm-stats { grid-template-columns: repeat(2,1fr); }
   }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 

@@ -1,0 +1,19 @@
+/* NewSites type, one place for every page.
+   Apple devices show their own system font (San Francisco) through -apple-system: nothing of Apple's is copied or served.
+   Everyone else gets Inter, an open-license (OFL) font in the same style. Do not add SF Pro files here: Apple's license forbids it. */
+@font-face { font-family: 'Inter NS'; src: url('fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter NS'; src: url('fonts/inter-latin-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+  --ns-sans: -apple-system, 'Inter NS', 'Helvetica Neue', Arial, sans-serif;
+  --ns-font: var(--ns-sans);
+  --font: var(--ns-sans);
+}
+html { font-synthesis: weight style; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+button, input, select, textarea { font-family: inherit; }
+html h1, html h2, html h3 { font-weight: 600 !important; letter-spacing: -.012em !important; }
+html h4 { font-weight: 600 !important; letter-spacing: 0 !important; }
+html .modal-title, html .cr-title { font-weight: 600; letter-spacing: -.012em; }
+html .ns-links a, html .ns-login, html .tlink { font-size: 15px; font-weight: 500; letter-spacing: .01em; }
+html .ns-cta, html .ns-btn, html .cta-link, html .book-demo, html .tcta, html .btn { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+html .ns-brand-name, html .brand span { font-weight: 600; letter-spacing: .04em; }
+html .eyebrow, html .ns-eyebrow, html .ws-intro .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; }

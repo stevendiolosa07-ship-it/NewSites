@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEWSITES.COM — Sign In</title> <meta name="description" content="Sign in to your NewSites.com dashboard to manage your AI business automation platform."> <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+
 <style>
   :root {
     --gold: #C9A84C;
@@ -25,7 +25,7 @@
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-weight: 300;
     min-height: 100vh;
     display: flex;
@@ -71,7 +71,7 @@
     pointer-events: none;
   }
   .left-logo {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--gold);
@@ -82,7 +82,7 @@
   .left-logo span { color: var(--white); }
   .left-content { position: relative; }
   .left-headline {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: clamp(2.5rem, 4vw, 3.8rem);
     font-weight: 700;
     line-height: 1.05;
@@ -92,7 +92,7 @@
   .left-sub { font-size: 0.9rem; color: var(--white-dim); line-height: 1.8; max-width: 360px; margin-bottom: 2.5rem; }
   .left-stats { display: flex; gap: 2rem; }
   .lst { }
-  .lst-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .lst-num { font-family: var(--ns-sans); font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
   .lst-label { font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
   .left-footer { font-size: 0.75rem; color: #333; position: relative; }
 
@@ -127,7 +127,7 @@
   .auth-panel.active { display: block; }
 
   .auth-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: 2rem;
     font-weight: 600;
     margin-bottom: 0.4rem;
@@ -145,7 +145,7 @@
     background: transparent;
     border: 1px solid var(--border-bright);
     color: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-size: 0.85rem;
     font-weight: 400;
     cursor: pointer;
@@ -167,7 +167,7 @@
     background: var(--black-2);
     border: 1px solid var(--border);
     color: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-size: 0.9rem;
     padding: 0.75rem 1rem;
     outline: none;
@@ -186,7 +186,7 @@
     background: var(--gold);
     color: var(--black);
     border: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -225,14 +225,14 @@
   .success-box { text-align: center; display: none; }
   .success-box.show { display: block; }
   .success-icon { font-size: 3rem; margin-bottom: 1rem; }
-  .success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .success-title { font-family: var(--ns-sans); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; }
   .success-sub { font-size: 0.88rem; color: var(--white-dim); margin-bottom: 2rem; line-height: 1.7; }
   .go-btn {
     display: inline-block;
     padding: 0.9rem 2.5rem;
     background: var(--gold);
     color: var(--black);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -251,6 +251,7 @@
     .right-panel { padding: 2rem 1.5rem; }
   }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 

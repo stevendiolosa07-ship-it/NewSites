@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Social Content Creator — NewSites</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -14,7 +14,7 @@
   --text: #F5F0E8; --text-muted: #7A7060; --text-dim: #3A3530;
   --radius: 10px; --radius-lg: 14px;
 }
-body { background: var(--black); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+body { background: var(--black); color: var(--text); font-family: var(--ns-sans); min-height: 100vh; }
 
 /* Modal */
 .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
@@ -25,7 +25,7 @@ body { background: var(--black); color: var(--text); font-family: 'DM Sans', san
 
 .upgrade-icon { width:64px; height:64px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
 .upgrade-icon svg { width:28px; height:28px; color:var(--gold); }
-.upgrade-modal h2 { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:0.05em; margin-bottom:10px; }
+.upgrade-modal h2 { font-family:var(--ns-sans); font-size:1.8rem; letter-spacing:0.05em; margin-bottom:10px; }
 .upgrade-modal h2 span { color:var(--gold); }
 .upgrade-modal p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:28px; }
 
@@ -34,25 +34,25 @@ body { background: var(--black); color: var(--text); font-family: 'DM Sans', san
 .plan-card:hover, .plan-card.featured { border-color:var(--gold); background:var(--gold-dim); }
 .plan-name { font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
 .plan-card.featured .plan-name { color:var(--gold); }
-.plan-price { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--text); }
+.plan-price { font-family:var(--ns-sans); font-size:1.4rem; color:var(--text); }
 .plan-period { font-size:10px; color:var(--text-muted); }
-.upgrade-cta { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; margin-bottom:12px; text-decoration:none; display:block; }
+.upgrade-cta { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:var(--ns-sans); font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; margin-bottom:12px; text-decoration:none; display:block; }
 .upgrade-cta:hover { background:var(--gold-light); }
 .dismiss-link { font-size:12px; color:var(--text-muted); cursor:pointer; background:none; border:none; text-decoration:underline; }
 
 .success-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(99,185,34,0.1); border:1px solid rgba(99,185,34,0.25); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:500; color:#7BC950; margin-bottom:20px; }
-.success-modal h2 { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.05em; margin-bottom:10px; }
+.success-modal h2 { font-family:var(--ns-sans); font-size:2rem; letter-spacing:0.05em; margin-bottom:10px; }
 .success-modal h2 span { color:var(--gold); }
 .success-features { display:flex; flex-direction:column; gap:10px; margin:24px 0; text-align:left; }
 .feature-row { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--surface2); border-radius:var(--radius); border:1px solid var(--border); font-size:13px; }
 .feature-row svg { width:18px; height:18px; color:var(--gold); flex-shrink:0; }
-.start-btn { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; }
+.start-btn { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:var(--ns-sans); font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; }
 .start-btn:hover { background:var(--gold-light); }
 
 /* App */
 .app { max-width:780px; margin:0 auto; padding:32px 24px; }
 .app-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; }
-.header-left h1 { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.05em; }
+.header-left h1 { font-family:var(--ns-sans); font-size:1.6rem; letter-spacing:0.05em; }
 .header-left h1 span { color:var(--gold); }
 .header-left p { font-size:13px; color:var(--text-muted); margin-top:2px; }
 .credit-counter { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
@@ -83,7 +83,7 @@ body { background: var(--black); color: var(--text); font-family: 'DM Sans', san
 .form-row { margin-bottom:16px; }
 .form-row:last-child { margin-bottom:0; }
 label { display:block; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
-textarea, input[type="text"] { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; padding:12px 14px; resize:vertical; transition:border-color 0.15s; outline:none; }
+textarea, input[type="text"] { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); color:var(--text); font-family:var(--ns-sans); font-size:13px; padding:12px 14px; resize:vertical; transition:border-color 0.15s; outline:none; }
 textarea:focus, input[type="text"]:focus { border-color:var(--gold); }
 textarea::placeholder, input::placeholder { color:var(--text-dim); }
 .tone-row { display:flex; gap:8px; flex-wrap:wrap; }
@@ -95,7 +95,7 @@ textarea::placeholder, input::placeholder { color:var(--text-dim); }
 .free-banner svg { width:18px; height:18px; color:var(--gold); flex-shrink:0; }
 .free-banner strong { color:var(--gold); }
 
-.generate-btn { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:28px; }
+.generate-btn { width:100%; padding:14px; background:var(--gold); color:var(--black); border:none; border-radius:var(--radius); font-family:var(--ns-sans); font-size:1.1rem; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:28px; }
 .generate-btn:hover:not(:disabled) { background:var(--gold-light); transform:translateY(-1px); }
 .generate-btn:disabled { opacity:0.4; cursor:not-allowed; }
 .generate-btn svg { width:18px; height:18px; }
@@ -127,6 +127,7 @@ textarea::placeholder, input::placeholder { color:var(--text-dim); }
 .error-card { background:rgba(226,75,74,0.08); border:1px solid rgba(226,75,74,0.2); border-radius:var(--radius); padding:16px; font-size:13px; color:#E24B4A; display:none; margin-bottom:16px; }
 .error-card.visible { display:block; }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEWSITES.COM — Settings</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+
 <style>
   :root {
     --gold: #C9A84C;
@@ -28,7 +28,7 @@
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--ns-sans);
     font-weight: 300;
     display: flex;
     overflow: hidden;
@@ -51,7 +51,7 @@
   .sidebar-logo {
     padding: 1.5rem 1.25rem 1.25rem;
     border-bottom: 1px solid var(--border);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--gold);
@@ -125,12 +125,12 @@
     transition: all 0.15s;
   }
   .hamburger:hover { border-color: var(--gold); color: var(--gold); }
-  .topbar-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; }
+  .topbar-title { font-family: var(--ns-sans); font-size: 1.4rem; font-weight: 600; }
   .topbar-title span { color: var(--gold); font-style: italic; }
   .save-btn {
     background: var(--gold); color: var(--black);
     border: none; padding: 0.55rem 1.4rem;
-    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-family: var(--ns-sans); font-size: 0.8rem;
     font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
     cursor: pointer; transition: all 0.2s;
   }
@@ -161,7 +161,7 @@
   .s-panel.active { display: block; }
   .s-section { margin-bottom: 2rem; }
   .s-section-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--ns-sans);
     font-size: 1.3rem; font-weight: 600;
     margin-bottom: 0.3rem;
   }
@@ -181,7 +181,7 @@
   .field input, .field select, .field textarea {
     width: 100%; background: var(--black-3);
     border: 1px solid var(--border); color: var(--white);
-    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    font-family: var(--ns-sans); font-size: 0.88rem;
     padding: 0.65rem 0.9rem; outline: none; transition: border-color 0.2s;
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
@@ -215,7 +215,7 @@
   .plan-card { background: var(--black-2); padding: 1.25rem 1rem; cursor: pointer; transition: background 0.15s; border-top: 2px solid transparent; }
   .plan-card:hover { background: var(--black-3); }
   .plan-card.current { border-top-color: var(--gold); background: var(--black-3); }
-  .plan-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .plan-card-name { font-family: var(--ns-sans); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; }
   .plan-card-price { font-size: 0.82rem; color: var(--gold); margin-bottom: 0.75rem; }
   .plan-card-features { font-size: 0.75rem; color: var(--white-dim); line-height: 1.7; }
   .plan-badge-current { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border-bright); padding: 0.15rem 0.5rem; display: inline-block; margin-bottom: 0.5rem; }
@@ -253,7 +253,7 @@
   .card-field input {
     width: 100%; background: var(--black-2);
     border: 1px solid var(--border); color: var(--white);
-    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    font-family: var(--ns-sans); font-size: 0.88rem;
     padding: 0.6rem 0.8rem; outline: none; transition: border-color 0.2s;
   }
   .card-field input:focus { border-color: var(--gold); }
@@ -261,7 +261,7 @@
   .pay-btn {
     width: 100%; padding: 0.85rem;
     background: var(--gold); color: var(--black);
-    border: none; font-family: 'DM Sans', sans-serif;
+    border: none; font-family: var(--ns-sans);
     font-size: 0.82rem; font-weight: 500;
     letter-spacing: 0.1em; text-transform: uppercase;
     cursor: pointer; transition: all 0.2s; margin-top: 1rem;
@@ -270,7 +270,7 @@
   .paypal-btn {
     width: 100%; padding: 0.85rem;
     background: #FFC439; color: #003087;
-    border: none; font-family: 'DM Sans', sans-serif;
+    border: none; font-family: var(--ns-sans);
     font-size: 0.82rem; font-weight: 700;
     letter-spacing: 0.05em;
     cursor: pointer; transition: all 0.2s; margin-top: 1rem;
@@ -311,7 +311,7 @@
   .add-member-btn:hover { background: rgba(201,168,76,0.04); }
 
   /* AI BOT */
-  .bot-script-area { background: var(--black-3); border: 1px solid var(--border); padding: 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--white-dim); width: 100%; min-height: 140px; outline: none; resize: vertical; transition: border-color 0.2s; line-height: 1.7; }
+  .bot-script-area { background: var(--black-3); border: 1px solid var(--border); padding: 1rem; font-family: var(--ns-sans); font-size: 0.82rem; color: var(--white-dim); width: 100%; min-height: 140px; outline: none; resize: vertical; transition: border-color 0.2s; line-height: 1.7; }
   .bot-script-area:focus { border-color: var(--gold); }
   .voice-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; }
   .voice-card { border: 1px solid var(--border); padding: 0.85rem; cursor: pointer; transition: all 0.15s; text-align: center; }
@@ -362,6 +362,7 @@
     .voice-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 
@@ -482,7 +483,7 @@
             </div>
             <div style="display:flex;gap:0.75rem;margin-top:1rem;">
               <button class="pay-btn" style="flex:1;" onclick="showToast('Plan change request sent!')">Change plan</button>
-              <button style="flex:1;padding:0.85rem;background:transparent;border:1px solid rgba(231,76,60,0.3);color:var(--red);font-family:DM Sans,sans-serif;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;" onclick="showToast('Cancellation request sent. We will contact you.')">Cancel plan</button>
+              <button style="flex:1;padding:0.85rem;background:transparent;border:1px solid rgba(231,76,60,0.3);color:var(--red);font-family:var(--ns-sans);font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;" onclick="showToast('Cancellation request sent. We will contact you.')">Cancel plan</button>
             </div>
           </div>
 

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Voice Tour | NewSites</title>
 <meta name="description" content="Hear a voice walk through the NewSites client portal while the screen follows along, then talk to it and ask anything about NewSites. The portal shown is a preview with sample data.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://164.92.110.116.nip.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://164.92.110.116.nip.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://stevendiolosa07-ship-it.github.io/NewSites/voice-tour.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+
+
+
 <style id="ns-voice-tour">
-/* NewSites voice tour. Same look as the homepage: near-black, gold #D4AF37, Sorts Mill Goudy (regular + italic only, so never faux-bold),
+/* NewSites voice tour. Same look as the homepage: near-black, gold #D4AF37, type from ns-font.css,
    ALL-CAPS headings, and subtext sized to be read without squinting. One committed dark theme.
    Layout: a window that shows the portal preview, the "Talk to it" panel, then a docked voice bar. */
 :root {
@@ -23,7 +23,7 @@
   --text: #f4ecd2; --head: #fbf4dc; --muted: rgba(244, 236, 210, .74);
   --gold-soft: rgba(212, 175, 55, .16);
   --good: #6fcf9f; --warn: #e8b25a; --bad: #f08a7a;
-  --font: 'Sorts Mill Goudy', 'Goudy Old Style', 'Goudy Bookletter 1911', Garamond, 'Palatino Linotype', Georgia, serif;
+  --font: var(--ns-sans);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -290,6 +290,7 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 .tk-offer { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .tk-cursor.tap::after, #tkMic.live { animation: none; } }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 <div class="top">

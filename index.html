@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#05060c" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://164.92.110.116.nip.io; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://164.92.110.116.nip.io; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <title>NewSites | Bring your vision to new heights</title>
 <meta name="description" content="AI operations that turn your vision into reality: every call answered, every lead followed up, every job booked, every post published, around the clock.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+
+
+
 <style>
   :root { --gold:#D4AF37; --gold-bright:#F2D479; --gold-deep:#8a6d1f; --ink:#04050a; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -1363,12 +1363,9 @@
 .vc-pk { max-width:9px; }
 </style>
 <style id="ns-2026-12-goudy">
-/* ===== 2026-12: Goudy Old Style typography + larger top nav =====
-   Sorts Mill Goudy is the free, open-license revival of Goudy Oldstyle. The real Goudy Old Style
-   (Monotype) is a paid font, so it only shows for visitors who already have it installed (fallback #2).
-   To undo: delete this whole <style> block and restore the fonts <link>. */
-:root { --ns-font:'Sorts Mill Goudy','Goudy Old Style','Goudy Bookletter 1911',Garamond,'Palatino Linotype',Georgia,serif; }
-html { font-synthesis:none; font-variant-numeric:lining-nums; }  /* Goudy's default old-style figures make $130,000 read like $I3o,ooo */  /* this font has Regular + Italic only: never fake a bold */
+/* ===== 2026-12: larger top nav. The font itself lives in ns-font.css ===== */
+:root { --ns-font:var(--ns-sans); }
+html { font-variant-numeric:lining-nums; }
 
 /* ---- top nav: bigger text, 48px tall tap targets ---- */
 .ns-nav { gap:24px; padding-top:16px; padding-bottom:16px; }
@@ -1397,14 +1394,14 @@ button, input, select, textarea { font-family:var(--ns-font); }
 @media (max-width:370px) { .ns-nav { gap:6px; } .ns-login { padding:0 8px; font-size:14px; } .ns-cta { padding:0 14px; font-size:14px; } .ns-login::after { left:8px; right:8px; } }
 @media (max-width:340px) { .ns-nav { padding-left:12px; padding-right:12px; } .ns-login { padding:0 6px; font-size:13px; letter-spacing:0.04em; } .ns-cta { padding:0 12px; font-size:13px; letter-spacing:0.04em; } .ns-login::after { left:6px; right:6px; } }
 
-/* ---- Goudy has a smaller x-height than the old sans, so lift the key small text ---- */
+/* ---- key small text ---- */
 .ns-eyebrow { font-size:13px; letter-spacing:0.2em; }
 .ns-sub { font-size:clamp(17px,2vw,21px); line-height:1.65; }
 .book-demo { font-size:14px; letter-spacing:0.1em; }
 </style>
 <style id="ns-2026-12-caps">
 /* ===== 2026-12 v2: ALL-CAPS headings, bigger readable subtext, larger agent workspace, NEWSITES wordmark =====
-   Sits after the Goudy block and only overrides. To undo: delete this whole <style> block. */
+   Sits after the nav block and only overrides. To undo: delete this whole <style> block. */
 
 /* ---- 1. NEWSITES wordmark: all caps, same line as the nav words ---- */
 html .ns-brand-name { text-transform:uppercase; font-size:clamp(18px,1.55vw,21px); letter-spacing:0.14em; line-height:1; }
@@ -1696,6 +1693,7 @@ html .ci-run li{line-height:1.5} html .bc-bd{font-size:13.5px}
 .nb-steps li{display:flex;flex-direction:column}.nb-demo{margin-top:16px;border-top:1px solid rgba(212,175,55,.25);padding-top:12px}.nb-demo .ux-body{min-height:250px}.nb-demo .ux-top span:first-child{font-size:11.5px;letter-spacing:.08em}.nb-demo .ux{font-size:15px}.nb-demo .ux-step{display:none}
 @media(max-width:600px){.nb-demo{padding-top:10px}.nb-f select{font-size:18px}}
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
   <div class="atmosphere"></div>

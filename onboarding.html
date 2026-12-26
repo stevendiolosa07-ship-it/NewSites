@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Get Started — NewSites.com</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;padding:0}
+body{background:#060608;color:#F5F0E8;font-family:var(--ns-sans);font-weight:300;min-height:100vh;padding:0}
 :root{--gold:#C9A84C;--gold-light:#E8C97A;--black:#060608;--black-2:#0e0e12;--white:#F5F0E8;--white-dim:#A89F8C;--border:rgba(201,168,76,0.15);--border-bright:rgba(201,168,76,0.4)}
 
 /* HEADER */
 .header{padding:1.5rem 3rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(6,6,8,0.95);position:sticky;top:0;z-index:10}
-.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);letter-spacing:0.12em;text-decoration:none}
+.logo{font-family:var(--ns-sans);font-size:1.3rem;font-weight:600;color:var(--gold);letter-spacing:0.12em;text-decoration:none}
 .header-sub{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white-dim)}
 
 /* PROGRESS */
@@ -32,7 +32,7 @@ body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weig
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 .step-eyebrow{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
-.step-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;line-height:1.1;margin-bottom:0.6rem}
+.step-title{font-family:var(--ns-sans);font-size:2.2rem;font-weight:600;line-height:1.1;margin-bottom:0.6rem}
 .step-title em{font-style:italic;color:var(--gold)}
 .step-desc{font-size:0.88rem;color:var(--white-dim);line-height:1.75;margin-bottom:2rem}
 
@@ -40,7 +40,7 @@ body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weig
 .field{margin-bottom:1.4rem}
 .field label{display:block;font-size:0.8rem;font-weight:500;color:var(--white);margin-bottom:0.5rem;letter-spacing:0.04em}
 .field label span{color:var(--gold);margin-left:0.2rem}
-.field input,.field textarea,.field select{width:100%;background:var(--black-2);border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:300;transition:border-color 0.2s;outline:none;border-radius:0;-webkit-appearance:none}
+.field input,.field textarea,.field select{width:100%;background:var(--black-2);border:1px solid var(--border);color:var(--white);padding:0.85rem 1rem;font-family:var(--ns-sans);font-size:0.88rem;font-weight:300;transition:border-color 0.2s;outline:none;border-radius:0;-webkit-appearance:none}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--border-bright)}
 .field textarea{resize:vertical;min-height:100px}
 .field select option{background:var(--black-2);color:var(--white)}
@@ -81,9 +81,9 @@ body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weig
 
 /* BUTTONS */
 .btn-row{display:flex;gap:1rem;margin-top:2rem;align-items:center}
-.btn-next{background:var(--gold);color:#000;border:none;padding:0.9rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
+.btn-next{background:var(--gold);color:#000;border:none;padding:0.9rem 2.2rem;font-family:var(--ns-sans);font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
 .btn-next:hover{background:var(--gold-light)}
-.btn-back{background:transparent;color:var(--white-dim);border:1px solid var(--border);padding:0.9rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
+.btn-back{background:transparent;color:var(--white-dim);border:1px solid var(--border);padding:0.9rem 1.8rem;font-family:var(--ns-sans);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
 .btn-back:hover{border-color:var(--gold);color:var(--gold)}
 
 /* SUMMARY */
@@ -95,7 +95,7 @@ body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weig
 /* SUCCESS */
 #success-screen{display:none;text-align:center;padding:4rem 2rem}
 .success-icon{font-size:4rem;margin-bottom:1.5rem}
-.success-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--gold);margin-bottom:1rem}
+.success-title{font-family:var(--ns-sans);font-size:2.8rem;font-weight:600;color:var(--gold);margin-bottom:1rem}
 .success-sub{font-size:0.92rem;color:var(--white-dim);line-height:1.8;max-width:440px;margin:0 auto 2rem}
 .btn-home{display:inline-block;background:var(--gold);color:#000;padding:0.85rem 2rem;font-size:0.82rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.25s}
 .btn-home:hover{background:var(--gold-light)}
@@ -107,6 +107,7 @@ body{background:#060608;color:#F5F0E8;font-family:'DM Sans',sans-serif;font-weig
   .field-row,.service-grid,.tone-opts{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="ns-font.css">
 </head>
 <body>
 
