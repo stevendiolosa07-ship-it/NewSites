@@ -389,7 +389,7 @@
             <div class="metric"><div class="mk">Inbound Calls (24h)</div><div class="mv">312</div></div>
             <div class="metric"><div class="mk">AI Conversion Rate</div><div class="mv green">98.4%</div></div>
           </div>
-          <div class="panel-head"><span class="lbl">Live Lead Pipeline</span><span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span></div>
+          <div class="panel-head"><span class="lbl">Sample data &middot; demo pipeline</span><span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span></div>
           <div class="kanban">
             <div>
               <div class="col-head"><span>Inbound</span><b>4</b></div>
@@ -586,7 +586,7 @@
         </details>
         <details>
           <summary>What does it cost?<span class="qmark">+</span></summary>
-          <div class="ans">There are three plans &mdash; Starter, Growth, and Empire &mdash; sized to where your business is today. Tell us where you'd like to start below and we'll recommend the right fit.</div>
+          <div class="ans">There are two monthly plans, Starter at $149 and Growth at $297, plus a custom Enterprise build. Tell us where you'd like to start below and we'll recommend the right fit.</div>
         </details>
         <details>
           <summary>Is my data secure?<span class="qmark">+</span></summary>
@@ -1030,7 +1030,7 @@
     /* ---- AI Help Chat ---- */
     function helpReply(q){
       q=(q||"").toLowerCase();
-      if(/(price|cost|plan|pricing|how much|expensive)/.test(q)) return "We have three plans - Starter, Growth, and Empire - sized to your business. Tell us where to start in the form below and we'll recommend the right fit.";
+      if(/(price|cost|plan|pricing|how much|expensive)/.test(q)) return "We have two monthly plans, Starter at $149 and Growth at $297, plus a custom Enterprise build. Tell us where to start in the form below and we'll recommend the right fit.";
       if(/(how long|how fast|live|set ?up|launch|start|days)/.test(q)) return "Most businesses are live within 24 hours. We set everything up around how you already work, so there's no long onboarding.";
       if(/(call|phone|answer|voicemail)/.test(q)) return "The AI answers calls 24/7, captures the lead, and books appointments straight to your calendar with reminders that cut no-shows.";
       if(/(text|sms|message|reply)/.test(q)) return "It replies to texts within seconds and follows up automatically - you can approve each message or let it run fully on autopilot.";

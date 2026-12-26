@@ -322,7 +322,7 @@ footer p{max-width:820px}
       <div class="card">
         <div class="fld"><label for="job">What one job is worth to you <output id="jobv"></output></label><input id="job" type="range" min="100" max="3000" step="10" value="520"></div>
         <div class="fld"><span class="sr" id="planlbl">Plan</span><div class="plans" role="group" aria-labelledby="planlbl" id="plans"></div></div>
-        <p class="fine">The plans differ in what they include. The AI phone receptionist is on Growth and Empire. This calculator only compares the monthly price with the value of a job.</p>
+        <p class="fine">The plans differ in what they include. The AI phone receptionist is on Growth. This calculator only compares the monthly price with the value of a job.</p>
       </div>
       <div class="card">
         <div class="big" id="worthtxt"></div>
@@ -375,7 +375,7 @@ var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
 var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 
 /* ---------- sample data: 26 people, one sample month (Nov 1-30) ---------- */
-var PLAN_PRICE={Starter:97,Growth:297,Empire:597};
+var PLAN_PRICE={Starter:149,Growth:297};
 var PAID=PLAN_PRICE.Growth;
 var SRC={phone:'AI phone answering',text:'Missed-call text-back',form:'Website form'};
 var L=[

@@ -211,7 +211,7 @@
   .toggle.on::after { background: var(--gold); left: 19px; }
 
   /* PLAN CARDS */
-  .plan-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); margin-bottom: 1rem; }
+  .plan-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--border); margin-bottom: 1rem; }
   .plan-card { background: var(--black-2); padding: 1.25rem 1rem; cursor: pointer; transition: background 0.15s; border-top: 2px solid transparent; }
   .plan-card:hover { background: var(--black-3); }
   .plan-card.current { border-top-color: var(--gold); background: var(--black-3); }
@@ -470,7 +470,7 @@
             <div class="plan-grid">
               <div class="plan-card">
                 <div class="plan-card-name">Starter</div>
-                <div class="plan-card-price">$97 / month</div>
+                <div class="plan-card-price">$149 / month</div>
                 <div class="plan-card-features">Website · Landing pages · Call scripts</div>
               </div>
               <div class="plan-card current">
@@ -479,14 +479,9 @@
                 <div class="plan-card-price">$297 / month</div>
                 <div class="plan-card-features">+ 24/7 AI calls · Scheduling · SMS follow-ups · CRM · Google leads</div>
               </div>
-              <div class="plan-card">
-                <div class="plan-card-name">Empire</div>
-                <div class="plan-card-price">$597 / month</div>
-                <div class="plan-card-features">+ Unlimited calls · Social · Reviews · Account manager · Strategy calls</div>
-              </div>
             </div>
             <div style="display:flex;gap:0.75rem;margin-top:1rem;">
-              <button class="pay-btn" style="flex:1;" onclick="showToast('Plan upgrade request sent!')">Upgrade to Empire</button>
+              <button class="pay-btn" style="flex:1;" onclick="showToast('Plan change request sent!')">Change plan</button>
               <button style="flex:1;padding:0.85rem;background:transparent;border:1px solid rgba(231,76,60,0.3);color:var(--red);font-family:DM Sans,sans-serif;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;" onclick="showToast('Cancellation request sent. We will contact you.')">Cancel plan</button>
             </div>
           </div>
@@ -540,7 +535,7 @@
               <div class="bh-row"><span class="bh-date">Mar 1, 2025</span><span class="bh-desc">Growth Plan — Monthly</span><span class="bh-amount">$297.00</span><span class="bh-status">Paid</span></div>
               <div class="bh-row"><span class="bh-date">Feb 1, 2025</span><span class="bh-desc">Growth Plan — Monthly</span><span class="bh-amount">$297.00</span><span class="bh-status">Paid</span></div>
               <div class="bh-row"><span class="bh-date">Jan 1, 2025</span><span class="bh-desc">Growth Plan — Monthly</span><span class="bh-amount">$297.00</span><span class="bh-status">Paid</span></div>
-              <div class="bh-row"><span class="bh-date">Dec 1, 2024</span><span class="bh-desc">Starter Plan — Monthly</span><span class="bh-amount">$97.00</span><span class="bh-status">Paid</span></div>
+              <div class="bh-row"><span class="bh-date">Dec 1, 2024</span><span class="bh-desc">Starter Plan — Monthly</span><span class="bh-amount">$149.00</span><span class="bh-status">Paid</span></div>
             </div>
           </div>
         </div>

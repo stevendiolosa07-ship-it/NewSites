@@ -207,7 +207,7 @@
   /* PLAN SELECT */
   .plan-select { margin-bottom: 1.1rem; }
   .plan-select label { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 0.5rem; }
-  .plan-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.5rem; }
+  .plan-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.5rem; }
   .plan-opt {
     border: 1px solid var(--border);
     padding: 0.65rem 0.5rem;
@@ -336,15 +336,11 @@
         <div class="plan-options">
           <div class="plan-opt" onclick="selectPlan(this,'starter')">
             <div class="plan-opt-name">Starter</div>
-            <div class="plan-opt-price">$97/mo</div>
+            <div class="plan-opt-price">$149/mo</div>
           </div>
           <div class="plan-opt selected" onclick="selectPlan(this,'growth')">
             <div class="plan-opt-name">Growth</div>
             <div class="plan-opt-price">$297/mo</div>
-          </div>
-          <div class="plan-opt" onclick="selectPlan(this,'empire')">
-            <div class="plan-opt-name">Empire</div>
-            <div class="plan-opt-price">$597/mo</div>
           </div>
         </div>
       </div>

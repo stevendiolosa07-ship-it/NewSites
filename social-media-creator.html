@@ -29,7 +29,7 @@ body { background: var(--black); color: var(--text); font-family: 'DM Sans', san
 .upgrade-modal h2 span { color:var(--gold); }
 .upgrade-modal p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:28px; }
 
-.upgrade-plans { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px; }
+.upgrade-plans { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:24px; }
 .plan-card { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:14px 10px; cursor:pointer; transition:all 0.15s; text-decoration:none; display:block; }
 .plan-card:hover, .plan-card.featured { border-color:var(--gold); background:var(--gold-dim); }
 .plan-name { font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
@@ -139,19 +139,14 @@ textarea::placeholder, input::placeholder { color:var(--text-dim); }
     <h2>You've used your <span>3 free</span> credits</h2>
     <p>Unlock unlimited AI post generation, the website builder, AI call answering, CRM, and more.</p>
     <div class="upgrade-plans">
-      <a class="plan-card" href="https://whop.com/newsites/starter-aa-87bc/" target="_blank">
+      <a class="plan-card" href="./#contact">
         <div class="plan-name">Starter</div>
-        <div class="plan-price">$97</div>
+        <div class="plan-price">$149</div>
         <div class="plan-period">/month</div>
       </a>
       <a class="plan-card featured" href="https://whop.com/newsites/growth-2f-07a3/" target="_blank">
         <div class="plan-name">Growth ★</div>
         <div class="plan-price">$297</div>
-        <div class="plan-period">/month</div>
-      </a>
-      <a class="plan-card" href="https://whop.com/newsites/empire-fd/" target="_blank">
-        <div class="plan-name">Empire</div>
-        <div class="plan-price">$597</div>
         <div class="plan-period">/month</div>
       </a>
     </div>
