@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
+<title>Results | NEW SITES</title>
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:17px/1.5 var(--ns-font);min-height:100vh;-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) max(3vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,58px);margin:0 0 10px}h2{font-size:26px;margin:0 0 14px}h3{font-size:19px;margin:0;font-weight:700}
+p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+.card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}.top time{color:var(--muted);font-size:15px}
+.by{color:var(--muted);font-size:16px;margin:2px 0 14px}
+.need{border-radius:14px;background:#5B1A10;color:#FFE9E3;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.flag{border-radius:14px;background:rgba(212,175,55,.16);padding:12px 16px;margin:0 0 14px}
+textarea,select,input{display:block;width:100%;font:inherit;color:#140f04;background:#FFF6DC;border:0;border-radius:14px;padding:13px 15px;color-scheme:light}textarea{resize:vertical;min-height:92px}
+label{display:block;font-weight:600;margin-bottom:14px}label>*{margin-top:6px;font-weight:400}
+.count{font-size:14px;color:var(--muted);text-align:right;margin:5px 2px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px/1.2 var(--ns-font);min-height:48px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.gold{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.btn.plain{background:none;box-shadow:none;padding:12px 10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,summary:focus-visible,.sw input:focus-visible+span,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.done{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}.done:first-child{border-top:0}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:24px;font-weight:700;color:#F2D479}details[open]>summary::before{content:"–"}
+.pb{padding:16px 0;border-top:1px solid var(--line)}.pb:first-of-type{border-top:0}.pb .top{flex-wrap:nowrap;align-items:center}.pb p{font-size:16px;margin-top:4px;color:var(--muted)}
+.sw{flex:none;margin:0;position:relative;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font-size:16px}.sw input{position:absolute;opacity:0;width:56px;height:44px;margin:0;cursor:pointer}.sw span{width:56px;height:32px;margin:0;border-radius:999px;background:#4a4231;position:relative;transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FFF6DC;transition:transform .2s}.sw input:checked+span{background:#D4AF37}.sw input:checked+span::after{transform:translateX(24px)}.sw input:disabled{cursor:default}.sw input:disabled+span{opacity:.45}
+@media(prefers-reduced-motion:reduce){.sw span,.sw span::after{transition:none}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#FFF6DC;color:#140f04;border-radius:16px;padding:14px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60}
+.tag{font-size:15px;font-weight:700;border-radius:999px;padding:4px 12px;background:rgba(212,175,55,.18);color:#F8DE8C;white-space:nowrap}.tag.free{background:rgba(255,246,220,.1);color:var(--muted)}.tag.wait{background:#5B1A10;color:#FFE9E3}
+main a{color:#F2D479}.big{font-size:44px;font-weight:700;line-height:1.1}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.line:first-of-type{border-top:0}.line b{white-space:nowrap}
+.turn{margin:10px 0;overflow-wrap:anywhere}.turn b{display:block;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+
+.stage{position:relative;min-height:calc(100dvh - 64px);overflow:hidden;padding:clamp(24px,5vh,60px) max(5vw,16px) 90px}
+.stage>.pic{position:absolute;right:-3%;top:min(34vh,330px);width:min(66vw,1040px);pointer-events:none;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+.stage::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(212,175,55,.2),transparent);pointer-events:none}
+.glass{position:relative;z-index:2;width:min(470px,100%);padding:clamp(22px,2.6vw,34px);border-radius:30px;-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 46%,rgba(255,255,255,.12)),rgba(30,22,6,.62);box-shadow:var(--ns-edge);margin-bottom:22px}
+.glass h1{font-size:clamp(40px,4.4vw,60px);line-height:.95;margin:0 0 12px}.glass .soft{color:#F3E9CC}.glass .btn{width:100%;min-height:54px;font-size:17px;margin-top:10px}
+@media(max-width:900px){.stage>.pic{position:relative;display:block;top:auto;right:auto;width:150%;margin:0 -25% -90px;z-index:1}.glass{margin-inline:auto}.stage{display:flex;flex-direction:column;padding-top:18px}}
+main a.btn.gold{color:#140f04}</style>
+</head>
+<body>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="credits.html">Credits</a><a href="portal.html">Client portal</a></div></header>
+<main>
+<section aria-live="polite"><h1 id="h">Loading</h1><p class="soft" id="lead"></p><div id="list"></div></section>
+<aside id="side" hidden></aside>
+</main>
+<div class="stage" id="in" hidden><div id="inbox"></div><img class="pic" src="brand/hero.webp" alt=""></div>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+var API = "https://164.92.110.116.nip.io/billing/portal", KEY = "portal_token", $ = function(i){ return document.getElementById(i); };
+var tok = "", S = null, month = "", busy = false, disputing = "", why = "", calls = {}, m = null;
+try { m = /[#&]token=([^&]+)/.exec(location.hash); if(m){ sessionStorage.setItem(KEY, decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname + location.search); } tok = sessionStorage.getItem(KEY) || ""; } catch(e){ if(m) tok = decodeURIComponent(m[1]); }
+function el(tag, props, kids){ var e = document.createElement(tag); Object.keys(props || {}).forEach(function(k){ if(k === "on") Object.keys(props.on).forEach(function(n){ e.addEventListener(n, props.on[n]); }); else if(k in e && k !== "list") e[k] = props[k]; else e.setAttribute(k, props[k]); }); (kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
+function toast(t){ $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ $("toast").hidden = true; }, 7000); }
+function api(method, path, body){
+  return fetch(API + path, {method: method, headers: Object.assign({"X-Portal-Token": tok}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
+}
+function usd(c){ return (c < 0 ? "-$" : "$") + (Math.abs(c) / 100).toLocaleString("en-US", {minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2}); }
+function day(t){ return new Date(t).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}); }
+function when(t){ return day(t) + ", " + new Date(t).toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}); }
+function tel(p){ var d = String(p || "").replace(/\D/g, "").slice(-10); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : String(p || ""); }
+function mname(k){ var p = k.split("-"); return new Date(+p[0], p[1] - 1, 1).toLocaleDateString("en-US", {month: "long", year: "numeric"}); }
+function jobs(n){ return n + (n === 1 ? " job" : " jobs"); }
+var STATE = {
+  upcoming: ["Coming up", ""], review: ["Counted", ""], final: ["Final", ""], disputed: ["You disputed this", "wait"],
+  cancelled: ["Free: cancelled", "free"], no_show: ["Free: no-show", "free"], test: ["Free: your own test call", "free"], repeat: ["Free: same caller", "free"], removed: ["Free: taken off", "free"]
+};
+function post(path, body, ok){
+  if(busy) return; busy = true; draw();
+  api("POST", path, Object.assign({month: S.month}, body)).then(function(j){ S = j; disputing = ""; why = ""; toast(ok); }, function(e){ toast(e.message); if(e.status === 401) login(true); }).then(function(){ busy = false; if(S) draw(); });
+}
+function seeCall(r){
+  if(calls[r.id]){ delete calls[r.id]; return draw(); }
+  api("GET", "/results/proof?id=" + encodeURIComponent(r.id)).then(function(j){ calls[r.id] = j; draw(); }, function(e){ toast(e.message); });
+}
+function card(r){
+  var s = STATE[r.state] || [r.state, "free"], past = r.start && Date.parse(r.start) <= Date.now(), canAct = r.counts && r.state !== "final", c = calls[r.id];
+  var who = r.name || tel(r.phone) || "Caller";
+  var kids = [el("div", {className: "top"}, [el("h3", {textContent: who}), el("span", {className: "tag " + s[1], textContent: s[0]})]),
+    el("p", {className: "by", textContent: [r.service, r.start ? when(r.start) : "", r.name ? tel(r.phone) : ""].filter(Boolean).join(" · ")})];
+  if(r.before_start && r.counts) kids.push(el("p", {className: "soft", textContent: "Booked before pay-per-job started, so it’s free."}));
+  else if(r.charged_cents !== null) kids.push(el("p", {className: "soft", textContent: r.charged_cents ? usd(r.charged_cents) + " taken from your credits." : "Free: you had reached your monthly cap."}));
+  else if(canAct && r.state !== "disputed") kids.push(el("p", {className: "soft", textContent: "You can dispute it until " + day(r.final_at) + "."}));
+  if(r.state === "repeat") kids.push(el("p", {className: "soft", textContent: "This caller already had a counted job in the last " + S.repeat_days + " days."}));
+  if(r.dispute) kids.push(el("p", {className: "flag", textContent: (r.dispute.state === "open" ? "We’re looking at it. " : r.dispute.state === "removed" ? "We took this job off. " : "We checked and kept this job. ") + "You said: " + r.dispute.reason + (r.dispute.note ? " Our answer: " + r.dispute.note : "")}));
+  if(disputing === r.id){
+    var box = el("textarea", {value: why, rows: 3, maxLength: 500, required: true, "data-key": r.id, placeholder: "Example: this was a salesperson, not a customer", on: {input: function(){ why = this.value; }}});
+    kids.push(el("form", {on: {submit: function(e){ e.preventDefault(); post("/results/dispute", {id: r.id, reason: why}, "Sent. You won’t be charged for this job while we look at it."); }}}, [el("label", {}, ["What was wrong with this job?", box]), el("div", {className: "row"}, [el("button", {className: "btn gold", type: "submit", disabled: busy, textContent: "Send dispute"}), el("button", {className: "btn plain", type: "button", textContent: "Never mind", on: {click: function(){ disputing = ""; why = ""; draw(); }}})])]));
+  } else {
+    var row = [];
+    if(r.has_call) row.push(el("button", {className: "btn", type: "button", "aria-expanded": String(!!c), textContent: c ? "Hide the call" : "See the call", on: {click: function(){ seeCall(r); }}}));
+    if(canAct && past) row.push(el("button", {className: "btn", type: "button", disabled: busy, textContent: "They didn’t show up", on: {click: function(){ if(confirm("Mark " + who + " as a no-show? The job becomes free.")) post("/results/no-show", {id: r.id}, "Marked as a no-show. This job is free."); }}}));
+    if(canAct && !r.dispute) row.push(el("button", {className: "btn plain", type: "button", disabled: busy, textContent: "Dispute this job", on: {click: function(){ disputing = r.id; why = ""; draw(); var t = document.querySelector("textarea"); if(t) t.focus(); }}}));
+    if(row.length) kids.push(el("div", {className: "row"}, row));
+  }
+  if(c) kids.push(el("div", {style: "margin-top:16px"}, c.turns.length ? c.turns.map(function(t){ return el("p", {className: "turn"}, [el("b", {textContent: t.role === "assistant" ? "Your AI front desk" : "Caller"}), t.text]); }) : [el("p", {className: "soft", textContent: "Nothing was said on this call."})]));
+  return el("article", {className: "card"}, kids);
+}
+function line(a, b){ return el("div", {className: "line"}, [el("span", {textContent: a}), el("b", {textContent: b})]); }
+function side(){
+  var now = new Date(), opts = [], k, x, u = S.minutes, w = S.credits, out = [];
+  for(var i = 0; i < 12; i++){ x = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); k = x.toISOString().slice(0, 7); opts.push(el("option", {value: k, textContent: mname(k), selected: k === S.month})); }
+  out.push(el("div", {className: "card"}, [el("label", {}, ["Month", el("select", {on: {change: function(){ month = this.value; load(); }}}, opts)]),
+    el("p", {className: "big", textContent: usd(S.results_cents)}), el("p", {className: "soft", style: "margin-bottom:14px", textContent: S.charging ? "for " + jobs(S.counted) + " in " + mname(S.month) : "is what " + jobs(S.counted) + " in " + mname(S.month) + " would cost. You aren’t being charged for jobs."}),
+    line("Price for each booked job", usd(S.price_cents)), line("Monthly cap on booked jobs", usd(S.cap_cents)),
+    line("Call minutes", u.used.toLocaleString() + (u.included !== null ? " of " + u.included.toLocaleString() : "")), u.extra ? line(u.extra.toLocaleString() + " extra minutes", usd(u.cents)) : null]));
+  var c = [el("h2", {textContent: "Prepaid credits"}), el("p", {className: "big", textContent: usd(w.balance_cents)}), el("p", {className: "soft", style: "margin-bottom:12px", textContent: w.balance_cents < 0 ? "You’ve used more than you prepaid. This is what you owe." : "Booked jobs come out of this first."})];
+  c.push(el("a", {className: "btn gold", href: "credits.html", textContent: w.balance_cents < 0 ? "Pay what you owe" : "Buy credits"}));
+  if(w.entries.length) c.push(el("details", {}, [el("summary", {textContent: "History"})].concat(w.entries.map(function(e){ return line(day(e.at) + ": " + e.note, (e.cents > 0 ? "+" : "") + usd(e.cents)); }))));
+  out.push(el("div", {className: "card"}, c));
+  out.push(el("div", {className: "card"}, [el("h2", {textContent: "What counts"}), el("p", {className: "soft", textContent: "A job counts when your AI front desk books it on a call. It’s free if it’s cancelled, the customer doesn’t show up, it was your own test call, or the same caller had a counted job in the last " + S.repeat_days + " days. You have " + S.review_days + " days after the appointment to dispute it. Then it’s final, and it belongs to the month it became final in."}), el("p", {style: "margin-top:10px"}, [el("a", {href: "terms.html#results", textContent: "Read the full rules"})])]));
+  $("side").replaceChildren.apply($("side"), out); $("side").hidden = false;
+}
+function draw(){
+  var f = document.activeElement, at = f && f.tagName === "TEXTAREA" ? [f.selectionStart, f.selectionEnd] : null;
+  var n = S.results.filter(function(r){ return r.counts; }).length;
+  $("h").textContent = n ? jobs(n) + " booked" : S.results.length ? "No jobs that count" : "No booked jobs yet";
+  $("lead").textContent = S.results.length ? "Jobs your AI front desk booked, for " + mname(S.month) + " and after." : "When your AI front desk books a job on a call, it shows up here with the call that proves it.";
+  $("list").replaceChildren.apply($("list"), S.results.map(card)); side();
+  if(at){ var t = document.querySelector("textarea"); if(t){ t.focus(); t.setSelectionRange(at[0], at[1]); } }
+}
+function login(wrong){
+  tok = ""; S = null; $("side").hidden = true; try { sessionStorage.removeItem(KEY); } catch(e){}
+  var box = el("input", {id: "key", type: "password", name: "portal-token", autocomplete: "off", required: true, spellcheck: false});
+  document.querySelector("main").hidden = true; $("in").hidden = false; $("inbox").replaceChildren(el("form", {className: "glass", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), x = /token=([^&\s]+)/.exec(v); if(x) v = decodeURIComponent(x[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(y){} load(); }}}, [el("h1", {textContent: "Your results"}), el("p", {className: "soft", style: "margin-bottom:18px", textContent: "Sign in with the portal token we gave you."}), wrong ? el("p", {className: "need", role: "alert", textContent: "That token didn’t work. Check it and try again."}) : null, el("label", {}, ["Portal token", box]), el("button", {className: "btn gold", type: "submit", textContent: "Sign in"})]));
+}
+function load(){
+  if(!tok) return login(false);
+  return api("GET", "/results" + (month ? "?month=" + month : "")).then(function(j){ S = j; document.querySelector("main").hidden = false; $("in").hidden = true; draw(); }, function(e){ if(e.status === 401) return login(true); if(S) return toast(e.message); $("h").textContent = "Not available right now"; $("lead").textContent = e.message; $("list").replaceChildren(el("button", {className: "btn", type: "button", textContent: "Try again", on: {click: load}})); });
+}
+load();
+})();
+</script>
+</body>
+</html>
