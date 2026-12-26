@@ -51,6 +51,7 @@ fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}legend{font-weight:700;p
 .pick span{display:flex;align-items:center;justify-content:center;margin:0;min-height:50px;border-radius:16px;background:rgba(255,246,220,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-weight:700}
 .pick input:checked+span{background:var(--ns-gold);color:#140f04;box-shadow:var(--ns-gold-edge)}.pick input:focus-visible+span{outline:3px solid #F8DE8C;outline-offset:3px}
 .other{margin:10px 0 0}#card{margin:20px 0 6px;min-height:230px}.mail{margin:18px 0 0}.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);margin-top:16px}.sum b{font-size:26px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;font-weight:400;font-size:16px;line-height:1.45;cursor:pointer}.agree input{flex:none;width:26px;height:26px;margin:0;padding:0;accent-color:#D4AF37;cursor:pointer}.agree span{margin:0}
 .fine{font-size:15px;color:#F3E9CC;margin-top:14px}.fine a,main a{color:#F8DE8C}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.16)}.line:first-of-type{border-top:0}
 main.stage{display:block;max-width:none;margin:0}@media(max-width:900px){main.stage{display:flex}}
 </style>
@@ -62,8 +63,8 @@ main.stage{display:block;max-width:none;margin:0}@media(max-width:900px){main.st
 <script>
 (function(){
 "use strict";
-var API = "https://164.92.110.116.nip.io/billing/portal", KEY = "portal_token", $ = function(i){ return document.getElementById(i); };
-var tok = "", S = null, cents = 5000, other = "", busy = false, m = null, lib = null;
+var API = "https://164.92.110.116.nip.io/billing/portal", KEY = "portal_token", TERMS = "2026-12-26", $ = function(i){ return document.getElementById(i); };
+var tok = "", S = null, cents = 5000, other = "", agreed = false, busy = false, m = null, lib = null;
 try { m = /[#&]token=([^&]+)/.exec(location.hash); if(m){ sessionStorage.setItem(KEY, decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname + location.search); } tok = sessionStorage.getItem(KEY) || ""; } catch(e){ if(m) tok = decodeURIComponent(m[1]); }
 function el(tag, props, kids){ var e = document.createElement(tag); Object.keys(props || {}).forEach(function(k){ if(k === "on") Object.keys(props.on).forEach(function(n){ e.addEventListener(n, props.on[n]); }); else if(k in e && k !== "list") e[k] = props[k]; else e.setAttribute(k, props[k]); }); (kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
 function stripeLib(){ return lib = lib || new Promise(function(ok, no){ if(window.Stripe) return ok(); var x = document.createElement("script"); x.src = "https://js.stripe.com/endive/stripe.js"; x.onload = function(){ window.Stripe ? ok() : x.onerror(); }; x.onerror = function(){ lib = null; x.remove(); no(new Error("The card form didn’t load. Check your connection and try again.")); }; document.head.append(x); }); }
@@ -80,7 +81,7 @@ var LOOK = {theme: "night", labels: "above", variables: {colorPrimary: "#D4AF37"
   rules: {".Input": {color: "#140F04", backgroundColor: "#FFF6DC", border: "0", boxShadow: "none", padding: "14px 15px"}, ".Input:focus": {boxShadow: "0 0 0 3px #F8DE8C", border: "0"}, ".Input--invalid": {color: "#8A1C0A", boxShadow: "0 0 0 3px #FFB4A4"}, ".Label": {fontWeight: "600", fontSize: "16px", color: "#FFF6DC"}, ".Error": {fontSize: "15px"}, ".Tab": {color: "#FFF6DC", backgroundColor: "#3A3220", border: "0"}, ".Tab--selected": {color: "#140F04", backgroundColor: "#F2D479"}, ".TabIcon--selected": {fill: "#140F04"}, ".TabLabel--selected": {color: "#140F04"}}};
 function start(a){
   if(busy) return; busy = true; draw();
-  Promise.all([api("POST", "/pay", {cents: a}), stripeLib()]).then(function(r){ busy = false; card(r[0]); }, function(e){ busy = false; if(e.status === 401) return login(true); draw(); toast(e.message); });
+  Promise.all([api("POST", "/pay", {cents: a, terms: TERMS}), stripeLib()]).then(function(r){ busy = false; card(r[0]); }, function(e){ busy = false; if(e.status === 401) return login(true); draw(); toast(e.message); });
 }
 function card(p){
   var act = null, box = el("div", {id: "card"}), bad = el("p", {className: "need", role: "alert", hidden: true}), sum = el("b", {textContent: usd(p.cents)}), pay = el("button", {className: "btn gold", type: "submit", disabled: true, textContent: "Loading the card form…"}), back = el("button", {className: "btn plain", type: "button", textContent: "Change the amount", on: {click: function(){ load(); }}});
@@ -111,7 +112,8 @@ function buy(){
   var box = el("input", {type: "text", inputMode: "decimal", value: other, placeholder: "Other amount", "aria-label": "Other amount in dollars", on: {input: function(){ other = this.value; cents = 0; document.querySelectorAll("input[name=amt]").forEach(function(r){ r.checked = false; }); label(); }}});
   kids.push(el("form", {on: {submit: function(e){ e.preventDefault(); var a = amount(); if(!(a >= S.min_cents && a <= S.max_cents)) return toast("Choose an amount from " + usd(S.min_cents) + " to " + usd(S.max_cents) + "."); start(a); }}}, [
     el("fieldset", {}, [el("legend", {textContent: "How much?"}), el("div", {className: "pick"}, opts.map(function(v){ return el("label", {}, [el("input", {type: "radio", name: "amt", value: v, checked: v === cents, on: {change: function(){ cents = v; other = ""; box.value = ""; label(); }}}), el("span", {textContent: usd(v)})]); })), el("div", {className: "other"}, [box])]),
-    el("div", {style: "margin-top:18px"}, [pay]), el("p", {className: "fine"}, ["Credits never expire and aren’t refundable. ", el("a", {href: "terms.html#results", textContent: "See the terms"})])]));
+    el("label", {className: "agree"}, [el("input", {type: "checkbox", required: true, checked: agreed, on: {change: function(){ agreed = this.checked; }}}), el("span", {}, ["I agree to the ", el("a", {href: "terms.html#results", target: "_blank", rel: "noopener", textContent: "terms"}), " and ", el("a", {href: "privacy.html", target: "_blank", rel: "noopener", textContent: "privacy policy"}), ". I understand that credits aren’t refundable."])]),
+    el("div", {style: "margin-top:18px"}, [pay]), el("p", {className: "fine", textContent: "One payment, not a subscription. Credits never expire."})]));
   label(); return el("section", {className: "glass"}, kids);
 }
 function draw(){

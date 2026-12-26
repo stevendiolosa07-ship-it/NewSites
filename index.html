@@ -664,6 +664,7 @@ details p{padding:0 0 22px;max-width:760px}
 <ul><li>Text desk that writes to every missed caller</li><li>Replies to texts and takes down the job</li><li>Customer list with the full contact history</li><li>One-page website</li><li>Social posts you publish to your Facebook Page in one tap</li></ul>
 <a class="btn dark" href="#start" data-plan="I want the Starter plan. ">Choose Starter</a></div>
 </div>
+<p style="font-size:16px;line-height:1.5;margin-top:22px">Monthly plans renew each month until you cancel. Cancel any time by text, call or email. <a href="terms.html#billing">Billing terms</a></p>
 <h2 style="font-size:clamp(28px,3.2vw,46px);margin:clamp(60px,6.4vw,96px) 0 22px" id="faq">Questions from owners</h2>
 <div>
 <details open><summary>How much does a custom build cost?</summary><p>It depends on how many employees you want and how many tools they connect to. After the first call you get a written plan with the build fee and an estimated monthly bill. You owe nothing until you approve it.</p></details>
@@ -1321,7 +1322,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       if(v(o.mob).replace(/\D/g, "").length < 10){ err.textContent = "Please check the mobile number. It needs an area code."; err.hidden = false; $(o.mob).focus(); return; }
       if(!SERVER){ f.reset(); return done("This is a demo page, so nothing was sent.", "On the live site your details go to NEW SITES."); }
       go.disabled = true; go.textContent = "Sending…";
-      fetch(SERVER + "/contact-form", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v(o.who), email: v(o.em), phone: v(o.mob), businessName: v(o.biz), message: o.message(v)})})
+      fetch(SERVER + "/contact-form", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v(o.who), email: v(o.em), phone: v(o.mob), businessName: v(o.biz), message: o.message(v), consent: "2026-12-26"})})
         .then(function(x){ return x.json().catch(function(){ return {}; }); })
         .then(function(d){ if(!d || !d.success) throw 0; f.reset(); done(o.ok[0], o.ok[1]); })
         .catch(function(){ go.disabled = false; go.textContent = was; err.textContent = "That didn’t send, and nothing was lost. Please try again in a minute."; err.hidden = false; });
