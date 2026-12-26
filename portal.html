@@ -1376,6 +1376,7 @@ body{overflow-x:hidden}
         <article class="p-card fn-threads"><h3>Conversations</h3><ul class="th-list" id="fnThreadList"></ul></article>
         <article class="p-card fn-thread" id="fnThreadCard">
           <div class="fn-thread-head"><h3 id="fnThreadTitle"></h3><p id="fnThreadMeta"></p></div>
+          <div id="fnAudio" style="padding:0 0 12px" hidden></div>
           <ol class="msgs" id="fnMsgs" aria-label="Messages in this conversation"></ol>
         </article>
       </div>
@@ -1418,7 +1419,7 @@ body{overflow-x:hidden}
             <textarea id="hdInput" rows="1" maxlength="1000" placeholder="Type your question…" aria-label="Your question"></textarea>
             <button type="submit" class="p-btn hd-send" id="hdSend">Send</button>
           </form>
-          <p class="st-fine" id="hdFine">AI answers can be wrong. For billing, legal or account changes, email <a href="mailto:stevendiolosa07@gmail.com">stevendiolosa07@gmail.com</a>. Help desk conversations may be saved to improve support.</p>
+          <p class="st-fine" id="hdFine">AI answers can be wrong. For billing, legal or account changes, email <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a>. Help desk conversations may be saved to improve support.</p>
         </article>
       </div>
 
@@ -1457,7 +1458,7 @@ body{overflow-x:hidden}
           <p>We keep data while your account is active or as needed to provide the service. We keep payment and consent records for as long as tax and payment dispute rules require. We use reasonable safeguards to protect it. No system is completely secure. You can ask us to access, correct, export or delete your data, or your contacts' data, by emailing us.</p>
 
           <h3>8. Contact</h3>
-          <p>NewSites.com, <a href="mailto:stevendiolosa07@gmail.com">stevendiolosa07@gmail.com</a>. We may update this policy and will change the date above when we do.</p>
+          <p>NewSites.com, <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a>. We may update this policy and will change the date above when we do.</p>
 
           <div class="st-legal-links"><a href="privacy.html">Full Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="sms.html">Text Messaging terms</a></div>
         </article>
@@ -2740,7 +2741,8 @@ const PORTAL_FN_TABS={
 const portalEmptyConv=status=>({status:status||'idle',threads:[],activity:[]});
 let portalConv=portalEmptyConv(),portalConvRendered='',portalConvMissing=false; // portalConvMissing: the server answered 404/501 once, so stop asking until the next sign-in
 const portalSel={};
-function resetPortalConv(){ if(typeof crmReset==='function') crmReset(); portalConv=portalEmptyConv(); portalConvRendered=''; portalConvMissing=false; Object.keys(PORTAL_FN_TABS).forEach(k=>{ portalSel[k]={thread:'',bot:PORTAL_FN_TABS[k].primary.toLowerCase()}; }); }
+let convAudio={id:'',url:''}; // the recording that is on screen
+function resetPortalConv(){ if(convAudio.url) URL.revokeObjectURL(convAudio.url); convAudio={id:'',url:''}; pEl('fnAudio').replaceChildren(); if(typeof crmReset==='function') crmReset(); portalConv=portalEmptyConv(); portalConvRendered=''; portalConvMissing=false; Object.keys(PORTAL_FN_TABS).forEach(k=>{ portalSel[k]={thread:'',bot:PORTAL_FN_TABS[k].primary.toLowerCase()}; }); }
 resetPortalConv();
 
 /* sample threads: relative times, bot names from the roster, models resolved from the roster */
@@ -2819,7 +2821,8 @@ function normPortalConv(raw){
     if(!t||typeof t!=='object') return null;
     const messages=(Array.isArray(t.messages)?t.messages:[]).slice(-L.messages).map(entry).filter(Boolean); if(!messages.length) return null;
     const named=messages.find(x=>botInfo(x.bot)),fn=convFn(t.fn)||(named?botInfo(named.bot).fn:'');
-    return {id:convClip(String(t.id===undefined||t.id===null?i:t.id),60)||String(i),fn,channel:t.channel==='voice'?'voice':'sms',contact:convClip(t.contact,L.name)||'Unknown contact',messages};
+    return {id:convClip(String(t.id===undefined||t.id===null?i:t.id),60)||String(i),fn,channel:t.channel==='voice'?'voice':'sms',contact:convClip(t.contact,L.name)||'Unknown contact',messages,
+      recording:t.recording&&/^[A-Za-z0-9-]{20,60}$/.test(t.recording.id)?{id:t.recording.id,seconds:Number(t.recording.seconds)||0}:null};
   }).filter(Boolean);
   const activity=(Array.isArray(raw.activity)?raw.activity:[]).slice(0,L.activity).map(a=>{ const e=entry(a); if(!e) return null; const info=botInfo(e.bot); e.fn=convFn(a.fn)||(info?info.fn:''); return e; }).filter(Boolean);
   return {status:'ok',threads,activity};
@@ -2842,6 +2845,27 @@ async function loadPortalConv(){
   renderPortalFn();
 }
 
+/* the recording of the open call: fetched with the sign-in token when the client presses play, then played from memory */
+function renderConvAudio(t){
+  const box=pEl('fnAudio'),rec=t&&t.recording,id=rec?rec.id:'';
+  if(id===convAudio.id) return; // same call: leave a playing recording alone
+  if(convAudio.url) URL.revokeObjectURL(convAudio.url);
+  convAudio={id,url:''}; box.replaceChildren(); box.hidden=!id; if(!id) return;
+  const len=rec.seconds?' ('+Math.floor(rec.seconds/60)+':'+String(Math.round(rec.seconds%60)).padStart(2,'0')+')':'';
+  const b=pipelineNode('button','p-btn p-btn-ghost','Play recording'+len),note=pipelineNode('p','',''); b.type='button'; note.setAttribute('role','status');
+  b.addEventListener('click',async()=>{
+    b.disabled=true; note.textContent='Loading the recording…';
+    try{
+      const r=await fetch(portalUrl(PORTAL_API+'/recordings/'+encodeURIComponent(id)),{headers:portalHeaders(portalToken),cache:'no-store',credentials:'omit'});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const blob=await r.blob(); if(convAudio.id!==id) return; // they moved to another call meanwhile
+      const a=document.createElement('audio'); a.controls=true; a.style.width='100%'; a.setAttribute('aria-label','Call recording');
+      a.src=convAudio.url=URL.createObjectURL(blob); box.replaceChildren(a); a.play().catch(()=>{});
+    }catch(e){ if(convAudio.id===id){ b.disabled=false; note.textContent='The recording could not be loaded. Try again.'; } }
+  });
+  box.append(b,note);
+}
+
 /* rendering */
 function fmtConvTime(ms){
   if(!ms) return '';
@@ -2854,6 +2878,7 @@ function attrEl(verb,bot,model){ // [ Sent by: SMS Converter | Model: Gemini 3 F
   const s=pipelineNode('span','p-attr'),m=pipelineNode('span','p-attr-m');
   if(key&&MODEL_LOGOS[key]) m.insertAdjacentHTML('beforeend',modelIcon(key)); // static, trusted SVG from this file
   m.append(pipelineNode('b','',mName||'not recorded'));
+  if(model==='none'){ s.append(pipelineNode('span','k',verb+': '),pipelineNode('b','',bot||'bot not recorded')); return s; } // the server says no AI model wrote this line
   s.append(pipelineNode('span','k',verb+': '),pipelineNode('b','',bot||'bot not recorded'),pipelineNode('i','sep',' | '),pipelineNode('span','k','Model: '),m); // the spaces keep the copied / read-aloud text exactly "Sent by: SMS Converter | Model: Gemini 3 Flash"
   return s;
 }
@@ -2902,6 +2927,7 @@ function renderPortalFn(){
     li.append(b); tl.append(li);
   });
 
+  renderConvAudio(cur);
   // open thread: bubbles + automated events, each with its attribution badge
   if(cur){
     pEl('fnThreadTitle').textContent=cur.contact;
@@ -3306,7 +3332,7 @@ async function sendHelp(text){
     if(!reply) throw new Error('empty');
   }catch(e){
     if(e instanceof PortalAuthError){ clearTimeout(timer); wait.remove(); hdBusy=false; portalSignOut('Your session expired. Sign in again.'); return; }
-    reply='The help desk isn’t available right now. Email stevendiolosa07@gmail.com and we’ll answer there.';
+    reply='The help desk isn’t available right now. Email newsitesnotifications@gmail.com and we’ll answer there.';
     hdHist.pop();
   }finally{ clearTimeout(timer); }
   wait.remove(); hdAdd('bot',reply); if(hdHist.length&&hdHist[hdHist.length-1].role==='user') hdHist.push({role:'assistant',content:reply});
