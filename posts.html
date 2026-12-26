@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
+<title>Posts | NEW SITES</title>
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+.card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
+.need{border-radius:14px;background:#5B1A10;color:#FFE9E3;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.flag{border-radius:14px;background:rgba(212,175,55,.16);padding:12px 16px;margin:0 0 14px}
+textarea,select,input{display:block;width:100%;font:inherit;color:#140f04;background:#FFF6DC;border:0;border-radius:14px;padding:13px 15px;color-scheme:light}textarea{resize:vertical;min-height:92px}
+label{display:block;font-weight:600;margin-bottom:14px}label>*{margin-top:6px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px/1.2 var(--ns-font);min-height:48px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.gold{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.btn.plain{background:none;box-shadow:none;padding:12px 10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:24px;font-weight:700;color:#F2D479}details[open]>summary::before{content:"–"}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#FFF6DC;color:#140f04;border-radius:16px;padding:14px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60}
+main a{color:#F2D479}.big{font-size:44px;font-weight:700;line-height:1.1}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.line:first-of-type{border-top:0}.line b{white-space:nowrap}
+[hidden]{display:none!important}
+body{margin:0;font:17px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}h1{font-size:clamp(34px,5vw,54px);margin:0 0 10px}h2{font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0;font-weight:700}.soft{color:var(--muted)}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #F8DE8C;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{min-height:180px}.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.post{padding:14px 0;border-top:1px solid var(--line)}#prev{max-width:100%;max-height:320px;border-radius:14px;margin-top:12px;display:block}
+</style>
+</head>
+<body>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="chat.html">Team chat</a><a href="portal.html">Client portal</a></div></header>
+<main id="app"><h1>Posts</h1><p class="soft">Loading</p></main>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+var $ = function(i){ return document.getElementById(i); }, API = "https://164.92.110.116.nip.io/portal-api/";
+function el(tag, props, kids){ var e = document.createElement(tag); Object.keys(props || {}).forEach(function(k){ if(k === "on") Object.keys(props.on).forEach(function(n){ e.addEventListener(n, props.on[n]); }); else if(k in e && k !== "list") e[k] = props[k]; else e.setAttribute(k, props[k]); }); (kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
+function toast(t){ $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ $("toast").hidden = true; }, 7000); }
+var tok = "", S = null, text = "", image = "", busy = "", KEY = "portal_token", m = null, back = /[#&]fb=([\w-]+)/.exec(location.hash);
+try { m = /[#&]token=([^&]+)/.exec(location.hash); if(m) sessionStorage.setItem(KEY, decodeURIComponent(m[1])); tok = sessionStorage.getItem(KEY) || ""; } catch(e){ if(m) tok = decodeURIComponent(m[1]); }
+if(location.hash) history.replaceState(null, "", location.pathname);
+function api(path, body){
+  return fetch(API + "social" + path, {method: body ? "POST" : "GET", headers: Object.assign({"X-Portal-Token": tok}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined, cache: "no-store"})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
+}
+function btn(t, fn, c, off){ return el("button", {className: "btn " + (c || ""), type: "button", textContent: t, disabled: !!busy || !!off, on: {click: fn}}); }
+function run(what, p, ok){ if(busy) return; busy = what; draw(); p().then(ok).catch(function(e){ if(e.status === 401) return login(); toast(e.message); }).then(function(){ busy = ""; if(S) draw(); }); }
+function login(){ S = null; $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {style: "margin-bottom:18px", textContent: "Sign in to the client portal first, then open Posts from the menu."}), el("a", {className: "btn gold", style: "color:#140f04", href: "portal.html", textContent: "Go to the client portal"})); }
+function load(){ return api("/").then(function(j){ S = j; }); }
+function pick(f){ if(!f) return; if(f.size > 5e6) return toast("Pick a picture under 5 MB."); var r = new FileReader(); r.onload = function(){ image = String(r.result); draw(); }; r.readAsDataURL(f); }
+function byHand(){ var w = window.open("https://www.facebook.com/", "_blank", "noopener"); navigator.clipboard.writeText(text).then(function(){ toast("Copied. Paste it into a new post on your Page."); }, function(){ toast("Select the words and copy them, then paste them on Facebook."); }); return w; }
+function draw(){
+  var f = S.facebook, about = el("input", {id: "about", type: "text", maxLength: 600, value: draw.about || "", placeholder: "Example: gutter cleaning before the storms", on: {input: function(){ draw.about = this.value; }}}), box = el("textarea", {id: "text", maxLength: 5000, value: text, on: {input: function(){ text = this.value; }}}), file = el("input", {type: "file", accept: "image/png,image/jpeg", on: {change: function(){ pick(this.files[0]); }}});
+  var page = f.page ? [el("h2", {textContent: "Facebook Page"}), el("p", {textContent: "Connected to " + f.page.name + "."}), el("div", {className: "row"}, [btn("Disconnect", function(){ if(confirm("Disconnect " + f.page.name + "?")) run("x", function(){ return api("/disconnect", {}).then(load); }, function(){}); }, "plain")])]
+    : f.choices.length ? [el("h2", {textContent: "Which Page?"}), el("div", {className: "row"}, f.choices.map(function(p){ return btn(p.name, function(){ run("x", function(){ return api("/page", {id: p.id}).then(load); }, function(){ toast("Connected."); }); }, "gold"); }))]
+    : f.ready ? [el("h2", {textContent: "Facebook Page"}), el("p", {className: "soft", textContent: "Connect your Page once, then posts go out in one tap. We can only post when you press the button."}), el("div", {className: "row"}, [btn("Connect Facebook", function(){ run("x", function(){ return api("/connect", {}); }, function(j){ location.href = j.url; }); }, "gold")])]
+    : [el("h2", {textContent: "Facebook Page"}), el("p", {className: "soft", textContent: "One-tap posting is waiting on Facebook’s approval. Until then, write your post here and use Copy and open Facebook."})];
+  $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("div", {className: "card"}, page),
+    el("div", {className: "card"}, [el("h2", {textContent: "Write a post"}), el("label", {}, ["What is it about?", about]), el("div", {className: "row", style: "margin:0 0 18px"}, [btn(busy === "draft" ? "Writing" : "Write it for me", function(){ run("draft", function(){ return api("/draft", {about: draw.about || ""}); }, function(j){ text = j.text; }); })]), el("label", {}, ["Your post", box]), el("label", {}, ["Picture (optional)", file]), image ? el("img", {id: "prev", src: image, alt: "Your picture"}) : null,
+      el("div", {className: "row"}, f.page ? [btn(busy === "post" ? "Posting" : "Post to " + f.page.name, function(){ if(!text.trim()) return toast("Write the post first."); run("post", function(){ return api("/publish", {text: text, image: image || undefined}).then(function(j){ return load().then(function(){ return j; }); }); }, function(){ text = ""; image = ""; draw.about = ""; toast("Posted to your Page."); }); }, "gold")] : [btn("Copy and open Facebook", function(){ if(!text.trim()) return toast("Write the post first."); byHand(); }, "gold")])]),
+    S.posts.length ? el("div", {className: "card"}, [el("h2", {textContent: "Posted"})].concat(S.posts.map(function(p){ return el("div", {className: "post"}, [el("p", {className: "soft", textContent: new Date(p.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}), el("p", {className: "said", textContent: p.text}), el("a", {href: p.link, target: "_blank", rel: "noopener", textContent: "See it on Facebook"})]); }))) : "");
+}
+if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ toast("Facebook is connected."); }, function(e){ toast(e.message); }) : Promise.resolve(back && toast("Facebook wasn’t connected."))).then(load).then(draw).catch(function(e){ if(e.status === 401) return login(); $("app").replaceChildren(el("p", {textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
+})();
+</script>
+</body>
+</html>

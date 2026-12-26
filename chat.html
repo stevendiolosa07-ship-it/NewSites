@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<title>Team chat | NEW SITES</title>
+<link rel="manifest" href="chat.webmanifest"><link rel="apple-touch-icon" href="brand/chat-192.png"><link rel="icon" href="brand/chat-192.png"><meta name="apple-mobile-web-app-title" content="NewSites Chat"><meta name="theme-color" content="#0C0A06">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+.card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
+.need{border-radius:14px;background:#5B1A10;color:#FFE9E3;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.flag{border-radius:14px;background:rgba(212,175,55,.16);padding:12px 16px;margin:0 0 14px}
+textarea,select,input{display:block;width:100%;font:inherit;color:#140f04;background:#FFF6DC;border:0;border-radius:14px;padding:13px 15px;color-scheme:light}textarea{resize:vertical;min-height:92px}
+label{display:block;font-weight:600;margin-bottom:14px}label>*{margin-top:6px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:700 16px/1.2 var(--ns-font);min-height:48px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.gold{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.btn.plain{background:none;box-shadow:none;padding:12px 10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:24px;font-weight:700;color:#F2D479}details[open]>summary::before{content:"–"}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#FFF6DC;color:#140f04;border-radius:16px;padding:14px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60}
+main a{color:#F2D479}.big{font-size:44px;font-weight:700;line-height:1.1}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.line:first-of-type{border-top:0}.line b{white-space:nowrap}
+[hidden]{display:none!important}
+body{margin:0;font:17px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}h1{font-size:clamp(34px,5vw,54px);margin:0 0 10px}h2{font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0;font-weight:700}.soft{color:var(--muted)}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #F8DE8C;outline-offset:2px}
+#toast{bottom:auto;top:78px}html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh}.nsnav{flex:none}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr)}
+#list{overflow:auto;padding:18px 14px calc(18px + env(safe-area-inset-bottom));border-right:1px solid var(--line)}#room{display:flex;flex-direction:column;min-height:0;min-width:0}
+.ch{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:16px;padding:12px 14px;min-height:56px;cursor:pointer}.ch[aria-current=true]{background:var(--ns-glass),var(--panel2);box-shadow:var(--ns-edge)}.ch b,.ch span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch span{color:var(--muted);font-size:15px}.ch.new b::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#F2D479;margin-left:8px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);min-height:64px}.bar div{flex:1;min-width:0}.bar h2{margin:0;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar p{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .btn{padding:10px 16px;min-height:44px;font-size:15px}
+#log{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;margin:0;list-style:none}.m{max-width:min(560px,86%);align-self:flex-start;background:var(--panel2);border-radius:20px 20px 20px 6px;padding:10px 15px;overflow-wrap:anywhere;white-space:pre-wrap}.m b{display:block;font-size:14px;color:#F2D479}.m time{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.m.me{align-self:flex-end;background:#D4AF37;color:#140f04;border-radius:20px 20px 6px 20px}.m.me b,.m.me time{color:#3b2c05}.m.agent{background:var(--ns-glass),#241c0c;box-shadow:var(--ns-edge)}.m.alert{background:#5B1A10;color:#FFE9E3;align-self:stretch;max-width:none;border-radius:16px}.m.alert b,.m.alert time{color:#FFD3C7}.m.note{align-self:center;background:none;color:var(--muted);font-size:15px;text-align:center}.m.note b,.m.note time{display:none}
+#send{padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#send textarea{min-height:52px;max-height:160px;resize:none}#send .row{margin-top:8px;align-items:center;justify-content:space-between}.names{display:flex;gap:8px;flex-wrap:wrap}.chip{font:600 15px var(--ns-font);color:#F8DE8C;background:rgba(212,175,55,.16);border:0;border-radius:999px;min-height:44px;padding:8px 16px;cursor:pointer}
+#pane{overflow:auto;padding:24px 18px 60px;max-width:640px;width:100%;margin:0 auto}.ck{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:400;margin:0}.ck input{width:24px;height:24px;margin:0;flex:none;accent-color:#D4AF37;padding:0}fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;margin-bottom:4px}.it{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.it>div{flex:1 1 220px;min-width:0}.link{user-select:all;overflow-wrap:anywhere;font-size:15px;background:#FFF6DC;color:#140f04;border-radius:12px;padding:12px;margin:10px 0}
+.back{display:none!important}@media(max-width:800px){#app{grid-template-columns:minmax(0,1fr)}#list{border:0}body.open #list{display:none}body:not(.open) #room{display:none}.back{display:inline-flex!important}}
+</style>
+</head>
+<body>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="portal.html">Client portal</a></div></header>
+<main id="app"><section id="list" aria-label="Chats"></section><section id="room" aria-label="Chat"></section></main>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+var $ = function(i){ return document.getElementById(i); }, API = "https://164.92.110.116.nip.io/portal-api/";
+function el(tag, props, kids){ var e = document.createElement(tag); Object.keys(props || {}).forEach(function(k){ if(k === "on") Object.keys(props.on).forEach(function(n){ e.addEventListener(n, props.on[n]); }); else if(k in e && k !== "list") e[k] = props[k]; else e.setAttribute(k, props[k]); }); (kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
+function toast(t){ $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ $("toast").hidden = true; }, 7000); }
+var tok = "", S = null, cur = "", msgs = [], seenN = {}, poll = 0, view = "", busy = false, KEY = "ns_chat_key", IOS = /iPhone|iPad|iPod/.test(navigator.userAgent), APP = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+try { seenN = JSON.parse(localStorage.getItem("ns_chat_seen") || "{}"); } catch(e){}
+function keep(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} }
+function grab(v){ var m = /tc1\.[a-z0-9-]+\.[a-z0-9]+\.[\w-]{32}/.exec(v || ""); return m ? m[0] : ""; }
+var linked = grab(location.hash); if(linked){ tok = linked; keep(KEY, tok); }
+if(!tok) try { tok = grab(localStorage.getItem(KEY)); } catch(e){}
+var portal = ""; try { portal = sessionStorage.getItem("portal_token") || ""; } catch(e){}
+/* An iPhone Home Screen app starts without the browser's saved sign-in, so on an iPhone the personal link stays in the address until it is installed. */
+if(linked && (!IOS || APP)) history.replaceState(null, "", location.pathname + location.search);
+function api(path, body){
+  return fetch(API + "team-chat" + path, {method: body ? "POST" : "GET", headers: Object.assign({"X-Portal-Token": tok}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined, cache: "no-store"})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
+}
+function linkFor(t){ return location.origin + location.pathname + "#k=" + t; }
+function name(id){ var x = S.people.concat(S.agents).filter(function(p){ return p.id === id; })[0]; return x ? x.name : "Someone"; }
+function chat(){ return S.chats.filter(function(c){ return c.id === cur; })[0]; }
+function when(t){ var d = new Date(t), h = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); return d.toDateString() === new Date().toDateString() ? h : d.toLocaleDateString([], {month: "short", day: "numeric"}) + ", " + h; }
+function btn(t, fn, c, more){ return el("button", Object.assign({className: "btn " + (c || ""), type: "button", textContent: t, on: {click: fn}}, more || {})); }
+function bad(e){ if(e.status === 401) return gate(true); toast(e.message); }
+function run(p, ok){ if(busy) return; busy = true; p().then(ok).catch(bad).then(function(){ busy = false; }); }
+
+function gate(wrong){
+  if(wrong){ tok = ""; keep(KEY, ""); } S = null; clearTimeout(poll); document.body.classList.add("open"); $("list").replaceChildren();
+  var box = el("input", {type: "text", autocomplete: "off", spellcheck: false, required: true});
+  $("room").replaceChildren(el("div", {id: "pane"}, [el("h1", {textContent: "Team chat"}), wrong ? el("p", {className: "need", role: "alert", textContent: "That link doesn’t work any more. Ask your admin for a new one."}) : null,
+    el("form", {on: {submit: function(e){ e.preventDefault(); var t = grab(box.value); if(!t) return toast("That isn’t a team chat link."); tok = t; keep(KEY, t); start(); }}}, [el("label", {}, ["Paste your personal chat link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open chat"})]),
+    el("p", {className: "soft", style: "margin-top:22px"}, ["Is this your account? ", el("a", {href: "portal.html", textContent: "Sign in to the client portal"}), ", then open Team chat there."])]));
+}
+function start(){
+  if(!tok && portal){ var p = portal; tok = p; return api("/device", {}).then(function(j){ tok = j.token; keep(KEY, tok); return start(); }).catch(function(e){ tok = ""; gate(false); if(e.status !== 401) toast(e.message); }); }
+  if(!tok) return gate(false);
+  return load().then(function(){ var want = new URLSearchParams(location.search).get("c"); if(want && S.chats.some(function(c){ return c.id === want; })) open(want); else if(S.chats.length && innerWidth > 800) open(S.chats[0].id); else home(); }).catch(function(e){ if(e.status === 401) return gate(true); $("room").replaceChildren(el("div", {id: "pane"}, [el("p", {textContent: e.message}), btn("Try again", start)])); document.body.classList.add("open"); });
+}
+function load(){ return api("/").then(function(j){ S = j; list(); }); }
+function list(){
+  var rows = S.chats.slice().sort(function(a, b){ return (b.last ? Date.parse(b.last.at) : 0) - (a.last ? Date.parse(a.last.at) : 0); }).map(function(c){
+    var fresh = c.id !== cur && c.last && c.last.n > (seenN[c.id] || 0);
+    return el("button", {className: "ch" + (fresh ? " new" : ""), type: "button", "aria-current": String(c.id === cur), on: {click: function(){ open(c.id); }}}, [el("b", {textContent: c.name}), el("span", {textContent: (fresh ? "New: " : "") + (c.last ? c.last.text : "No messages yet")})]); });
+  var out = [el("h2", {textContent: "Chats"})].concat(rows.length ? rows : [el("p", {className: "soft", textContent: S.me.admin ? "Start a chat, then add your team and an AI agent." : "You’re not in a chat yet. Your admin can add you."})]);
+  if(S.me.admin) out.push(el("div", {className: "row"}, [btn("New chat", function(){ form(null); }, "gold"), btn("People and agents", team)]));
+  out.push(el("div", {className: "row"}, [btn(S.me.alerts ? "Alerts" : "Turn on alerts", alerts, S.me.alerts ? "" : "gold")]));
+  $("list").replaceChildren.apply($("list"), out);
+}
+function home(){ cur = ""; view = ""; clearTimeout(poll); document.body.classList.remove("open"); list(); $("room").replaceChildren(el("div", {id: "pane"}, [el("p", {className: "soft", textContent: "Pick a chat."})])); }
+function show(v, kids){ view = v; cur = ""; clearTimeout(poll); list(); document.body.classList.add("open"); $("room").replaceChildren(el("div", {id: "pane"}, [btn("Back to chats", home, "back plain")].concat(kids))); }
+
+function open(id){
+  cur = id; view = "chat"; msgs = []; clearTimeout(poll); list(); document.body.classList.add("open"); var c = chat();
+  var box = el("textarea", {id: "say", rows: 1, maxLength: 2000, "aria-label": "Message", placeholder: "Message " + c.name, on: {keydown: function(e){ if(e.key === "Enter" && !e.shiftKey && !e.isComposing && !/Mobi/.test(navigator.userAgent)){ e.preventDefault(); say(false); } }}});
+  $("room").replaceChildren(el("div", {className: "bar"}, [btn("Back", home, "back plain"), el("div", {}, [el("h2", {textContent: c.name}), el("p", {textContent: c.people.concat(c.agents).map(name).join(", ")})]), S.me.admin ? btn("Edit", function(){ form(chat()); }) : btn(c.muted ? "Unmute" : "Mute", function(){ run(function(){ return api("/chats/" + id + "/mute", {on: !chat().muted}).then(load); }, function(){ open(id); }); })]),
+    el("ol", {id: "log", "aria-live": "polite", "aria-label": "Messages"}),
+    el("form", {id: "send", on: {submit: function(e){ e.preventDefault(); say(false); }}}, [box, el("div", {className: "row"}, [el("div", {className: "names"}, c.agents.map(function(a){ return el("button", {className: "chip", type: "button", textContent: "Ask " + name(a), on: {click: function(){ var n = name(a) + ", "; if(box.value.indexOf(n) !== 0) box.value = n + box.value; box.focus(); }}}); })), el("div", {className: "row", style: "margin:0"}, [btn("Send as alert", function(){ say(true); }), el("button", {className: "btn gold", type: "submit", textContent: "Send"})])])]));
+  more();
+}
+function more(){
+  var id = cur; clearTimeout(poll); if(!id || view !== "chat") return;
+  api("/chats/" + id + "/messages?after=" + (msgs.length ? msgs[msgs.length - 1].n : 0)).then(function(j){ if(id !== cur) return; var have = msgs.length ? msgs[msgs.length - 1].n : 0, add = j.messages.filter(function(m){ return m.n > have; }); msgs = msgs.concat(add); draw(add, j.typing);
+    if(msgs.length){ seenN[id] = msgs[msgs.length - 1].n; keep("ns_chat_seen", JSON.stringify(seenN)); } }).catch(function(e){ if(e.status === 401) gate(true); else if(e.status === 404 && id === cur){ toast(e.message); load().then(home); } })
+    .then(function(){ if(id === cur && !document.hidden){ clearTimeout(poll); poll = setTimeout(more, 2500); } });
+}
+function draw(add, typing){
+  var log = $("log"); if(!log) return; var low = log.scrollHeight - log.scrollTop - log.clientHeight < 80, t = $("typing"); if(t) t.remove();
+  add.forEach(function(m){ log.append(el("li", {className: "m " + m.kind + (m.from === S.me.id && m.kind === "person" ? " me" : "")}, [el("b", {textContent: m.kind === "alert" ? "Alert from " + m.name + " to " + m.to.join(", ") : m.from === S.me.id ? "You" : m.name + (m.kind === "agent" ? " (AI)" : "")}), m.text, el("time", {dateTime: m.at, textContent: when(m.at)})])); });
+  if(typing) log.append(el("li", {id: "typing", className: "m note", textContent: typing + " is writing"}));
+  if(low || add.some(function(m){ return m.from === S.me.id; })) log.scrollTop = log.scrollHeight;
+}
+function say(alert){
+  var box = $("say"), text = box.value.trim(), id = cur; if(!text) return box.focus();
+  if(alert && !confirm("Send this alert to everyone’s phone in " + chat().name + "?")) return;
+  run(function(){ return api("/chats/" + id + "/messages", {text: text, alert: alert}); }, function(j){ if(box.value.trim() === text) box.value = ""; if(alert && j.missed.length) toast("Sent to " + (j.reached.length ? j.reached.join(", ") : "the chat only") + ". No phone alerts turned on yet: " + j.missed.join(", ") + "."); more(); box.focus(); });
+}
+function tick(list, on, label, none){ return el("fieldset", {}, [el("legend", {textContent: label})].concat(list.length ? list.map(function(p){ return el("label", {className: "ck"}, [el("input", {type: "checkbox", value: p.id, checked: on.indexOf(p.id) >= 0}), el("span", {style: "margin:0", textContent: p.name + (p.job ? " (AI)" : "")})]); }) : [el("p", {className: "soft", textContent: none})])); }
+function form(c){
+  var n = el("input", {type: "text", maxLength: 60, required: true, value: c ? c.name : ""}), people = tick(S.people.filter(function(p){ return p.id !== "owner"; }), c ? c.people : [], "People", "Nobody yet. Add them under People and agents."), agents = tick(S.agents, c ? c.agents : S.agents.slice(0, 1).map(function(a){ return a.id; }), "AI agents", "No agents."), share = el("input", {type: "checkbox", checked: !!(c && c.share)});
+  var got = function(f){ return Array.prototype.map.call(f.querySelectorAll("input:checked"), function(i){ return i.value; }); };
+  show("form", [el("h1", {textContent: c ? "Edit chat" : "New chat"}), el("form", {on: {submit: function(e){ e.preventDefault(); run(function(){ return api("/chats" + (c ? "/" + c.id : ""), {name: n.value, people: got(people), agents: got(agents), share: share.checked}).then(function(j){ return load().then(function(){ return c ? c.id : j.id; }); }); }, open); }}},
+    [el("label", {}, ["Chat name", n]), people, agents, el("fieldset", {}, [el("legend", {textContent: "What the AI can see"}), el("label", {className: "ck"}, [share, el("span", {style: "margin:0", textContent: "Let the AI answer questions here about my leads, bookings and calls. Everyone in this chat will be able to ask."})])]),
+    el("div", {className: "row"}, [el("button", {className: "btn gold", type: "submit", textContent: c ? "Save" : "Create chat"}), c ? btn("Close this chat", function(){ if(confirm("Close " + c.name + "? Nobody will be able to open it.")) run(function(){ return api("/chats/" + c.id + "/close", {}).then(load); }, home); }, "plain") : null])])]);
+}
+function team(fresh){
+  var n = el("input", {type: "text", maxLength: 40, required: true, placeholder: "Example: Sam"}), an = el("input", {type: "text", maxLength: 30, required: true, placeholder: "Example: Max"}), aj = el("textarea", {rows: 3, maxLength: 600, required: true, placeholder: "Example: Helps the crew plan jobs and reminds them what to bring"}), edit = "", save = el("button", {className: "btn gold", type: "submit", textContent: "Add agent"});
+  var invite = function(p, t){ var u = linkFor(t); team({name: p, url: u}); };
+  show("team", [el("h1", {textContent: "People and agents"}), fresh && fresh.url ? el("div", {className: "card"}, [el("h3", {textContent: "Link for " + fresh.name}), el("p", {className: "link", textContent: fresh.url}), el("p", {className: "soft", textContent: "Send it to " + fresh.name + " only. Anyone with this link can open their chats. You won’t see it again, but you can make a new one."}), el("div", {className: "row"}, [btn("Copy link", function(){ navigator.clipboard.writeText(fresh.url).then(function(){ toast("Copied."); }, function(){ toast("Press and hold the link to copy it."); }); }, "gold"), navigator.share ? btn("Share", function(){ navigator.share({text: "Join our team chat: " + fresh.url}).catch(function(){}); }) : null])]) : null,
+    el("div", {className: "card"}, [el("h2", {textContent: "People"})].concat(S.people.filter(function(p){ return p.id !== "owner"; }).map(function(p){ return el("div", {className: "it"}, [el("div", {}, [el("h3", {textContent: p.name}), el("p", {className: "soft", textContent: p.alerts ? "Phone alerts are on" : "Hasn’t turned on phone alerts"})]), btn("New link", function(){ if(confirm("Make a new link for " + p.name + "? The old one stops working.")) run(function(){ return api("/people/" + p.id + "/link", {}); }, function(j){ invite(p.name, j.token); }); }), btn("Remove", function(){ if(confirm("Remove " + p.name + " from all chats?")) run(function(){ return api("/people/" + p.id + "/remove", {}).then(load); }, team); }, "plain")]); }),
+      [el("form", {style: "margin-top:16px", on: {submit: function(e){ e.preventDefault(); var v = n.value.trim(); run(function(){ return api("/people", {name: v}).then(function(j){ return load().then(function(){ return j; }); }); }, function(j){ invite(v, j.token); }); }}}, [el("label", {}, ["Add a person", n]), el("button", {className: "btn gold", type: "submit", textContent: "Add and get their link"})])])),
+    el("div", {className: "card"}, [el("h2", {textContent: "AI agents"})].concat(S.agents.map(function(a){ return el("div", {className: "it"}, [el("div", {}, [el("h3", {textContent: a.name}), el("p", {className: "soft", textContent: a.job})]), btn("Edit", function(){ edit = a.id; an.value = a.name; aj.value = a.job; save.textContent = "Save agent"; an.focus(); })]); }),
+      [el("form", {style: "margin-top:16px", on: {submit: function(e){ e.preventDefault(); run(function(){ return api("/agents", {id: edit, name: an.value, job: aj.value}).then(load); }, function(){ team(); toast("Saved. Add the agent to a chat to use it."); }); }}}, [el("label", {}, ["Agent name (what people say to call it)", an]), el("label", {}, ["What it does", aj]), save])])),
+    btn("Open team chat on my phone", function(){ run(function(){ return api("/device", {}); }, function(j){ invite("your phone", j.token); }); })]);
+}
+/* ---- alerts on this phone or computer ---- */
+function bytes(s){ var b = atob(s.replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function alerts(){
+  var can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, kids = [el("h1", {textContent: "Alerts"})];
+  if(IOS && !APP) kids.push(el("p", {textContent: "On an iPhone, team chat has to be on your Home Screen first:"}), el("ol", {}, ["Tap the Share button in Safari.", "Tap Add to Home Screen, then Add.", "Open NewSites Chat from your Home Screen. If it asks for your link, paste it.", "Tap Turn on alerts there."].map(function(t){ return el("li", {style: "margin:8px 0", textContent: t}); })), btn("Copy my link", function(){ navigator.clipboard.writeText(linkFor(tok)).then(function(){ toast("Copied."); }, function(){ toast("Couldn’t copy. Use the link your admin sent you."); }); }, "gold"));
+  else if(!can) kids.push(el("p", {textContent: "This browser can’t show alerts. On Android use Chrome. On iPhone use Safari with iOS 16.4 or newer."}));
+  else if(Notification.permission === "denied") kids.push(el("p", {textContent: "Alerts are blocked for this site. Open your browser’s settings for this site, allow notifications, then come back."}));
+  else kids.push(el("p", {className: "soft", textContent: "Get a pop-up on this device when someone sends an alert or writes in your chats, even when this page is closed." + (S.me.admin ? " You’ll also get new bookings and urgent leads." : "")}), el("div", {className: "row"}, [btn("Turn on alerts on this device", on, "gold"), S.me.alerts ? btn("Send me a test", test) : null, S.me.alerts ? btn("Turn off on this device", off, "plain") : null]));
+  show("alerts", kids);
+}
+function on(){
+  run(function(){ return Notification.requestPermission().then(function(p){ if(p !== "granted") throw new Error("Your device didn’t allow alerts."); return navigator.serviceWorker.register("sw.js"); }).then(function(){ return navigator.serviceWorker.ready; })
+    .then(function(r){ return r.pushManager.getSubscription().then(function(s){ return s || r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: bytes(S.push_key)}); }); }).then(function(s){ return api("/push", {subscription: s.toJSON()}); }).then(function(){ return api("/push/test", {}); }).then(load); }, function(){ toast("Alerts are on. A test should pop up now."); alerts(); });
+}
+function test(){ run(function(){ return api("/push/test", {}); }, function(j){ toast(j.reached ? "Sent. It should pop up in a few seconds." : "That didn’t reach your device. Turn alerts on again."); }); }
+function off(){ run(function(){ return navigator.serviceWorker.getRegistration().then(function(r){ return r && r.pushManager.getSubscription(); }).then(function(s){ return s && api("/push/off", {endpoint: s.endpoint}).then(function(){ return s.unsubscribe(); }); }).then(load); }, function(){ toast("Alerts are off on this device."); alerts(); }); }
+document.addEventListener("visibilitychange", function(){ if(!document.hidden && S){ if(cur) more(); load().catch(function(){}); } });
+setInterval(function(){ if(!document.hidden && S && (view === "chat" || !view)) load().catch(function(){}); }, 15000);
+addEventListener("hashchange", function(){ var t = grab(location.hash); if(t && t !== tok){ tok = t; keep(KEY, t); start(); } });
+start();
+})();
+</script>
+</body>
+</html>
