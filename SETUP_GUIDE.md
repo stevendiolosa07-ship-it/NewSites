@@ -105,7 +105,7 @@ Add these in Railway → your service → Settings → Cron:
                            ─────────────
   TOTAL:                   ~$5–6/mo
 
-Once you're charging clients $97–$597/mo, this pays for itself
+Once you're charging clients $149–$597/mo, this pays for itself
 on your very first customer.
 
 ---
@@ -116,7 +116,7 @@ on your very first customer.
 2. Copy .env file — update BUSINESS_NAME, BUSINESS_DESC, BUSINESS_OFFER etc.
 3. Buy them a Twilio number ($1/mo) — point it to the same bot
 4. Deploy their version on Railway — takes 10 min
-5. Charge them $97–$597/mo — your costs per client are ~$3-5/mo
+5. Charge them $149–$597/mo — your costs per client are ~$3-5/mo
 
 ---
 
