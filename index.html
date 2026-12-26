@@ -302,10 +302,62 @@ html .ws-auto,html .ws-item.active{background:var(--glass);box-shadow:inset 0 1p
 .ini{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--cream);color:var(--ink);font-weight:800;font-size:15px}
 .sv-row{grid-template-columns:44px minmax(0,1fr) auto!important;gap:14px!important}.sv-row .av,.sv-row .ini{width:44px;height:44px}.sv-who{display:block;font-size:13px;font-weight:700;color:var(--gold-bright);margin-top:3px}@media(max-width:760px){.sv-row{gap:11px!important;padding:8px 10px!important}.sv-row .av,.sv-row .ini{width:38px;height:38px}}
 .tcard .av,.tm-card .av{width:36px;height:36px;flex:0 0 auto}.carrier .av{width:56px;height:56px;box-shadow:0 8px 14px rgba(0,0,0,.5);animation:carryBob .32s ease-in-out infinite alternate}
+/* On a phone the laptop becomes a phone: a sidebar on the left picks the list, and the jobs read like a group chat. */
+.ws-stage,.tc-go,.tc-say,.on-phone{display:none}
+@media(max-width:760px){
+.on-phone{display:inline}.on-laptop{display:none}
+.desk .mac{width:min(100%,400px);margin:0 auto}
+.desk .mac::before{content:"";position:absolute;left:-3px;right:-3px;top:150px;height:64px;border-radius:4px;background:#3a3a40}
+.desk .mac-lid{padding:10px;border-radius:52px;background:linear-gradient(145deg,#6a6a70,#1d1d21 30%,#0c0c0f 70%,#55555b);box-shadow:0 0 0 2px #2a2a2f,0 34px 70px rgba(0,0,0,.65),0 0 70px rgba(212,175,55,.16)}
+.desk .mac-lid::after{content:"";position:absolute;left:50%;bottom:17px;width:118px;height:5px;margin-left:-59px;border-radius:9px;background:rgba(255,255,255,.55);z-index:6;pointer-events:none}
+.desk .mac-cam{top:20px;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000;box-shadow:none;z-index:6}
+.desk .mac-base{display:none}
+.desk .mac-screen{border-radius:42px;border:0}
+.desk .win-bar{height:46px;padding:4px 26px 0!important;border:0;justify-content:space-between;background:#14100a}
+.desk .win-bar .tl,.desk .win-title{display:none}
+.desk .win-bar::before{content:"9:41";font-weight:700;font-size:15px;color:#fff}
+.desk .win-bar::after{content:"";width:25px;height:12px;border-radius:4px;border:1.5px solid rgba(255,255,255,.75);background:linear-gradient(90deg,#fff 72%,transparent 0) content-box;padding:1.5px}
+.desk .ws-auto{position:absolute;top:53px;right:12px;margin:0!important;min-height:44px;padding:0 13px;font-size:12.5px;z-index:4}
+.desk .ws{grid-template-columns:84px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(540px,76svh,640px)}
+.desk .ws-side{flex-direction:column;align-items:stretch;gap:4px;padding:6px 6px 44px;border:0;border-right:1px solid rgba(255,255,255,.07);overflow:hidden auto;scrollbar-width:none}
+.desk .ws-side::-webkit-scrollbar{display:none}
+.desk .ws-item{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:62px;padding:7px 2px;border-radius:16px;font-size:12.5px;line-height:1.1;text-align:center;white-space:normal}
+.desk .ws-item svg{width:21px;height:21px}
+.desk .ws-item[data-view=company]:not([data-stage]){display:none}
+.desk .ws-item .cnt{margin:0}.desk .ws-item[data-view=team] .cnt{display:none}
+.desk .ws-stage .cnt{display:grid;place-items:center;min-width:30px;height:26px;padding:0 7px;border-radius:13px;font-size:14px;font-weight:800;color:#0c0a06;background:var(--c)}
+.desk .ws-stage.bump .cnt{animation:wsBump .5s ease}
+.desk .ws-stage:last-of-type{margin-bottom:8px}
+.desk .ws-head{min-height:60px;padding:8px 12px;gap:2px;flex-direction:column;align-items:flex-start;justify-content:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.desk .ws-head .h4{font-size:17px;max-width:calc(100% - 100px);line-height:1.15}.desk .ws-head .meta{font-size:13px}
+.desk .board,.desk .sv,.desk .tv{display:block;height:100%;overflow:hidden auto;padding:12px 12px 40px}
+.desk .col{display:block;padding:0;border:0;background:none}
+.desk .board[data-stage="0"] .col:not([data-col="0"]),.desk .board[data-stage="1"] .col:not([data-col="1"]),.desk .board[data-stage="2"] .col:not([data-col="2"]),.desk .board[data-stage="3"] .col:not([data-col="3"]){display:none}
+.desk .board:not([data-stage=all]) .col-h{display:none}
+.desk .col-h{justify-content:center;padding:6px 0 12px;font-size:12.5px}.desk .col-h .n{margin:0}
+.desk .col-list{display:block;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.desk .col-list:empty::after{content:"Nothing here right now.";display:block;padding:34px 0;text-align:center;font-size:15px;color:rgba(244,236,210,.68)}
+.desk .tcard{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;align-items:start;margin:0 0 18px;padding:0;border:0;background:none;box-shadow:none!important;cursor:default;touch-action:auto;user-select:text}
+.desk .tc-row{display:contents}
+.desk .tcard .av,.desk .tcard .ini{grid-column:1;grid-row:1/4}
+.desk .tc-own{grid-column:2;grid-row:1;font-size:13.5px;font-weight:700;color:var(--gold-bright);padding:0 0 4px}
+.desk .tc-t{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:4px;padding:10px 13px 11px;border-radius:5px 18px 18px 18px;background:#261d10;font-size:15.5px;transition:background .4s}
+.desk .tcard.done .tc-t{text-decoration:none;color:#f4ecd2;background:#14261b}
+.desk .tcard.flash .tc-t{background:#4a3811}
+.desk .tc-say{display:block;font-size:14px;font-weight:500;color:rgba(244,236,210,.75)}
+.desk .tc-flags{grid-column:2;grid-row:3;margin:7px 0 0;flex-wrap:wrap;gap:7px}.desk .tc-check{display:none!important}
+.desk .tc-go{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:0;border-radius:22px;font:700 14px var(--ns-font);color:var(--gold-bright);background:rgba(212,175,55,.14);cursor:pointer}
+.desk .tcard.in{animation:wsIn .45s ease}
+.desk .sv-row,.desk .tm-card{margin-bottom:9px}
+.desk .sv-row{grid-template-columns:38px minmax(0,1fr)!important}.desk .sv-row .av,.desk .sv-row .ini{grid-row:1/3}.desk .sv-time{grid-column:2;grid-row:1;font-family:inherit;font-weight:700}.desk .sv-row{row-gap:3px!important}.desk .sv-row>div{grid-column:2}.desk .sv-ttl,.desk .tm-r{white-space:normal}
+}
+@media(max-width:350px){.desk .ws{grid-template-columns:76px minmax(0,1fr)}.desk .ws-auto{padding:0 9px;font-size:12px;right:9px}.desk .ws-head{padding-left:10px}.desk .ws-head .h4{font-size:15.5px}}
+@keyframes wsBump{40%{transform:scale(1.35)}}@keyframes wsIn{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.desk .tcard.in,.desk .ws-stage.bump .cnt{animation:none}}
 </style>
 <section class="sec desk" id="workspace"><div class="wrap">
 <h2>Your people and your AI on one board</h2>
-<p class="lead">You see every job, who has it and what’s waiting for your okay. Drag a card or click one to move it.</p>
+<p class="lead">You see every job, who has it and what’s waiting for your okay. <span class="on-laptop">Drag a card or click one to move it.</span><span class="on-phone">Tap a list on the left to open it.</span></p>
 <div class="ns-ws" aria-label="NewSites workspace preview">
       <div class="mac">
         <div class="mac-lid">
@@ -319,6 +371,10 @@ html .ws-auto,html .ws-item.active{background:var(--glass);box-shadow:inset 0 1p
             <div class="ws">
               <aside class="ws-side" aria-label="Workspace navigation">
                 <div class="ws-org"><span class="ws-logo">Y</span>Your company</div>
+                <button class="ws-item ws-stage" type="button" data-view="company" data-stage="0" style="--c:#a9aec2"><span class="cnt">0</span>To-do</button>
+                <button class="ws-item ws-stage" type="button" data-view="company" data-stage="1" style="--c:#7db4ff"><span class="cnt">0</span>In progress</button>
+                <button class="ws-item ws-stage" type="button" data-view="company" data-stage="2" style="--c:#F2D479"><span class="cnt">0</span>In review</button>
+                <button class="ws-item ws-stage" type="button" data-view="company" data-stage="3" style="--c:#52d28c"><span class="cnt">0</span>Complete</button>
                 <div class="ws-group">Workspace</div>
                 <button class="ws-item" type="button" data-view="scheduling"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Schedule</button>
                 <button class="ws-item" type="button" data-view="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M16.5 14c2.4 0 3.8 1.2 4.3 3.6"/></svg>Team <span class="cnt">16</span></button>
@@ -898,7 +954,8 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
     var COLS = [ { n:"To-Do", c:"#8a8fa3" }, { n:"In Progress", c:"#5aa0ff" }, { n:"In Review", c:"#F2D479" }, { n:"Complete", c:"#52d28c" } ];
     var tasks = [{"id": 1, "t": "Text back: burst pipe on Alder St", "o": "texter", "c": 1, "u": "urgent"}, {"id": 2, "t": "Approve $4,800 roof estimate", "o": "marcus", "c": 2, "u": "urgent"}, {"id": 3, "t": "Send a crew to Alder St", "o": "dispatcher", "c": 0, "u": "high"}, {"id": 4, "t": "Water heater quote, Pine St", "o": "quotes", "c": 1}, {"id": 5, "t": "Confirm Thursday AC tune-ups", "o": "booker", "c": 2}, {"id": 6, "t": "Draft estimate: Cedar Ave roof", "o": "estimator", "c": 1}, {"id": 7, "t": "9:42 PM call: no heat, Hill Rd", "o": "frontdesk", "c": 3}, {"id": 8, "t": "Photos for the Oak Ct panel", "o": "paperwork", "c": 0}, {"id": 9, "t": "Website form: roof leak", "o": "leads", "c": 1, "u": "high"}, {"id": 10, "t": "Overdue invoice, Maple Ave", "o": "billing", "c": 2}, {"id": 11, "t": "Pick up furnace igniter", "o": "devon", "c": 0}, {"id": 12, "t": "Fill Friday 10 AM cancellation", "o": "booker", "c": 1}, {"id": 13, "t": "Ask for a review: drain job", "o": "reviews", "c": 3}, {"id": 14, "t": "Rewire walkthrough, Oak Ct", "o": "priya", "c": 0}, {"id": 15, "t": "Tell Hill Rd the tech is close", "o": "dispatcher", "c": 2}, {"id": 16, "t": "Payroll for 14 staff", "o": "elena", "c": 0}, {"id": 17, "t": "Spring tune-up note", "o": "winback", "c": 0}, {"id": 18, "t": "Reply: do you do gutters?", "o": "texter", "c": 3}, {"id": 19, "t": "Order badges for new hires", "o": "maya", "c": 2}];
     var seqN = 0, done = 0, view = "company", auto = !reduce, userPaused = false, inView = false, lastId = 0, resumeT = 0, stepT = 0;
-    var els = {}, byId = {};
+    var els = {}, byId = {}, stage = 0, small = window.matchMedia("(max-width:760px)"), stageBtns = document.querySelectorAll(".ws-stage");
+    var SAY = ["I’ll take this one next.", "I’m on it now.", "Ready for your okay.", "All done."], GO = ["Start it", "Send for review", "Approve", "Open it again"];
     tasks.forEach(function(t){ t.seq = ++seqN; byId[t.id] = t; });
 
     /* columns */
@@ -916,7 +973,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       if(t.u === "urgent") flags += '<span class="pill urgent">Urgent</span>';
       else if(t.u === "high") flags += '<span class="pill high">Due today</span>';
       if(p.a) flags += '<span class="pill ai">AI</span>';
-      el.innerHTML = '<div class="tc-t">' + t.t.replace(/&/g, "&amp;") + '</div><div class="tc-row">' + face(t.o, p.n) + '<span class="tc-own">' + p.n + '</span><span class="tc-flags"><span class="tc-check">&#10003;</span>' + flags + '</span></div>';
+      el.innerHTML = '<div class="tc-t">' + t.t.replace(/&/g, "&amp;") + '<span class="tc-say"></span></div><div class="tc-row">' + face(t.o, p.n) + '<span class="tc-own">' + p.n + '</span><span class="tc-flags"><span class="tc-check">&#10003;</span>' + flags + '<button class="tc-go" type="button"></button></span></div>';
       els[t.id] = el;
     });
 
@@ -933,10 +990,11 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       var heads = board.querySelectorAll(".col-h .n");
       for(var ci = 0; ci < 4; ci++){
         var arr = vis.filter(function(t){ return t.c === ci; }).sort(function(a, b){ return a.seq - b.seq; });
-        arr.forEach(function(t){ lists[ci].appendChild(els[t.id]); els[t.id].classList.toggle("done", ci === 3); });
+        arr.forEach(function(t){ lists[ci].appendChild(els[t.id]); els[t.id].classList.toggle("done", ci === 3); var go = els[t.id].querySelector(".tc-go"); els[t.id].querySelector(".tc-say").textContent = SAY[ci]; go.textContent = GO[ci]; go.setAttribute("aria-label", GO[ci] + ": " + t.t); });
         heads[ci].textContent = arr.length;
       }
-      var meta = $("wsMeta"); if(meta) meta.textContent = vis.length + " jobs";
+      Array.prototype.forEach.call(stageBtns, function(b, i){ b.querySelector(".cnt").textContent = tasks.filter(function(t){ return t.c === i; }).length; });
+      var meta = $("wsMeta"), n = small.matches && view === "company" ? vis.filter(function(t){ return t.c === stage; }).length : vis.length; if(meta) meta.textContent = n + (n === 1 ? " job" : " jobs");
       $("wsDone").textContent = done;
     }
     function snapshot(){
@@ -981,10 +1039,18 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       var old = snapshot(), from = old[t.id];
       t.c = to; t.seq = ++seqN;
       if(to === 3) done++;
-      place(); flip(old, t.id);
+      var end = board.scrollTop + board.clientHeight > board.scrollHeight - 60; place();
+      if(small.matches){ arrive(t, end); updateTeam(); return; }
+      flip(old, t.id);
       if(!noCarrier) carry(t, from);
       var el = els[t.id]; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 1100);
       updateTeam();
+    }
+    /* phone: a moved job lands as a new message in its list, and that list's number bumps */
+    function arrive(t, end){
+      var el = els[t.id], b = stageBtns[t.c];
+      [[el, "in"], [el, "flash"], [b, "bump"]].forEach(function(x){ x[0].classList.remove(x[1]); void x[0].offsetWidth; x[0].classList.add(x[1]); setTimeout(function(){ x[0].classList.remove(x[1]); }, 1100); });
+      if(end && view === "company" && t.c === stage) board.scrollTop = board.scrollHeight;
     }
     function step(){
       if(!isBoardView()) return;
@@ -1005,12 +1071,12 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
     function loop(){
       clearTimeout(stepT);
       if(!auto || !inView || document.hidden) return;
-      stepT = setTimeout(function(){ step(); loop(); }, 1700 + Math.random() * 900);
+      stepT = setTimeout(function(){ step(); loop(); }, (small.matches ? 3200 : 1700) + Math.random() * 900);
     }
     function setAutoUI(){
       var b = $("wsAuto"), tx = $("wsAutoTx");
       b.classList.toggle("paused", !auto);
-      tx.textContent = auto ? "Team working" : "Paused · click to resume";
+      tx.textContent = auto ? small.matches ? "Working" : "Team working" : small.matches ? "Resume" : "Paused · click to resume";
       b.setAttribute("aria-label", auto ? "Pause the demo" : "Resume the demo");
     }
     function pauseUser(){
@@ -1022,8 +1088,10 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
     onVisible($("macScreen"), function(v){ inView = v; if(v) loop(); else clearTimeout(stepT); }, 0.3);
     document.addEventListener("visibilitychange", loop);
 
-    /* drag + click */
+    /* drag + click on the laptop, a button on the phone */
+    board.addEventListener("click", function(e){ var g = e.target.closest(".tc-go"); if(!g) return; var t = byId[g.closest(".tcard").getAttribute("data-id")]; pauseUser(); move(t, t.c === 3 ? 0 : t.c + 1); });
     board.addEventListener("pointerdown", function(e){
+      if(small.matches) return;
       var card = e.target.closest && e.target.closest(".tcard"); if(!card) return;
       if(e.pointerType === "mouse" && e.button !== 0) return;
       var t = byId[card.getAttribute("data-id")], sx = e.clientX, sy = e.clientY, started = false, over = null;
@@ -1081,10 +1149,10 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 
     var TITLES = { company:"All jobs", my:"Your people", agent:"AI employees", scheduling:"Schedule", team:"Team" };
     var HINTS = { company:"Drag cards between columns, or click one to advance it", my:"What your people are on", agent:"What the AI employees are on", scheduling:"Today", team:"Your people and your AI employees" };
-    function setView(v){
-      view = v;
-      Array.prototype.forEach.call(document.querySelectorAll(".ws-item"), function(b){ b.classList.toggle("active", b.getAttribute("data-view") === v); });
-      $("wsTitle").textContent = TITLES[v]; $("wsHint").textContent = HINTS[v];
+    function setView(v, st){
+      view = v; if(st != null) stage = +st; board.setAttribute("data-stage", v === "company" ? stage : "all");
+      Array.prototype.forEach.call(document.querySelectorAll(".ws-item"), function(b){ var on = b.getAttribute("data-view") === v && (!b.hasAttribute("data-stage") || +b.getAttribute("data-stage") === stage); b.classList.toggle("active", on); if(on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      $("wsTitle").textContent = small.matches && v === "company" ? stageBtns[stage].lastChild.textContent : TITLES[v]; board.scrollTop = 0; $("wsHint").textContent = HINTS[v];
       var b = isBoardView();
       $("viewBoard").hidden = !b; $("viewSched").hidden = v !== "scheduling"; $("viewTeam").hidden = v !== "team";
       if(b){ place(); } else { $("wsMeta").textContent = v === "team" ? Object.keys(P).length + " members" : "7 today"; }
@@ -1092,9 +1160,9 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       if(v === "team") renderTeam();
     }
     Array.prototype.forEach.call(document.querySelectorAll(".ws-item"), function(btn){
-      btn.addEventListener("click", function(){ setView(btn.getAttribute("data-view")); pauseUser(); });
+      btn.addEventListener("click", function(){ setView(btn.getAttribute("data-view"), btn.getAttribute("data-stage")); pauseUser(); });
     });
-    place(); setAutoUI();
+    setView("company"); setAutoUI(); small.addEventListener("change", function(){ setView(view); setAutoUI(); });
   })();
   /* ---------- phone demo ---------- */
   var phoneTrade = function(){}, phoneOn = function(){};
