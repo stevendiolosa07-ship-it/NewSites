@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
 <script>
-  /* This standalone page is superseded by the live homepage engine at
-     stevendiolosa07-ship-it.github.io/NewSites/. Append ?keep to this URL
+  /* This standalone page is superseded by the home page. Append ?keep to this URL
      to view it directly for reference. */
-  if (!location.search.includes('keep')) location.replace('/NewSites/');
+  if (!location.search.includes('keep')) location.replace('./');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,6 +36,7 @@ body{background:#060608;overflow:hidden;font-family:var(--ns-sans);}
 #fadeOverlay.fading{opacity:1;pointer-events:all;}
 </style>
 <link rel="stylesheet" href="ns-font.css">
+<link rel="stylesheet" href="phone.css">
 </head>
 <body>
 <div id="loadMsg"><div class="ltitle">LOADING · NEWSITES</div><div id="loadBar"><div id="loadBarInner"></div></div></div>
@@ -281,7 +281,7 @@ function updateWarp(d){
     }
   }
   if(warpT>=2.2){
-    window.location.href='https://newsites.com/'+warpUrl;
+    window.location.href='./'+warpUrl;
   }
 }
 

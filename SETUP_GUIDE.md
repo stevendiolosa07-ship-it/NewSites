@@ -1,4 +1,4 @@
-# NEWSITES.COM — Full Setup Guide
+# NEWSITES — Full Setup Guide
 ## Your complete tech stack, free or near-free
 
 ---

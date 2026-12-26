@@ -22,7 +22,7 @@ window.__demoView=/[?&]demo=1(&|#|$)/.test(location.search);
   }catch(e){}
 })();
 </script>
-<title>NewSites.com — Client Portal</title>
+<title>NewSites — Client Portal</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1300,6 +1300,7 @@ body{overflow-x:hidden}
 .bk-tz{margin:6px 0 14px}.bk-tz label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#d8cfb4}.bk-tz label.bk-on{flex-direction:row;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:16px;line-height:1.45}.bk-tz select{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:8px;color:#f4ecd2;padding:10px 12px;font:inherit;font-size:16px;max-width:360px}.bk-tz select option{background:#14110a;color:#f4ecd2}
 </style>
 <link rel="stylesheet" href="ns-font.css">
+<link rel="stylesheet" href="phone.css">
 </head>
 <body>
 <div id="demoBanner" role="status" hidden>Sample data until you&rsquo;re a client</div>
@@ -1429,7 +1430,7 @@ body{overflow-x:hidden}
           <p class="st-lede">Last updated December 26, 2026. This is the version for portal users. The full public policy is at <a href="privacy.html">privacy.html</a>.</p>
 
           <h3>1. Who this covers</h3>
-          <p>NewSites.com ("we") provides AI-powered call answering, texting, lead management and social posting for businesses. "You" means the business that holds this portal account. "Your contacts" means the people who call, text or submit their details to your business.</p>
+          <p>NewSites ("we") provides AI-powered call answering, texting, lead management and social posting for businesses. "You" means the business that holds this portal account. "Your contacts" means the people who call, text or submit their details to your business.</p>
 
           <h3>2. Data we handle</h3>
           <ul>
@@ -1458,7 +1459,7 @@ body{overflow-x:hidden}
           <p>We keep data while your account is active or as needed to provide the service. We keep payment and consent records for as long as tax and payment dispute rules require. We use reasonable safeguards to protect it. No system is completely secure. You can ask us to access, correct, export or delete your data, or your contacts' data, by emailing us.</p>
 
           <h3>8. Contact</h3>
-          <p>NewSites.com, <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a>. We may update this policy and will change the date above when we do.</p>
+          <p>NewSites, <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a>. We may update this policy and will change the date above when we do.</p>
 
           <div class="st-legal-links"><a href="privacy.html">Full Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="sms.html">Text Messaging terms</a></div>
         </article>
@@ -1538,7 +1539,7 @@ body{overflow-x:hidden}
       <article class="p-card p-empty"><h2 id="portalEmptyTitle"></h2><p>This section isn't connected yet.</p></article>
     </section>
   </main><footer class="p-foot" id="portalFoot">
-    <span>© 2026 NewSites.com</span> ·
+    <span>© 2026 NewSites</span> ·
     <a href="privacy.html">Privacy Policy</a> ·
     <a href="terms.html">Terms of Service</a> ·
     <a href="sms.html">Text Messaging</a>
@@ -2709,6 +2710,7 @@ const portalGatesOpen=()=>(portalMode==='sample'&&PORTAL_CONFIG.unlockInSample!=
 function portalTabLabel(btn){ const c=btn.cloneNode(true); c.querySelectorAll('.p-demo,.p-lock,.p-sn').forEach(n=>n.remove()); return c.textContent.trim().replace(/\s+/g,' '); } // tab name without the DEMO badge / lock icon
 function markPortalTab(id){
   portalEl.querySelectorAll('.p-link').forEach(b=>{const on=b.dataset.tab===id; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');});
+  if(innerWidth<=760){ const on=portalEl.querySelector('.ws-side .p-link.active'),bar=on&&on.closest('.ws-side'); if(bar) bar.scrollLeft+=on.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-on.offsetWidth)/2; }
   if(id.indexOf('m-')===0){ const pm=portalEl.querySelector('.p-link[data-tab="modules"]'); if(pm){ pm.classList.add('active'); pm.setAttribute('aria-current','page'); } } // a module page keeps the Modules tab lit
   portalTab=id;
 }
@@ -3825,7 +3827,7 @@ pEl('modRoot').addEventListener('click',e=>{
    consumed by the early <head> script before anything else runs. ---- */
 let portalRouted=false;
 function routePortal(){
-  document.title='NewSites.com — Client Portal';
+  document.title='NewSites — Client Portal';
   if(!portalRouted){ portalRouted=true; window.scrollTo({top:0,behavior:'instant'}); setPortalTab('company'); startPortal(); if(portalMode!=='login') pEl('portalMain').focus({preventScroll:true}); }
   else renderPortal();
 }

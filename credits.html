@@ -55,6 +55,7 @@ fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}legend{font-weight:700;p
 .fine{font-size:15px;color:#F3E9CC;margin-top:14px}.fine a,main a{color:#F8DE8C}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.16)}.line:first-of-type{border-top:0}
 main.stage{display:block;max-width:none;margin:0}@media(max-width:900px){main.stage{display:flex}}
 </style>
+<link rel="stylesheet" href="phone.css">
 </head>
 <body>
 <header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="results.html">Results</a><a href="portal.html">Client portal</a></div></header>
@@ -105,7 +106,7 @@ function paid(c){
 }
 function buy(){
   var owe = S.balance_cents < 0, kids = [el("p", {className: "soft", textContent: owe ? "You owe" : "Your credits"}), el("h1", {className: "bal", textContent: usd(Math.abs(S.balance_cents))}), el("p", {className: "soft", textContent: owe ? "Your booked jobs cost more than you prepaid. Add credits to clear it." : "Each booked job comes out of this."})];
-  if(!S.open) return el("section", {className: "glass"}, kids.concat([el("p", {className: "flag", style: "margin-top:18px", textContent: "Buying credits isn’t open yet. Text or call us at (229) 592-4933 to add some."})]));
+  if(!S.open) return el("section", {className: "glass"}, kids.concat([el("p", {className: "flag", style: "margin-top:18px", textContent: "Buying credits isn’t open yet. Email newsitesnotifications@gmail.com to add some."})]));
   var due = owe ? Math.max(S.min_cents, -S.balance_cents) : 0, opts = (owe ? [due] : []).concat([2500, 5000, 10000, 25000]).filter(function(v, i, a){ return v <= S.max_cents && a.indexOf(v) === i; }).slice(0, 4);
   var pay = el("button", {className: "btn gold", type: "submit", disabled: busy});
   function label(){ var a = amount(); pay.textContent = busy ? "One moment…" : a >= S.min_cents && a <= S.max_cents ? "Add " + usd(a) + " by card" : "Add credits"; }

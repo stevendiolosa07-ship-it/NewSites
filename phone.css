@@ -1,0 +1,46 @@
+/* Phone sizes for every page: 320px small phones up to 760px. Text you can read, buttons you can hit, nothing off the edge.
+   Typing boxes are 16px or more, because iPhones zoom the page in on anything smaller. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg,canvas{max-width:100%}
+@media(max-width:760px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  footer a,.doc a.back,a.back{display:inline-block;padding:10px 6px}
+  input[type=range]{min-height:36px}
+
+  /* portal */
+  .lw .ws-side{padding:6px 8px!important}.lw .ws-side .p-link{min-height:44px;font-size:15px;padding:8px 13px}
+  .lw .ws-home,.lw .p-exit,.lw .p-signout,.lw .ws-col-btn,.lw .ws-auto,.lw .p-actions a,.lw .p-actions button,.lw .lw-act>button{min-height:44px;min-width:44px;justify-content:center;align-items:center}
+  .lw .ws-head{padding:8px 12px!important}.lw .ws-head .lw-act,.lw .ws-head .p-actions{flex-wrap:wrap!important}.lw .ws-head .lw-act *{flex-shrink:0}.lw .ws-head .lw-act{max-width:100%;justify-content:flex-end;row-gap:6px}
+  .lw .p-ai{font-size:12px}
+  .lw .p-main button,.lw .p-main .p-btn,.lw .p-main .lw-btn,.lw .p-main select{min-height:44px}
+  .lw .p-main button:is(.tc-x,[class*="-x"],[role=switch],.st-switch){min-height:0}
+  .lw .p-main :is(small,label,th,td,.k,.dm-tag,.lw-tag,.pill,.fn-bot-n,.th-chan,.th-time,.mod-foot,.chip,.sub-chip,.status,.badge-model,.flip-hint,.expand-btn,.pb-cap,.pb-read,.tc-own,.sv-sub,.sv-by,.tm-r,.agents-count,.ov-live-h,b,span){font-size:max(12.5px,1em)}
+  .lw .nsw,.lw .fn-head:has(.fn-bots) .nsw{margin-top:20px!important;max-width:100%}
+  .lw .nsw img:nth-child(2){height:100%!important}
+  .lw .p-main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+  #portalHelpFab{width:52px;height:52px;min-width:52px;padding:0!important;justify-content:center;font-size:0!important;gap:0;border-radius:50%!important;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}#portalHelpFab svg{width:22px;height:22px}
+
+  /* small print on the older pages */
+  .step-label,.header-sub,.user-plan,.nav-section-label,.sc-label,.live-badge,.panel-title-action,.call-action-btn,.credit-label,.plan-name,.plan-period,.char-pill,.result-tip,.type-btn span,.tone-chip,.platform-btn,.ps-tag,.aw-core{font-size:max(12.5px,.8rem)!important}
+  .call-action-btn,.signout-btn,.platform-btn,.tone-chip,.panel-title-action,.type-btn,.hamburger{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .panel-title-action{padding:0 6px}
+  .appt-status,.sms-time,.social-meta,.social-status,.step-eyebrow,.lw .p-main :is(button.lw-pm,button.lw-btn,td.m){font-size:max(12.5px,.8rem)!important}
+  .steps-labels{gap:4px}.steps-labels .step-label{letter-spacing:0!important;min-width:0}
+  #crm-unlock{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:480px){
+  .ov-kpis .p-metric b,.p-metric b{font-size:clamp(22px,8vw,30px)!important}
+  .pick{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .steps-labels .step-label:not(.active){display:none}.steps-labels{justify-content:center!important}
+  .progress-wrap{padding-inline:16px!important}
+  .talk{grid-template-columns:minmax(0,1fr)!important}.talk>*{min-width:0}
+  .talk-head{gap:8px}.talk-head h2{min-width:0;flex:1 1 0}.talk-head>*,.talk-sub{max-width:100%;overflow-wrap:anywhere}
+  .lw .ws-head:has(.lw-act>button:nth-child(2)){flex-wrap:wrap}.lw .ws-head .lw-act{min-width:0;max-width:100%}
+  .lw .p-ai{white-space:nowrap}
+ .talk-head .tstatus{margin-left:0;flex:1 1 100%}
+  .srctbl{font-size:15px!important}.srctbl th{font-size:12.5px!important;letter-spacing:.04em!important}.srctbl :is(th,td){padding:10px 5px!important;overflow-wrap:anywhere}
+  .guide .av{width:42px!important;height:42px!important}.guide{min-height:50px!important}
+  .header .header-sub{display:none}
+}
+/* phone turned sideways: give the page back its height */
+@media(max-height:480px) and (orientation:landscape){.p-fab,.guide{bottom:8px!important}.nsnav,.nav{position:static!important}}

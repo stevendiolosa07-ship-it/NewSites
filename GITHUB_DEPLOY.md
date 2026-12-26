@@ -1,4 +1,4 @@
-# Deploy NewSites.com to GitHub Pages
+# Deploy NewSites to GitHub Pages
 ## Free forever. Custom domain. SSL included. 5 minutes.
 
 ---

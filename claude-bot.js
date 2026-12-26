@@ -1,5 +1,5 @@
 /**
- * NEWSITES.COM — Claude AI Bot Integration
+ * NEWSITES — Claude AI Bot Integration
  * ==========================================
  * Powers: AI call responses, lead filtering, SMS follow-ups,
  *         appointment booking, queue messages, social posts, review replies
@@ -727,7 +727,7 @@ app.get('/', (req, res) => {
 // ─── START SERVER ─────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`\n🤖 NEWSITES.COM Claude Bot running on port ${PORT}`);
+  console.log(`\n🤖 NEWSITES Claude Bot running on port ${PORT}`);
   console.log(`📞 Inbound call webhook: POST http://localhost:${PORT}/call/incoming`);
   console.log(`💬 Inbound SMS webhook:  POST http://localhost:${PORT}/sms/incoming`);
   console.log(`📊 Dashboard API:        GET  http://localhost:${PORT}/api/leads\n`);
