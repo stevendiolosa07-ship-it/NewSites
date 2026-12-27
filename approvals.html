@@ -26,12 +26,13 @@ label{display:block;font-weight:600;margin-bottom:14px}label>*{margin-top:6px;fo
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .btn{font:700 16px/1.2 var(--ns-font);min-height:48px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.gold{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.btn.plain{background:none;box-shadow:none;padding:12px 10px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.btn:disabled{opacity:.55;cursor:default}
-.btn:focus-visible,summary:focus-visible,.sw input:focus-visible+span,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+.btn:focus-visible,summary:focus-visible,.ai input:focus-visible,.sw input:focus-visible+span,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
 .said{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
 .done{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}.done:first-child{border-top:0}
 details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:24px;font-weight:700;color:#F2D479}details[open]>summary::before{content:"–"}
 .pb{padding:16px 0;border-top:1px solid var(--line)}.pb:first-of-type{border-top:0}.pb .top{flex-wrap:nowrap;align-items:center}.pb p{font-size:16px;margin-top:4px;color:var(--muted)}
 .sw{flex:none;margin:0;position:relative;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;font-size:16px}.sw input{position:absolute;opacity:0;width:56px;height:44px;margin:0;cursor:pointer}.sw span{width:56px;height:32px;margin:0;border-radius:999px;background:#4a4231;position:relative;transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FFF6DC;transition:transform .2s}.sw input:checked+span{background:#D4AF37}.sw input:checked+span::after{transform:translateX(24px)}.sw input:disabled{cursor:default}.sw input:disabled+span{opacity:.45}
+fieldset{border:0;margin:0;padding:0;min-width:0}.ai{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;margin:0;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}.ai:first-child{border-top:0}.ai>*{margin:0}.ai input{width:24px;height:24px;padding:0;accent-color:#D4AF37;color-scheme:dark;cursor:inherit}.ai b{font-size:17px;font-weight:700}.ai small{grid-column:2;font-size:16px;font-weight:400;color:var(--muted)}.ai.off{cursor:default}.ai.off b{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.sw span,.sw span::after{transition:none}}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#FFF6DC;color:#140f04;border-radius:16px;padding:14px 20px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:60}
 [hidden]{display:none!important}
@@ -44,6 +45,7 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <section aria-live="polite"><h1 id="h">Loading</h1><p class="soft" id="lead"></p><div id="wait"></div><details id="oldBox" hidden><summary>Finished</summary><div id="old"></div></details></section>
 <aside id="side" hidden>
 <div class="card"><h2>Give your team a job</h2><form id="job"><label>What needs doing?<textarea id="said" rows="3" maxlength="600" required placeholder="Example: follow up with Dana about the water heater quote"></textarea></label><label>Who is it about?<select id="who"><option value="">Nobody in particular</option></select></label><button class="btn gold" id="jobGo">Write a draft</button></form></div>
+<div class="card" id="aiBox" hidden><h2 id="aiH">Which AI writes your drafts</h2><fieldset id="ais" aria-labelledby="aiH"></fieldset></div>
 <div class="card"><h2>Your AI employees</h2><p class="soft" style="font-size:16px;margin-bottom:8px">Switch on the jobs you want done. Every text waits here for you first.</p><div id="books"></div></div>
 </aside>
 </main>
@@ -86,10 +88,11 @@ function textCard(x, a, i){
       el("button", {className: "btn gold", type: "button", textContent: b ? "Sending…" : "Send it", disabled: b, on: {click: function(){ go("number"); }}}), el("button", {className: "btn", type: "button", textContent: "Send from my phone", disabled: b, on: {click: function(){ go("phone"); }}}),
       el("button", {className: "btn plain", type: "button", textContent: "Don’t send", disabled: b, on: {click: function(){ act(key, base + "/close", {i: i}); }}})])]);
 }
+function wroteWith(w){ return w ? el("p", {className: "by", style: "margin-top:-12px", textContent: "AI used: " + w.name + (w.instead_of ? " (" + w.instead_of + " couldn’t do this one)" : "")}) : null; }
 function card(x){
   var c = x.contact, key = x.id;
   if(x.status === "working" || x.status === "retry") return el("article", {className: "card"}, [el("h3", {textContent: x.asked || who(x)}), el("p", {className: "by", style: "margin-bottom:0", textContent: x.status === "retry" ? x.result : "Writing a draft…"})]);
-  var kids = [el("div", {className: "top"}, [el("h3", {textContent: who(x)}), el("time", {textContent: ago(x.created_at)})]), el("p", {className: "by", textContent: (c ? tel(c.phone) + ". " : "") + (x.asked ? "You asked: " + x.asked : "Written by " + x.title)})];
+  var kids = [el("div", {className: "top"}, [el("h3", {textContent: who(x)}), el("time", {textContent: ago(x.created_at)})]), el("p", {className: "by", textContent: (c ? tel(c.phone) + ". " : "") + (x.asked ? "You asked: " + x.asked : "Written by " + x.title)}), wroteWith(x.written_by)];
   if(x.needs_human) kids.push(el("p", {className: "need", textContent: "This one needs you" + (x.reason ? ": " + x.reason : ".")}));
   if(x.problems && x.problems.length) kids.push(el("p", {className: "flag", textContent: "It failed a check, so fix it before you send it: " + x.problems.join(". ") + "."}));
   x.actions.forEach(function(a, i){
@@ -105,6 +108,15 @@ function card(x){
   return el("article", {className: "card"}, kids);
 }
 function sw(label, on, off, fn){ return el("label", {className: "sw"}, [el("input", {type: "checkbox", checked: on, disabled: off, "aria-label": label, on: {change: function(){ var v = this.checked; fn(v); }}}), el("span", {})]); }
+function ais(){
+  var M = S.model; $("aiBox").hidden = !M; if(!M) return; // a server without the choice shows no choice
+  $("ais").replaceChildren.apply($("ais"), M.options.map(function(o){
+    return el("label", {className: "ai" + (o.ready ? "" : " off")}, [el("input", {type: "radio", name: "ai", value: o.id, checked: o.id === M.choice, disabled: !o.ready, on: {change: function(){
+      if(S.playbooks.some(function(p){ return p.auto; }) && !confirm("With a new AI, every text waits for your OK again, also the ones that now send by themselves. Switch to " + o.label + "?")) return ais();
+      api("POST", "/model", {choice: o.id}).then(function(){ toast(o.label + " writes your next drafts."); }, function(e){ toast(e.message); ais(); }).then(load);
+    }}}), el("b", {textContent: o.label}), el("small", {textContent: o.ready ? o.note : "Not set up yet. Ask NEW SITES."})]);
+  }));
+}
 function books(){
   var P = S.playbooks.slice().sort(function(a, b){ return (b.yours ? 1 : 0) - (a.yours ? 1 : 0); }), groups = [["Start by themselves", P.filter(function(p){ return p.kind === "auto"; })], ["Work when you ask", P.filter(function(p){ return p.kind === "ask"; })], ["Already running", P.filter(function(p){ return p.kind === "elsewhere"; })]];
   $("books").replaceChildren.apply($("books"), groups.filter(function(g){ return g[1].length; }).map(function(g, n){
@@ -136,8 +148,8 @@ var shown = "";
 function load(){
   clearTimeout(timer);
   return api("GET", "/state").then(function(j){
-    S = j; draw(); var sig = JSON.stringify([j.playbooks, j.contacts]);
-    if(sig !== shown){ shown = sig; books(); var w = $("who"), v = w.value; w.replaceChildren.apply(w, [el("option", {value: "", textContent: "Nobody in particular"})].concat(j.contacts.map(function(c){ return el("option", {value: c.phone, textContent: (c.name ? c.name + ", " : "") + tel(c.phone)}); }))); w.value = v; if(w.selectedIndex < 0) w.value = ""; }
+    S = j; draw(); var sig = JSON.stringify([j.playbooks, j.contacts, j.model]);
+    if(sig !== shown){ shown = sig; books(); ais(); var w = $("who"), v = w.value; w.replaceChildren.apply(w, [el("option", {value: "", textContent: "Nobody in particular"})].concat(j.contacts.map(function(c){ return el("option", {value: c.phone, textContent: (c.name ? c.name + ", " : "") + tel(c.phone)}); }))); w.value = v; if(w.selectedIndex < 0) w.value = ""; }
     timer = setTimeout(load, j.items.some(function(x){ return x.status === "working"; }) ? 2500 : 20000);
   }, function(e){
     if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Please log in" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Use the same private key as your client portal." : e.message; if(e.status === 401){ S = null; login(!!tok);  $("side").hidden = true; $("oldBox").hidden = true; return; } }
