@@ -730,20 +730,38 @@ details p{padding:0 0 22px;max-width:760px}
 <div class="plans">
 <div class="plan"><h3>Growth answers the phone</h3><p class="p"><b>$297</b> a month</p>
 <ul><li>Front desk and text desk working day and night</li><li>1,000 call minutes a month, then $0.25 a minute. A caller is never cut off because you ran over.</li><li>Your own business number, with calls recorded and written out</li><li>Leads scored, with urgent ones sent to your phone</li><li>A review request after every job</li><li>Client portal and everything in Starter</li></ul>
-<a class="btn dark" href="#start" data-plan="I want the Growth plan. ">Choose Growth</a></div>
+<a class="btn dark" href="#start" data-plan="Please put me on the early list for the Growth plan. ">Join the early list</a></div>
 <div class="plan"><h3>Starter texts back missed calls</h3><p class="p"><b>$149</b> a month</p>
 <ul><li>Text desk that writes to every missed caller</li><li>Replies to texts and takes down the job</li><li>Customer list with the full contact history</li><li>One-page website</li><li>Social posts you publish to your Facebook Page in one tap</li></ul>
-<a class="btn dark" href="#start" data-plan="I want the Starter plan. ">Choose Starter</a></div>
+<a class="btn dark" href="#start" data-plan="Please put me on the early list for the Starter plan. ">Join the early list</a></div>
 </div>
-<p style="font-size:16px;line-height:1.5;margin-top:22px">Monthly plans renew each month until you cancel. Cancel any time by email. <a href="terms.html#billing">Billing terms</a></p>
+<p style="font-size:19px;line-height:1.45;margin-top:24px;font-weight:600">Growth and Starter open once our phone and text line is live. Join the early list and we’ll contact you when it is. You pay nothing to join.</p>
+<p style="font-size:16px;line-height:1.5;margin-top:12px">Monthly plans renew each month until you cancel. Cancel any time by email. <a href="terms.html#billing">Billing terms</a></p>
 <h2 style="font-size:clamp(28px,3.2vw,46px);margin:clamp(60px,6.4vw,96px) 0 22px" id="faq">Questions from owners</h2>
 <div>
 <details open><summary>How much does a custom build cost?</summary><p>It depends on how many employees you want and how many tools they connect to. After the first call you get a written plan with the build fee and an estimated monthly bill. You owe nothing until you approve it.</p></details>
 <details><summary>What if one gets something wrong?</summary><p>New employees ask before they book, bill or send a document, so you catch most mistakes before they cost you anything. When you correct one, we write the correction into its instructions. If it doesn’t know an answer, it takes a message and texts you.</p></details>
 <details><summary>Do I have to switch software?</summary><p>No. We connect to what you have. If a tool you depend on has no connection yet, building one can be part of the plan.</p></details>
 <details><summary>Will my customers mind talking to AI?</summary><p>Some will: 29% of consumers told <a href="https://upfirst.ai/blog/state-of-voice-ai-2026">Upfirst</a>, which sells an AI receptionist, that they’re uncomfortable with it, and 80% want to be told. So the front desk says it’s an AI in its greeting, and it takes a message for you when someone asks for a person.</p></details>
-<details><summary>Can I start with one employee?</summary><p>Yes. Start with a single custom employee, or take Growth for the phones and add custom ones later. You keep your number either way and forward the calls you can’t take.</p></details>
+<details><summary>Can I start with one employee?</summary><p>Yes. Start with a single custom employee, or join the early list for Growth if you want the phones answered, and add custom ones later. You keep your number either way and forward the calls you can’t take.</p></details>
 </div></div></section>
+
+<style>
+.about{background:#F7F1DD;color:var(--ink)}.about .two{align-items:start}.about .lead{color:inherit}
+.about ul{list-style:none;margin:0;padding:0}.about li{padding:16px 0;border-top:1px solid rgba(12,10,6,.2);font-size:18px;line-height:1.42}.about li b{display:block;font-size:20px;letter-spacing:-.02em}
+.about a:not(.btn){color:inherit;font-weight:600;overflow-wrap:anywhere}
+</style>
+<section class="sec about" id="about"><div class="wrap two">
+<div><h2>About NEW SITES</h2>
+<p class="lead">We’re a small company that builds AI employees, call answering and websites for small businesses.</p>
+<p style="font-size:18px;line-height:1.45;margin-top:18px">Questions before you fill in a form? Email <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a>.</p></div>
+<ul>
+<li><b>See it before you pay</b><a href="voice-tour.html">Take the guided tour</a> of the client portal, with example data in it.</li>
+<li><b>A written plan first</b>You get the price and what each employee may do in writing. You owe nothing until you approve it.</li>
+<li><b>No long contract on monthly plans</b>Cancel any time by email.</li>
+<li><b>Honest about the AI</b>The front desk tells callers it’s an AI, and takes a message when they want a person.</li>
+</ul>
+</div></section>
 
 <style>
 .start{background:radial-gradient(50% 70% at 12% 90%,rgba(212,175,55,.3),transparent 70%),var(--ink)}
@@ -792,7 +810,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 </form><div id="ideaSent" role="status"></div></div>
 </div></section>
 <footer><span class="brand">NEW SITES</span><div>
-<a href="voice-tour.html">AI Guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sms.html">Text messaging</a></div></footer>
+<a href="#about">About</a><a href="voice-tour.html">AI Guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sms.html">Text messaging</a></div></footer>
 <a class="guide glass" href="voice-tour.html" aria-label="Open the AI Guide"><span class="av" data-av="frontdesk"></span>AI Guide</a>
 
 <script>
@@ -818,7 +836,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
     if(reduce || !dur){ el._val = to; el.textContent = fmt(to); return; }
     var t0 = performance.now();
     (function f(now){
-      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
+      var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
       el._val = v; el.textContent = fmt(v);
       if(k < 1) el._raf = requestAnimationFrame(f); else { el._val = to; el.textContent = fmt(to); }
     })(t0);

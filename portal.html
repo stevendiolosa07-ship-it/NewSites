@@ -2149,11 +2149,11 @@ body{overflow-x:hidden}
 <script>
 /* Public roster: the five live pods and their sub-agents, with the model each one runs on. No costs, scores or roadmap items. */
 const tasks=[
- {pod:"Speed-to-Lead",model:"Gemini 3 Flash",dot:"google",sub:["Inbound Call Listener","SMS Converter","Instant Response Bot","Lead Classifier"]},
- {pod:"Lead Scorer",model:"Claude Sonnet 4.6",dot:"anthropic",sub:["Data Enrichment Bot","Intent Analyzer Bot","B2B Matcher Bot","CRM Sync Bot"]},
- {pod:"Content Bot",model:"GPT-5.4 Mini",dot:"openai",sub:["Copywriting Bot","Visual Asset Renderer","Multi-Platform Publisher","Asset Generator"]},
- {pod:"Reputation Bot",model:"Kimi K2.6",dot:"moonshot",sub:["Sentiment Analyzer","Review Prompt Dispatcher","Escalation Handler"]},
- {pod:"Concierge Bot",model:"Claude Sonnet 4.6",dot:"anthropic",sub:["Speech-to-Text Transcriber","NLP Intent Engine","Calendar Booking Agent","Follow-up Notifier"]},
+ {pod:"Speed-to-Lead",model:"Claude",dot:"anthropic",sub:["Inbound Call Listener","SMS Converter","Instant Response Bot","Lead Classifier"]},
+ {pod:"Lead Scorer",model:"Claude",dot:"anthropic",sub:["Data Enrichment Bot","Intent Analyzer Bot","B2B Matcher Bot","CRM Sync Bot"]},
+ {pod:"Content Bot",model:"Claude",dot:"anthropic",sub:["Copywriting Bot","Visual Asset Renderer","Multi-Platform Publisher","Asset Generator"]},
+ {pod:"Reputation Bot",model:"Claude",dot:"anthropic",sub:["Sentiment Analyzer","Review Prompt Dispatcher","Escalation Handler"]},
+ {pod:"Concierge Bot",model:"Claude",dot:"anthropic",sub:["Speech-to-Text Transcriber","NLP Intent Engine","Calendar Booking Agent","Follow-up Notifier"]},
  {pod:"Finance Bot",model:"Automation engine",dot:"anthropic",sub:["ROI Tracker","Pipeline Forecaster","Deal Value Ledger","Weekly Report Builder"]},
  {pod:"Revenue Engine",model:"Automation engine",dot:"anthropic",sub:["Win-Back Emailer","Repeat-Business Nudger","Review Requester","Revenue Attribution"]},
  {pod:"Custom Systems",model:"Human-built",dot:"anthropic",sub:["Request Intake","Quote Tracker","Build Queue"]},
@@ -2476,7 +2476,7 @@ setFunction('all',{silent:true});
 // Real events come in through these hooks (your webhook / stream handler, or the console):
 //   AgentOps.notify('SMS Converter','Missed call answered')   one sub-agent
 //   AgentOps.notify('Lead Scorer','Lead scored 92')           every agent in a pod
-//   AgentOps.notify('google','Gemini quota warning')          every agent on a model ("google" | "anthropic" | "openai" | "moonshot")
+//   AgentOps.notify('anthropic','Claude quota warning')       every agent on a model ("google" | "anthropic" | "openai" | "moonshot")
 //   dispatchEvent(new CustomEvent('newsites:agent-event',{detail:{target:'SMS Converter',text:'Missed call answered'}}))
 window.AgentOps={notify:(target,text,ms)=>agentEvent(target,'alert',text,ms),filter:id=>setFunction(id),functions:()=>FUNCTIONS.map(f=>f.id)};
 window.addEventListener('newsites:agent-event',e=>{ const d=e&&e.detail; if(d&&typeof d==='object') agentEvent(d.target,'alert',d.text,d.ms); });
@@ -2730,8 +2730,8 @@ function setPortalPlan(p){ p=p||''; if(p!==portalPlan){ portalPlan=p; syncPortal
 // (404 -> "Conversation feed not connected yet"); the login screen's "Preview with sample data" and the "Preview with sample conversations" button on that empty state fill them with clearly labelled sample threads.
 // Expected response:
 //   {"threads":[{"id":"t1","fn":"leads"|"voice","channel":"sms"|"voice","contact":"Dana R.",
-//                "messages":[{"dir":"in"|"out"|"event","text":"...","at":"2026-10-16T14:14:00Z"|1760624040000,"bot":"SMS Converter","model":"Gemini 3 Flash"}]}],
-//    "activity":[{"fn":"leads","text":"Re-scored 4 open leads","at":...,"bot":"Lead Scorer","model":"Claude Sonnet 4.6"}]}
+//                "messages":[{"dir":"in"|"out"|"event","text":"...","at":"2026-10-16T14:14:00Z"|1760624040000,"bot":"SMS Converter","model":"Claude"}]}],
+//    "activity":[{"fn":"leads","text":"Re-scored 4 open leads","at":...,"bot":"Lead Scorer","model":"Claude"}]}
 // "bot" is a sub-agent or pod name from the roster (FUNCTIONS / AGENTS above). "model" is optional: it is filled in from the roster, so a model change
 // in the roster shows up everywhere at once. A bot that isn't on the roster is shown as sent, with the model the server gave (or "not recorded").
 const PORTAL_FN_TABS={
@@ -2875,13 +2875,13 @@ function fmtConvTime(ms){
   return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString([],{month:'short',day:'numeric'})+', '+t;
 }
 const convVerb=dir=>dir==='out'?'Sent by':'Processed by';
-function attrEl(verb,bot,model){ // [ Sent by: SMS Converter | Model: Gemini 3 Flash ]
+function attrEl(verb,bot,model){ // [ Sent by: SMS Converter | Model: Claude ]
   const info=botInfo(bot),mName=model||(info?info.model:''),key=modelKeyOf(mName)||(info?info.dot:'');
   const s=pipelineNode('span','p-attr'),m=pipelineNode('span','p-attr-m');
   if(key&&MODEL_LOGOS[key]) m.insertAdjacentHTML('beforeend',modelIcon(key)); // static, trusted SVG from this file
   m.append(pipelineNode('b','',mName||'not recorded'));
   if(model==='none'){ s.append(pipelineNode('span','k',verb+': '),pipelineNode('b','',bot||'bot not recorded')); return s; } // the server says no AI model wrote this line
-  s.append(pipelineNode('span','k',verb+': '),pipelineNode('b','',bot||'bot not recorded'),pipelineNode('i','sep',' | '),pipelineNode('span','k','Model: '),m); // the spaces keep the copied / read-aloud text exactly "Sent by: SMS Converter | Model: Gemini 3 Flash"
+  s.append(pipelineNode('span','k',verb+': '),pipelineNode('b','',bot||'bot not recorded'),pipelineNode('i','sep',' | '),pipelineNode('span','k','Model: '),m); // the spaces keep the copied / read-aloud text exactly "Sent by: SMS Converter | Model: Claude"
   return s;
 }
 const convPod=bot=>{ const i=botInfo(bot); return i?i.pod.toLowerCase():''; };
@@ -3848,7 +3848,7 @@ var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:
           var t0 = performance.now(), id = 0;
           (function f(now){
             if(!alive) return;
-            var k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+            var k = Math.max(0, Math.min(1, (now - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
             cb(from + (to - from) * e);
             if(k < 1) id = requestAnimationFrame(f); else if(done) done();
           })(t0);

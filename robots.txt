@@ -3,8 +3,3 @@ Allow: /
 
 Sitemap: https://stevendiolosa07-ship-it.github.io/NewSites/sitemap.xml
 
-# Block private pages
-Disallow: /dashboard.html
-Disallow: /settings.html
-Disallow: /signin.html
-Disallow: /onboarding.html
