@@ -876,11 +876,9 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var payload = { message: text, voice: st.voice };
     /* what is on sale right now, said first so every answer agrees with the pricing section. Remove when the plans reopen. */
     payload.history = [
-      { role: 'user', text: 'Before we start, what is on sale right now?' },
-      { role: 'assistant', text: 'Custom builds are open now. The starting price and what is due up front are shown in the pricing section, and your exact price comes in writing after one call. Growth at $297 a month and Starter at $149 a month are not on sale yet. They open once our phone and text line is live, so no phone is being answered for anyone today.' },
-      { role: 'user', text: 'And which button do I press?' },
-      { role: 'assistant', text: 'Press Plan my build at the top of the page for a custom build, and we call you back within one business day. For Growth or Starter, join the early list in the pricing section, which costs nothing. There is no Book Demo button any more and no live demo call yet, but you can take the tour here.' }
-    ].concat(tk.hist.slice(-2));
+      { role: 'user', text: 'Hi. I am reading the pricing section on your website right now. It says custom builds start at $10,000, half up front once I approve the written plan, and the Plan my build button gets me a call back within one business day. It also says Growth and Starter are not open yet, they open once your phone and text line is live, and there is a free early list to join until then.' },
+      { role: 'assistant', text: 'Thanks, that pricing section is up to date, so go by what it says. What would you like to know?' }
+    ].concat(tk.hist.slice(-4));
     fetch(API + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, cache: 'no-store' })
       .then(function (res) {
         if (turn !== tk.sent) return;
