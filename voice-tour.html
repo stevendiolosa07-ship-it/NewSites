@@ -774,9 +774,9 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var el = $('#tStatus'); el.setAttribute('data-s', s); $('#tStatusText').textContent = text;
   }
   var OFF_MSG = {
-    budget: 'Today’s free live conversations are used up, and they reset tomorrow. The tour still works, and you can book a demo to talk to a person.',
-    unreachable: 'I can’t reach the voice server right now. The tour above still works, and you can book a demo to talk to a person.',
-    soon: 'Live conversation is switching on soon. The tour above works now, and you can book a demo to talk to a person.'
+    budget: 'Today’s free live conversations are used up, and they reset tomorrow. The tour still works, and you can press Plan my build and we’ll call you back.',
+    unreachable: 'I can’t reach the voice server right now. The tour above still works, and you can press Plan my build and we’ll call you back.',
+    soon: 'Live conversation is switching on soon. The tour above works now, and you can press Plan my build and we’ll call you back.'
   };
   function renderTalk() {
     var off = tk.ok !== true;
@@ -850,7 +850,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     if (code === 'rate_limited') return 'You are asking quickly. Give it ' + (body.retryAfter ? Math.max(1, Math.round(body.retryAfter)) + ' seconds' : 'a minute') + ' and ask again.';
     if (code === 'busy') return 'I am helping someone else for a moment. Try again in ' + (body.retryAfter ? Math.max(1, Math.round(body.retryAfter)) + ' seconds.' : 'a few seconds.');
     if (code === 'budget') { tk.ok = false; tk.reason = 'budget'; renderTalk(); return OFF_MSG.budget; }
-    if (code === 'disabled' || code === 'ai_unavailable') return 'I cannot answer right now. Please try again in a little while, or book a demo to talk to a person.';
+    if (code === 'disabled' || code === 'ai_unavailable') return 'I cannot answer right now. Please try again in a little while, or press Plan my build and we’ll call you back.';
     if (code === 'forbidden') return 'This page is not allowed to use the voice server.';
     if (code === 'too_long' || code === 'empty') return 'Please ask a shorter question.';
     return 'Something went wrong on my side. Please try again.';
@@ -876,9 +876,11 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var payload = { message: text, voice: st.voice };
     /* what is on sale right now, said first so every answer agrees with the pricing section. Remove when the plans reopen. */
     payload.history = [
-      { role: 'user', text: 'Can I buy Growth or Starter right now, and do they answer phones today?' },
-      { role: 'assistant', text: 'Not yet. Growth at $297 a month and Starter at $149 a month open once our phone and text line is live, and there is no online checkout until then. You can join the early list on the pricing section, it costs nothing, and we contact you when it opens. Custom builds are open now and start at $10,000, half up front once you approve the written plan. Tell us the job and we call you back within one business day.' }
-    ].concat(tk.hist.slice(-4));
+      { role: 'user', text: 'Before we start, what is on sale right now?' },
+      { role: 'assistant', text: 'Custom builds are open now. The starting price and what is due up front are shown in the pricing section, and your exact price comes in writing after one call. Growth at $297 a month and Starter at $149 a month are not on sale yet. They open once our phone and text line is live, so no phone is being answered for anyone today.' },
+      { role: 'user', text: 'And which button do I press?' },
+      { role: 'assistant', text: 'Press Plan my build at the top of the page for a custom build, and we call you back within one business day. For Growth or Starter, join the early list in the pricing section, which costs nothing. There is no Book Demo button any more and no live demo call yet, but you can take the tour here.' }
+    ].concat(tk.hist.slice(-2));
     fetch(API + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, cache: 'no-store' })
       .then(function (res) {
         if (turn !== tk.sent) return;
@@ -965,7 +967,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
       c.bubble.textContent = c.spoken; c.bubble.classList.remove('pending');
     }
     if (c && !c.failed && !c.spoken && !stopped) {      // the server can finish with no words: never leave a blank bubble
-      c.bubble.textContent = 'I did not get an answer to that one. Ask it another way, or tap Book Demo to talk it through.';
+      c.bubble.textContent = 'I did not get an answer to that one. Ask it another way, or press Plan my build and we’ll call you back.';
       c.bubble.classList.remove('pending');
     }
     if (c && !c.failed && c.spoken) {
