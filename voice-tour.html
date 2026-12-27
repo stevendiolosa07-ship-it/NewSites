@@ -877,7 +877,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     /* what is on sale right now, said first so every answer agrees with the pricing section. Remove when the plans reopen. */
     payload.history = [
       { role: 'user', text: 'Can I buy Growth or Starter right now, and do they answer phones today?' },
-      { role: 'assistant', text: 'Not yet. Growth at $297 a month and Starter at $149 a month open once our phone and text line is live, and there is no online checkout until then. You can join the early list on the pricing section, it costs nothing, and we contact you when it opens. Custom builds are open now: tell us the job and we call you back within one business day.' }
+      { role: 'assistant', text: 'Not yet. Growth at $297 a month and Starter at $149 a month open once our phone and text line is live, and there is no online checkout until then. You can join the early list on the pricing section, it costs nothing, and we contact you when it opens. Custom builds are open now and start at $10,000, half up front once you approve the written plan. Tell us the job and we call you back within one business day.' }
     ].concat(tk.hist.slice(-4));
     fetch(API + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, cache: 'no-store' })
       .then(function (res) {
