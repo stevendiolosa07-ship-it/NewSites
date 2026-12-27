@@ -334,9 +334,8 @@ function updateCreditUI(){
 }
 
 function checkPaidStatus(){
-  const p=new URLSearchParams(window.location.search);
-  if(p.get('paid')==='true'||p.get('session_id')){isPaidUser=true;localStorage.setItem('ns_paid','true');document.getElementById('successBackdrop').classList.add('visible');}
-  if(localStorage.getItem('ns_paid')==='true')isPaidUser=true;
+  /* paid accounts make posts in the client portal; a web address can't unlock this page */
+  try{localStorage.removeItem('ns_paid');}catch(e){}
 }
 
 function selectType(btn){document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');selectedType=btn.dataset.type;}

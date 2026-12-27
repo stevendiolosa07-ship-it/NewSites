@@ -24,7 +24,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .wrap{max-width:1280px;margin:0 auto}.sec{padding:clamp(64px,8vw,124px) max(4vw,18px)}
 .lead{font-size:clamp(19px,1.65vw,23px);line-height:1.42;margin-top:20px;max-width:640px}.fine{font-size:15px;line-height:1.45}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:999px;border:0;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .18s ease,filter .18s ease}
-.btn[hidden]{display:none}
+.btn[hidden],form[hidden]{display:none!important}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
 .gold{color:#140f04;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),linear-gradient(135deg,rgba(248,222,140,.96),rgba(212,175,55,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -6px 12px rgba(120,86,8,.28),0 8px 24px rgba(212,175,55,.26)}
 .glass{color:var(--cream);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);background:var(--glass);box-shadow:var(--glass-edge)}
@@ -719,33 +719,67 @@ details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px sol
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font-size:clamp(20px,1.8vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.2;padding:14px 0}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:500;font-size:32px;line-height:1}details[open] summary::after{content:"–"}
 details p{padding:0 0 22px;max-width:760px}
+.early{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);margin-top:20px;padding:clamp(22px,2.6vw,38px);border-radius:26px;border:2px solid var(--ink);scroll-margin-top:96px}
+.early h3{font-size:clamp(23px,2vw,29px)}.early h3+p{margin-top:12px;font-size:18px;line-height:1.45}
+.early form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.early .wide{grid-column:1/-1}.early label{display:block;font-weight:600;font-size:16px}
+.early input,.early select{display:block;width:100%;min-height:52px;margin-top:7px;padding:0 14px;border:1.5px solid rgba(12,10,6,.45);border-radius:12px;background:#fff;color:#0C0A06;font-family:inherit;font-size:17px;font-weight:500;line-height:1.2}
+.early input:focus-visible,.early select:focus-visible{outline:3px solid #8a6a10;outline-offset:2px}.early [role=alert]{color:#a3211b;font-weight:600}.early .fine{font-size:14px;line-height:1.45}
+@media(max-width:860px){.early{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.early form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.plans,.big{grid-template-columns:minmax(0,1fr)}.big .t{padding-bottom:0}.big .pics{min-height:270px}}
 </style>
 <section class="sec price" id="pricing"><div class="wrap">
 <h2>Plans and prices</h2>
-<div class="big"><div class="t"><h3>Custom build</h3><p class="q">For a company that wants work taken off people’s desks. We quote it after one call.</p>
-<ul><li>As many AI employees as the work needs, each written around how your company does it</li><li>Connected to the software you already run</li><li>You decide what each one may do without asking</li><li>One build fee, then prepaid monthly credits for what your team uses</li></ul>
+<div class="big"><div class="t"><h3>Custom build</h3><p class="p"><b>$10,000</b> and up</p><p class="q">For a company that wants work taken off people’s desks. You get your exact price in writing after one call.</p>
+<ul><li>As many AI employees as the work needs, each written around how your company does it</li><li>Connected to the software you already run</li><li>You decide what each one may do without asking</li><li>One build fee, half up front once you approve the plan, then prepaid monthly credits for what your team uses</li></ul>
 <a class="btn gold" href="#start">Plan my custom build</a></div>
 <div class="pics" aria-hidden="true"><img data-big="estimator" alt=""><img data-big="dispatcher" alt=""><img data-big="yours" alt=""></div></div>
 <div class="plans">
 <div class="plan"><h3>Growth answers the phone</h3><p class="p"><b>$297</b> a month</p>
 <ul><li>Front desk and text desk working day and night</li><li>1,000 call minutes a month, then $0.25 a minute. A caller is never cut off because you ran over.</li><li>Your own business number, with calls recorded and written out</li><li>Leads scored, with urgent ones sent to your phone</li><li>A review request after every job</li><li>Client portal and everything in Starter</li></ul>
-<a class="btn dark" href="#start" data-plan="Please put me on the early list for the Growth plan. ">Join the early list</a></div>
+<a class="btn dark" href="#early" data-early="Growth">Join the early list</a></div>
 <div class="plan"><h3>Starter texts back missed calls</h3><p class="p"><b>$149</b> a month</p>
 <ul><li>Text desk that writes to every missed caller</li><li>Replies to texts and takes down the job</li><li>Customer list with the full contact history</li><li>One-page website</li><li>Social posts you publish to your Facebook Page in one tap</li></ul>
-<a class="btn dark" href="#start" data-plan="Please put me on the early list for the Starter plan. ">Join the early list</a></div>
+<a class="btn dark" href="#early" data-early="Starter">Join the early list</a></div>
 </div>
-<p style="font-size:19px;line-height:1.45;margin-top:24px;font-weight:600">Growth and Starter open once our phone and text line is live. Join the early list and we’ll contact you when it is. You pay nothing to join.</p>
+<div class="early fold" id="early"><div><h3>Join the early list</h3>
+<p>Growth and Starter open once our phone and text line is live. Leave your details and we’ll contact you when it is. You pay nothing to join.</p></div>
+<div><form id="earlyForm">
+<label for="elPlan">Which plan?<select id="elPlan"><option value="Growth">Growth, $297 a month</option><option value="Starter">Starter, $149 a month</option><option value="Not sure yet">Not sure yet</option></select></label>
+<label for="elWho">Your name<input id="elWho" type="text" autocomplete="name" required></label>
+<label for="elBiz">Company name<input id="elBiz" type="text" autocomplete="organization" required></label>
+<label for="elEm">Email<input id="elEm" type="email" autocomplete="email" required></label>
+<label for="elMob" class="wide">Mobile number<input id="elMob" type="tel" autocomplete="tel" required></label>
+<div class="wide"><label class="oktext" for="elTxt"><input id="elTxt" type="checkbox"><span><b>Optional: text me about this request.</b> I agree to receive text messages from NewSites at the number above about my request, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See the <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label></div>
+<p id="earlyErr" class="wide" role="alert" hidden></p>
+<button class="btn dark wide" type="submit" id="earlyGo">Join the early list</button>
+</form><div id="earlySent" role="status"></div></div></div>
 <p style="font-size:16px;line-height:1.5;margin-top:12px">Monthly plans renew each month until you cancel. Cancel any time by email. <a href="terms.html#billing">Billing terms</a></p>
 <h2 style="font-size:clamp(28px,3.2vw,46px);margin:clamp(60px,6.4vw,96px) 0 22px" id="faq">Questions from owners</h2>
 <div>
-<details open><summary>How much does a custom build cost?</summary><p>It depends on how many employees you want and how many tools they connect to. After the first call you get a written plan with the build fee and an estimated monthly bill. You owe nothing until you approve it.</p></details>
+<details open><summary>How much does a custom build cost?</summary><p>Builds start at $10,000. The price goes up with the number of employees and the tools they connect to. After the first call you get a written plan with your exact build fee and an estimated monthly bill. You owe nothing until you approve it, then half is due up front.</p></details>
 <details><summary>What if one gets something wrong?</summary><p>New employees ask before they book, bill or send a document, so you catch most mistakes before they cost you anything. When you correct one, we write the correction into its instructions. If it doesn’t know an answer, it takes a message and texts you.</p></details>
 <details><summary>Do I have to switch software?</summary><p>No. We connect to what you have. If a tool you depend on has no connection yet, building one can be part of the plan.</p></details>
 <details><summary>Will my customers mind talking to AI?</summary><p>Some will: 29% of consumers told <a href="https://upfirst.ai/blog/state-of-voice-ai-2026">Upfirst</a>, which sells an AI receptionist, that they’re uncomfortable with it, and 80% want to be told. So the front desk says it’s an AI in its greeting, and it takes a message for you when someone asks for a person.</p></details>
 <details><summary>Can I start with one employee?</summary><p>Yes. Start with a single custom employee, or join the early list for Growth if you want the phones answered, and add custom ones later. You keep your number either way and forward the calls you can’t take.</p></details>
 </div></div></section>
 
+<style>
+.big .p{font-size:19px;margin-top:12px}.big .p b{margin-right:8px;font-size:clamp(46px,4.4vw,62px);line-height:1;letter-spacing:-.06em}
+label.oktext{display:flex!important;gap:12px;align-items:flex-start;font-weight:400!important;font-size:14px!important;line-height:1.45;cursor:pointer}
+label.oktext input{flex:0 0 24px;width:24px!important;height:24px;min-height:0!important;margin:0!important;padding:0!important;accent-color:#D4AF37;cursor:pointer}
+label.oktext b{font-weight:700;font-size:16px}.start label.oktext a{color:inherit}
+.btn.tap{display:none}
+@media(max-width:560px){
+.fold:not(.open){display:none!important}.btn.tap{display:inline-flex}.btn.tap[hidden]{display:none!important}
+.pick button{padding:9px 2px 10px}.pick img{height:52px}.stage figure{height:220px}
+.crew{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;-webkit-overflow-scrolling:touch}
+.crew article,.crew article:last-child{flex:0 0 84%;scroll-snap-align:start;display:block;padding:18px 18px 20px;box-shadow:inset -1px 0 0 rgba(255,255,255,.14)}
+.crew img{height:120px}.crew h3{margin-top:12px}
+.how ol{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;align-items:stretch;margin-right:calc(-1*max(4vw,18px));padding-right:max(4vw,18px);-webkit-overflow-scrolling:touch}
+.how li,.how li:nth-child(n){flex:0 0 82%;scroll-snap-align:start;margin-right:0}
+.plan li,.big li{padding:8px 0;font-size:16px}
+}
+</style>
 <style>
 .about{background:#F7F1DD;color:var(--ink)}.about .two{align-items:start}.about .lead{color:inherit}
 .about ul{list-style:none;margin:0;padding:0}.about li{padding:16px 0;border-top:1px solid rgba(12,10,6,.2);font-size:18px;line-height:1.42}.about li b{display:block;font-size:20px;letter-spacing:-.02em}
@@ -777,16 +811,16 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 </style>
 <section class="sec start" id="start"><div class="wrap two">
 <div><h2>Who should we build first?</h2>
-<p class="lead">Describe one job you’re tired of doing. NEW SITES calls you back to go through it and writes your build plan.</p></div>
+<p class="lead">Describe one job you’re tired of doing. NEW SITES calls you back within one business day to go through it, then writes your build plan with the price.</p></div>
 <div class="form glass"><form id="lead">
 <label for="job">What should your first AI employee do?<textarea id="job" rows="3" required placeholder="Example: chase the photos and permits we need before each job"></textarea></label>
 <label for="who">Your name<input id="who" type="text" autocomplete="name" required></label>
 <label for="biz">Company name<input id="biz" type="text" autocomplete="organization" required></label>
 <label for="mob">Mobile number<input id="mob" type="tel" autocomplete="tel" required></label>
 <label for="em">Email<input id="em" type="email" autocomplete="email" required></label>
+<label class="oktext" for="leadTxt"><input id="leadTxt" type="checkbox"><span><b>Optional: text me about this request.</b> I agree to receive text messages from NewSites at the number above about my request, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See the <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
 <p id="leadErr" role="alert" hidden></p>
 <button class="btn gold" type="submit" id="leadGo">Plan my custom build</button>
-<p style="font-size:14px;line-height:1.45;margin-top:14px">By submitting this form you agree to receive text messages from NewSites about your request at the number above, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 </form><div id="sent" role="status"></div></div>
 </div></section>
 <section class="sec start idea" id="start-business"><div class="wrap two">
@@ -795,7 +829,8 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 <dl><dt>Tell us the idea</dt><dd>What it is, who it’s for and where you are today.</dd>
 <dt>We build the back office</dt><dd>Your website, phone and texts, customer list and payments, with AI employees doing the daily work.</dd>
 <dt>You run the business</dt><dd>We keep the systems running, and you see everything in your client portal.</dd></dl></div>
-<div class="form glass"><form id="idea">
+<button type="button" class="btn gold tap" data-open="ideaBox" aria-expanded="false" aria-controls="ideaBox">Tell us your idea</button>
+<div class="form glass fold" id="ideaBox"><form id="idea">
 <label for="nbIdea">What do you want to start?<textarea id="nbIdea" rows="3" required minlength="10" placeholder="Example: a mobile car wash for office parking lots"></textarea></label>
 <div class="pair"><label for="nbStage">Where are you now?<select id="nbStage"><option>Just an idea</option><option>I have a plan</option><option>I’ve started, but need the systems</option></select></label>
 <label for="nbNeed">What comes first?<select id="nbNeed"><option>Everything behind the business</option><option>Website and online presence</option><option>Calls, texts and follow-up</option><option>Payments and billing</option><option>Not sure yet</option></select></label></div>
@@ -803,9 +838,9 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 <label for="nbBiz">Business name (optional)<input id="nbBiz" type="text" autocomplete="organization"></label></div>
 <div class="pair"><label for="nbMob">Mobile number<input id="nbMob" type="tel" autocomplete="tel" required></label>
 <label for="nbEm">Email<input id="nbEm" type="email" autocomplete="email" required></label></div>
+<label class="oktext" for="nbTxt"><input id="nbTxt" type="checkbox"><span><b>Optional: text me about this request.</b> I agree to receive text messages from NewSites at the number above about my request, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See the <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
 <p id="ideaErr" role="alert" hidden></p>
 <button class="btn gold" type="submit" id="ideaGo">Start my business</button>
-<p style="font-size:14px;line-height:1.45;margin-top:14px">By submitting this form you agree to receive text messages from NewSites about your request at the number above, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 <p style="font-size:14px;line-height:1.45;margin-top:10px">We can’t promise results for any business, and nothing here is financial or legal advice.</p>
 </form><div id="ideaSent" role="status"></div></div>
 </div></section>
@@ -1450,18 +1485,27 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
       if(v(o.mob).replace(/\D/g, "").length < 10){ err.textContent = "Please check the mobile number. It needs an area code."; err.hidden = false; $(o.mob).focus(); return; }
       if(!SERVER){ f.reset(); return done("This is a demo page, so nothing was sent.", "On the live site your details go to NEW SITES."); }
       go.disabled = true; go.textContent = "Sending…";
-      fetch(SERVER + "/contact-form", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v(o.who), email: v(o.em), phone: v(o.mob), businessName: v(o.biz), message: o.message(v), consent: "2026-12-26"})})
+      fetch(SERVER + "/contact-form", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v(o.who), email: v(o.em), phone: v(o.mob), businessName: v(o.biz), message: o.message(v) + ($(o.txt).checked ? " [Said yes to texts]" : " [No texts: call or email]"), consent: $(o.txt).checked ? "2026-12-27" : ""})})
         .then(function(x){ return x.json().catch(function(){ return {}; }); })
         .then(function(d){ if(!d || !d.success) throw 0; f.reset(); done(o.ok[0], o.ok[1]); })
         .catch(function(){ go.disabled = false; go.textContent = was; err.textContent = "That didn’t send, and nothing was lost. Please try again in a minute."; err.hidden = false; });
     });
   }
-  wire({form: "lead", go: "leadGo", err: "leadErr", sent: "sent", who: "who", biz: "biz", mob: "mob", em: "em",
+  wire({form: "lead", go: "leadGo", err: "leadErr", sent: "sent", who: "who", biz: "biz", mob: "mob", em: "em", txt: "leadTxt",
     message: function(v){ return "[Homepage build request] " + v("job"); },
-    ok: ["Got it. We’ll call you back.", "Your request is with NEW SITES. Have an example of the job handy, like a form or a photo, and the call goes faster."]});
-  wire({form: "idea", go: "ideaGo", err: "ideaErr", sent: "ideaSent", who: "nbWho", biz: "nbBiz", mob: "nbMob", em: "nbEm",
+    ok: ["Got it. We’ll call you within one business day.", "Your request is with NEW SITES. Have an example of the job handy, like a form or a photo, and the call goes faster."]});
+  wire({form: "idea", go: "ideaGo", err: "ideaErr", sent: "ideaSent", who: "nbWho", biz: "nbBiz", mob: "nbMob", em: "nbEm", txt: "nbTxt",
     message: function(v){ return "[New business idea] Stage: " + v("nbStage") + ". First priority: " + v("nbNeed") + ". Idea: " + v("nbIdea"); },
     ok: ["Got it. Your idea is with NEW SITES.", "We’ll come back to you by phone or email with questions and a plan."]});
+  wire({form: "earlyForm", go: "earlyGo", err: "earlyErr", sent: "earlySent", who: "elWho", biz: "elBiz", mob: "elMob", em: "elEm", txt: "elTxt",
+    message: function(v){ return "[Early list] " + v("elPlan"); },
+    ok: ["You’re on the early list.", "We’ll contact you when the phone and text line is live. You owe nothing."]});
+  /* on a phone the two longer forms stay folded until someone asks for them */
+  function unfold(id){ var b = $(id); if(!b) return; b.classList.add("open"); qa(document, '[data-open="' + id + '"]').forEach(function(x){ x.setAttribute("aria-expanded", "true"); x.hidden = true; }); }
+  qa(document, "[data-open]").forEach(function(b){ b.addEventListener("click", function(){ unfold(b.dataset.open); var f = $(b.dataset.open).querySelector("textarea,input,select"); if(f) f.focus({preventScroll: true}); }); });
+  function byHash(){ if(location.hash === "#early") { unfold("early"); $("early").scrollIntoView(); } if(location.hash === "#start-business") unfold("ideaBox"); }
+  addEventListener("hashchange", byHash); byHash();
+  qa(document, "[data-early]").forEach(function(a){ a.addEventListener("click", function(){ $("elPlan").value = a.dataset.early; unfold("early"); }); });
   qa(document, "[data-plan]").forEach(function(a){ a.addEventListener("click", function(){ prefill(a.dataset.plan); }); });
   /* links from older pages and ads still land in the right place */
   (function(){ var to = {contact: "start", "new-business": "start-business", "plan-matrix": "pricing", plans: "pricing", conversations: "phone", crm: "workspace", leads: "team", social: "team", website: "pricing", enterprise: "build", "enterprise-build": "build"}[location.hash.slice(1)]; if(to && !document.getElementById(location.hash.slice(1))) location.replace("#" + to); })();
