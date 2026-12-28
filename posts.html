@@ -34,6 +34,7 @@ main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{
 .part{padding:14px 0;border-top:1px solid var(--line)}.part>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.part label{margin:0}.part textarea{min-height:0;field-sizing:content}.part .btn{min-height:44px;padding:9px 18px}
 #emailSay:not(:empty){margin-top:14px;font-weight:600}
 .count{font-size:15px;margin-top:6px}.count.over{color:#FFB4A3;font-weight:600}
+.fbtop h2{margin:0 0 6px;outline:none}.fbtag{margin:0 0 6px;font-weight:700;color:#F2D479}.fbtip{margin:14px 0 0}.fbpage{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,246,220,.14)}.soft+.fbpage{margin-top:14px}.fbpage>div{min-width:0;overflow-wrap:anywhere}.fbpage b,.fbpage a{display:block}.fbpage a{padding:10px 0}
 .flag ul{margin:6px 0 0;padding-left:1.2em}.flag li{padding:2px 0}
 @media(max-width:520px){.go .btn{width:100%}}
 </style>
@@ -53,7 +54,7 @@ try { m = /[#&]token=([^&]+)/.exec(location.hash); if(m) sessionStorage.setItem(
 if(location.hash) history.replaceState(null, "", location.pathname);
 function api(path, body){
   return fetch(API + "social" + path, {method: body ? "POST" : "GET", headers: Object.assign({"X-Portal-Token": tok}, body ? {"Content-Type": "application/json"} : {}), body: body ? JSON.stringify(body) : undefined, cache: "no-store"})
-    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e = new Error(j.error || "Something went wrong. Try again."); e.status = r.status; e.code = j.code; throw e; } return j; }); }, function(){ throw new Error("No connection. Try again in a moment."); });
 }
 function btn(t, fn, c, off){ return el("button", {className: "btn " + (c || ""), type: "button", textContent: t, disabled: !!busy || !!off, on: {click: fn}}); }
 function run(what, p, ok){ if(busy) return; busy = what; draw(); p().then(ok).catch(function(e){ if(e.status === 401) return login(); toast(e.message); }).then(function(){ busy = ""; if(S) draw(); }); }
@@ -103,25 +104,48 @@ function asks(d, tail){ return [el("ul", {}, d.ask.map(function(q){ return el("l
 function result(d, f){
   // The AI couldn't tell what it's about: show only its questions, never an empty posting.
   if(!d.edited && !d.fields.some(function(x){ return x.key !== "price" && x.key !== "condition" && x.text.trim(); })) return el("section", {className: "card", id: "out"}, [el("h2", {tabIndex: -1, textContent: "The AI needs a bit more"}), el("div", {className: "flag"}, asks({ask: d.ask.length ? d.ask : ["What is it? A few words are enough."]}, "Add the answers above and press Write it again."))]);
-  var post = app[0] === "facebook" && f.page, open = function(){ window.open(app[3], "_blank", "noopener"); };
+  var post = app[0] === "facebook" && f.page && !f.broken, open = function(){ window.open(app[3], "_blank", "noopener"); };
   return el("section", {className: "card", id: "out"}, [el("h2", {tabIndex: -1, textContent: "Your " + app[1] + (app[2] ? " listing" : " post")}),
     el("p", {className: "soft", style: "margin-bottom:14px", textContent: d.fields.length > 1 ? "Read it through and change anything you like. Then copy each part into " + app[1] + "." : "Read it through and change anything you like."}),
     d.ask.length ? el("div", {className: "flag"}, [el("b", {textContent: "Still needed"})].concat(asks(d, "Add the answers above and press Write it again, or type them in below."))) : null].concat(d.fields.map(part), [
     el("div", {className: "row go"}, post ? [btn(busy === "post" ? "Posting" : "Post to " + f.page.name, function(){ var t = d.fields[0].text; if(!t.trim()) return toast("Write the post first."); run("post", function(){ return api("/publish", {text: t, image: pics[0] ? pics[0].full : undefined}).then(load); }, function(){ delete DONE.facebook; about = ""; pics = []; toast("Posted to your Page."); }); }, "gold"), btn("Copy", function(){ copyAll(d, "Copied."); })]
       : d.fields.length > 1 ? [btn("Open " + app[1], open, "gold"), btn("Copy all", function(){ copyAll(d, "Everything copied."); })]
       : [btn("Copy and open " + app[1], function(){ if(!d.fields[0].text.trim()) return toast("Write the post first."); clip(whole(d), "Copied. Paste it into " + app[1] + "."); open(); }, "gold")]),
-    app[0] !== "facebook" || !post ? el("p", {className: "soft", style: "margin-top:12px;font-size:15px", textContent: pics.length ? "Add your photos in the app too. We don’t post anything for you here." : "You post it yourself, so nothing goes out without you."}) : null]));
+    post && pics.length > 1 ? el("p", {className: "soft", id: "onepic", style: "margin-top:12px;font-size:15px", textContent: "Only your first photo goes out with this post."}) : null, app[0] !== "facebook" || !post ? el("p", {className: "soft", style: "margin-top:12px;font-size:15px", textContent: pics.length ? "Add your photos in the app too. We don’t post anything for you here." : "You post it yourself, so nothing goes out without you."}) : null]));
 }
+/* What the Facebook box says. note is how the last try ended: cancelled, none (no Page shared), down, or a plain sentence from the server. */
+var note = "", asking = false, noPage = false;
+function misses(n){ try { if(n !== undefined) sessionStorage.setItem("fb_none", n); return +sessionStorage.getItem("fb_none") || 0; } catch(e){ return 0; } }
+function missed(e){ if(e.status === 401) throw e; note = e.code === "no_pages" ? "none" : e.code === "cancelled" ? "cancelled" : !e.status || e.status >= 500 ? "down" : e.message; if(note === "none") misses(misses() + 1); }
+function connect(){ run("connect", function(){ return api("/connect", {}).then(function(j){ if(!/^https:\/\//.test(j.url)) throw new Error("down"); location.href = j.url; return new Promise(function(){}); }).catch(missed); }, function(){}); }
+addEventListener("pageshow", function(e){ if(e.persisted) location.reload(); });
 function pageCard(f){
-  if(f.page) return [el("h2", {textContent: "Facebook Page"}), el("p", {textContent: "Connected to " + f.page.name + "."}), el("div", {className: "row"}, [btn("Disconnect", function(){ if(confirm("Disconnect " + f.page.name + "?")) run("x", function(){ return api("/disconnect", {}).then(load); }, function(){}); }, "plain")])];
-  if(f.choices.length) return [el("h2", {textContent: "Which Page?"}), el("div", {className: "row"}, f.choices.map(function(p){ return btn(p.name, function(){ run("x", function(){ return api("/page", {id: p.id}).then(load); }, function(){ toast("Connected."); }); }, "gold"); }))];
-  return f.ready ? [el("h2", {textContent: "Facebook Page"}), el("p", {className: "soft", textContent: "Connect your Page once, then posts go out in one tap. We can only post when you press the button."}), el("div", {className: "row"}, [btn("Connect Facebook", function(){ run("x", function(){ return api("/connect", {}); }, function(j){ location.href = j.url; }); }, "gold")])] : null;
+  function h(t, x){ return el("div", {className: "fbtop"}, [x ? el("p", {className: "fbtag", textContent: x}) : null, el("h2", {id: "fbh", tabIndex: -1, textContent: t})]); }
+  function say(t){ return el("p", {className: "soft", textContent: t}); }
+  function row(l){ return el("div", {className: "row"}, l); }
+  function go(t, c){ return btn(busy === "connect" ? "Opening Facebook" : t, connect, c || "gold"); }
+  function flip(k, v){ return function(){ if(k === "ask") asking = v; else if(k === "page") noPage = v; else { note = v; if(v === "none") misses(misses() + 1); } draw(); if($("fbh")) $("fbh").focus({preventScroll: true}); }; }
+  if(!f.page && !f.choices.length && !f.ready) return null;
+  var keep = f.page ? btn("Keep " + f.page.name, flip("note", ""), "plain") : null;
+  if(note === "none") return [h("Facebook didn’t share a Page"), say("Most of the time the Page just wasn’t ticked. Try again. If you see Edit previous settings, choose it, then tick your Page."), row([go("Try again"), keep, noPage ? null : btn("I don’t have a Page", flip("page", true), "plain")]),
+    noPage ? el("div", {className: "flag fbtip"}, [el("p", {textContent: "Facebook only lets a business post from a Page, not from a personal profile. A Page is free. Make one, then come back and press Try again."}), row([el("a", {className: "btn", href: "https://www.facebook.com/pages/create", target: "_blank", rel: "noopener", textContent: "Make a Page on Facebook"})])]) : null,
+    misses() > 1 ? el("div", {className: "flag fbtip"}, [el("p", {textContent: "Still stuck? Email us and we’ll sort it out with you."}), row([el("a", {className: "btn", href: "mailto:newsitesnotifications@gmail.com?subject=Connecting%20my%20Facebook%20Page", textContent: "Email us"})])]) : null];
+  if(note === "down") return [h("Facebook isn’t answering"), say("Nothing was changed. Wait a minute, then try again."), row([go("Try again"), keep])];
+  if(f.choices.length) return [h("Which Page should we post to?"), say("Facebook shared these with us. If two names look alike, open them to check.")].concat(f.choices.map(function(p){
+    return el("div", {className: "fbpage"}, [el("div", {}, [el("b", {textContent: p.name}), el("a", {href: "https://www.facebook.com/" + encodeURIComponent(p.id), target: "_blank", rel: "noopener", ariaLabel: "See " + p.name + " on Facebook", textContent: "See this Page"})]),
+      el("button", {type: "button", className: "btn gold", disabled: !!busy, ariaLabel: "Use " + p.name, textContent: "Use this Page", on: {click: function(){ run("x", function(){ return api("/page", {id: p.id}).then(load); }, function(){ note = ""; misses(0); toast("Connected to " + p.name + "."); }); }}})]); }), [row([btn("My Page isn’t here", flip("note", "none"), "plain")])]);
+  if(f.page && asking) return [h("Disconnect " + f.page.name + "?"), say("We’ll stop posting to it. Posts already on Facebook stay there."), row([btn("Disconnect", function(){ run("x", function(){ return api("/disconnect", {}).then(load); }, function(){ asking = false; note = ""; toast("Disconnected."); }); }), btn("Keep it connected", flip("ask", false), "gold")])];
+  if(f.page && f.broken) return [h("Reconnect " + f.page.name, "Posts are on hold"), say("Facebook signed us out. That can happen after a password change. You can still copy and paste until it’s back."), row([go("Reconnect Facebook"), btn("Disconnect", flip("ask", true), "plain")])];
+  if(f.page) return [h(f.page.name, "Connected"), say((note === "cancelled" ? "Nothing changed. " : note ? note + " " : "") + "Posts you approve go to this Facebook Page."), row([f.ready ? btn(busy === "connect" ? "Opening Facebook" : "Change Page", connect, "plain") : null, btn("Disconnect", flip("ask", true), "plain")])];
+  if(note === "cancelled") return [h("Nothing was connected"), say("Facebook was closed before you finished. You can start again whenever you like."), row([go("Connect Facebook")])];
+  if(note) return [h("Facebook wasn’t connected"), say(note), row([go("Try again")])];
+  return [h("Connect your Facebook Page"), say("Do this once. After that, posts you approve go to your Page in one tap. Nothing goes out until you say so."), row([go("Connect Facebook")])];
 }
 function draw(){
   var f = S.facebook, d = DONE[app[0]], sell = app[2], pc = pageCard(f), focus = document.activeElement && document.activeElement.id;
   function chips(g){ return el("div", {className: "chips", role: "group", ariaLabel: g ? "Selling apps" : "Social apps"}, APPS.filter(function(a){ return a[2] === g; }).map(function(a){ return el("button", {type: "button", id: "app-" + a[0], textContent: a[1], disabled: !!busy, ariaPressed: String(a === app), on: {click: function(){ app = a; draw(); }}}); })); }
   $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {className: "soft", id: "lead", textContent: S.writer ? "Pick an app and say what it’s about. The AI writes the whole posting, and you copy it in." : "Say what it’s about. The AI writes the post, and you copy it in."}),
-    pc && (f.page || f.choices.length || f.ready) ? el("section", {className: "card"}, pc) : "",
+    pc ? el("section", {className: "card", id: "fbcard"}, pc) : "",
     el("section", {className: "card"}, [
       S.writer ? el("div", {className: "grp"}, [el("b", {textContent: "Social"}), chips(0)]) : null, S.writer ? el("div", {className: "grp", style: "margin-bottom:20px"}, [el("b", {textContent: "Selling"}), chips(1)]) : null,
       el("label", {}, [sell ? "What are you selling?" : "What is it about?", el("textarea", {id: "about", maxLength: S.writer ? 1500 : 600, value: about, placeholder: sell ? "Example: canvas work jacket, men’s large, small mark on the left cuff" : "Example: deck was soft and unsafe on Monday, by Friday we put in new joists and a wider stair, the family ate dinner out there", on: {input: function(){ about = this.value; }}})]),
@@ -131,11 +155,11 @@ function draw(){
       pics.length ? el("div", {className: "pics"}, pics.map(function(p, i){ return el("div", {}, [el("img", {src: p.small, alt: "Photo " + (i + 1)}), el("button", {type: "button", ariaLabel: "Remove photo " + (i + 1), disabled: !!busy, on: {click: function(){ pics.splice(i, 1); draw(); }}}, [el("span", {textContent: "×", ariaHidden: "true"})])]); })) : null,
       el("div", {className: "row go"}, [btn(busy === "write" ? "Writing" : d ? "Write it again" : "Write my " + app[1] + (sell ? " listing" : " post"), write, d ? "" : "gold")])]),
     d ? result(d, f) : "",
-    S.posts.length ? el("section", {className: "card"}, [el("h2", {textContent: "Posted"})].concat(S.posts.map(function(p){ return el("div", {className: "post"}, [el("p", {className: "soft", textContent: new Date(p.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}), el("p", {className: "said", textContent: p.text}), el("a", {href: p.link, target: "_blank", rel: "noopener", textContent: "See it on Facebook"})]); }))) : "");
+    S.posts.length ? el("section", {className: "card"}, [el("h2", {textContent: "Posted"})].concat(S.posts.map(function(p){ return el("div", {className: "post"}, [el("p", {className: "soft", textContent: new Date(p.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}), el("p", {className: "said", textContent: p.text}), p.link ? el("a", {href: p.link, target: "_blank", rel: "noopener", textContent: "See it on Facebook"}) : null]); }))) : "");
   if(draw.to && !busy && d){ draw.to = false; var h = $("out").querySelector("h2"); h.style.outline = "none"; h.focus({preventScroll: true}); $("out").scrollIntoView({block: "start"}); }
   else if(focus && $(focus)) $(focus).focus({preventScroll: true});
 }
-if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ toast("Facebook is connected."); }, function(e){ toast(e.message); }) : Promise.resolve(back && toast("Facebook wasn’t connected."))).then(load).then(draw).catch(function(e){ if(e.status === 401) return login(); $("app").replaceChildren(el("p", {textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
+if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ draw(); if(back && back.ok && S.facebook.page && !S.facebook.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("app").replaceChildren(el("p", {textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
 })();
 </script>
 </body>
