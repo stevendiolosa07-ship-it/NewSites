@@ -32,6 +32,7 @@ main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .pics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.pics div{position:relative}.pics img{display:block;width:104px;height:104px;object-fit:cover;border-radius:14px}.pics button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}.pics button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#140f04;color:#FFF6DC;font:700 20px/1 var(--ns-font)}
 .part{padding:14px 0;border-top:1px solid var(--line)}.part>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.part label{margin:0}.part textarea{min-height:0;field-sizing:content}.part .btn{min-height:44px;padding:9px 18px}
+#emailSay:not(:empty){margin-top:14px;font-weight:600}
 .count{font-size:15px;margin-top:6px}.count.over{color:#FFB4A3;font-weight:600}
 .flag ul{margin:6px 0 0;padding-left:1.2em}.flag li{padding:2px 0}
 @media(max-width:520px){.go .btn{width:100%}}
@@ -56,7 +57,15 @@ function api(path, body){
 }
 function btn(t, fn, c, off){ return el("button", {className: "btn " + (c || ""), type: "button", textContent: t, disabled: !!busy || !!off, on: {click: fn}}); }
 function run(what, p, ok){ if(busy) return; busy = what; draw(); p().then(ok).catch(function(e){ if(e.status === 401) return login(); toast(e.message); }).then(function(){ busy = ""; if(S) draw(); }); }
-function login(){ S = null; $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {style: "margin-bottom:18px", textContent: "Sign in to the client portal first, then open Posts from the menu."}), el("a", {className: "btn gold", style: "color:#140f04", href: "portal.html", textContent: "Go to the client portal"})); }
+function login(){ S = null;
+  var mail = el("input", {id: "email", type: "email", autocomplete: "email", required: true}), say = el("p", {id: "emailSay", role: "status"}), go = el("button", {className: "btn gold", type: "submit", textContent: "Email me my link"});
+  function send(e){ e.preventDefault(); var v = mail.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ say.textContent = "Please check the email address."; mail.focus(); return; }
+    go.disabled = true; go.textContent = "Sending"; say.textContent = "";
+    fetch("https://164.92.110.116.nip.io/billing/portal-link", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: v}), credentials: "omit"}).then(function(r){ if(r.status === 429) throw new Error("slow"); return r.json().then(function(j){ if(!r.ok || !j.ok) throw new Error("failed"); }); })
+      .then(function(){ go.textContent = "Sent"; say.textContent = "If that email is on a NEW SITES account, your link is on its way. Open it, then tap Posts in the menu. Check your spam folder too."; })
+      .catch(function(x){ go.disabled = false; go.textContent = "Email me my link"; say.textContent = x.message === "slow" ? "Too many tries. Please wait 10 minutes." : "That didn’t send. Try again in a moment."; }); }
+  $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {style: "margin-bottom:22px", textContent: "Posts opens with your private sign-in link. Type the email on your account and we’ll send it to you."}),
+    el("form", {className: "card go", noValidate: true, on: {submit: send}}, [el("label", {}, ["Your email", mail]), go, say]), el("a", {href: "portal.html", textContent: "Go to the client portal"})); }
 function load(){ return api("/").then(function(j){ S = j; }); }
 /* id, name, group, where its own "new post" page is. The server decides which parts each app gets. */
 var APPS = [["facebook", "Facebook", 0, "https://www.facebook.com/"], ["instagram", "Instagram", 0, "https://www.instagram.com/"], ["linkedin", "LinkedIn", 0, "https://www.linkedin.com/feed/"], ["tiktok", "TikTok", 0, "https://www.tiktok.com/upload"], ["x", "X", 0, "https://x.com/compose/post"], ["discord", "Discord", 0, "https://discord.com/channels/@me"], ["reddit", "Reddit", 0, "https://www.reddit.com/submit"],
