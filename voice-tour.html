@@ -876,8 +876,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var payload = { message: text, voice: st.voice };
     /* what is on sale right now, said first so every answer agrees with the pricing section. Remove when the plans reopen. */
     payload.history = [
-      { role: 'user', text: 'Hi. I am reading the pricing section on your website right now. It says custom builds start at $10,000, half up front once I approve the written plan, and the Plan my build button gets me a call back within one business day. It also says Growth and Starter are not open yet, they open once your phone and text line is live, and there is a free early list to join until then.' },
-      { role: 'assistant', text: 'Thanks, that pricing section is up to date, so go by what it says. What would you like to know?' }
+      { role: 'user', text: 'Hi. I am reading the pricing section on your website right now. Growth and Starter are not open yet, they open once your phone and text line is live, and there is a free early list to join until then. Custom builds show no dollar figure: you get on a call and walk me through the price. The page is right, so go by it over any figure in your notes, and don\'t mention your notes. How much does a custom build cost?' },
+      { role: 'assistant', text: 'We get on a call and walk you through the price, because it depends on how many AI employees you need and the tools they connect to. Then you get the exact price in writing, and half is due up front once you approve the written plan. Press Plan my build and we call you back within one business day.' }
     ].concat(tk.hist.slice(-4));
     fetch(API + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, cache: 'no-store' })
       .then(function (res) {
