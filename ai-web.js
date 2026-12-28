@@ -12,6 +12,21 @@
   /* the character behind each playbook: the same faces the homepage and the client portal use */
   var WHO = { 'Missed-call text back': 'texter', 'New lead responder': 'leads', 'Quote follow-up': 'quotes', 'Customer win-back': 'winback', 'Appointment confirmation': 'booker', 'Open-slot filler': 'dispatcher',
     'Job status update': 'status', 'Payment reminders': 'billing', 'Renewal reminder': 'renewals', 'Review request': 'reviews', 'Document collector': 'paperwork', 'Change approval request': 'signoff' };
+  /* what each team did on a sample day: what came in, what it wrote, what you do */
+  var DEMO = [
+    ['front', 'texter', 'Missed call, 9:42 PM', 'Text desk writes: “Sorry we missed you. Is it an emergency, or can we call at 8?”', 'You press OK. It goes out.'],
+    ['front', 'leads', 'Web form: “water through the ceiling”', 'Lead desk asks for the address and marks it urgent.', 'It is the first thing you see.'],
+    ['sales', 'quotes', 'A quote has been open for 5 days', 'Quote follow-up writes: “Any questions on the water heater?”', 'You change a word and send it.'],
+    ['sales', 'winback', 'Last visit was 14 months ago', 'Win-back suggests a tune-up before winter.', 'You pick who gets it.'],
+    ['book', 'booker', 'Six visits tomorrow', 'Booker writes a short confirmation for each one.', 'You OK all six at once.'],
+    ['book', 'dispatcher', 'The 2 PM cancels', 'Open-slot filler writes to three people who are waiting.', 'The first yes gets the slot.'],
+    ['book', 'status', 'A part is two days late', 'Job updates drafts the news before the customer calls.', 'You read it first, every time.'],
+    ['money', 'billing', 'An invoice is 9 days late', 'Billing writes a friendly reminder with the amount.', 'Nothing about money goes out alone.'],
+    ['money', 'renewals', 'A service plan ends in 21 days', 'Renewals drafts the offer to renew.', 'You decide the price.'],
+    ['reviews', 'reviews', 'A job closed on Tuesday', 'Reviews writes a thank-you with your review link.', 'It goes out after your OK.'],
+    ['docs', 'paperwork', 'A job is missing its panel photo', 'Paperwork asks the crew for that one photo.', 'You see it when it arrives.'],
+    ['docs', 'signoff', 'The customer adds a second outlet', 'Sign-off asks for a yes in writing, with the price.', 'Work starts after the yes.']
+  ];
   var NS = 'http://www.w3.org/2000/svg';
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function pic(who, face) { var i = el('img'); i.src = 'brand/' + who + (face ? '-face' : '') + '.webp'; i.alt = ''; i.decoding = 'async'; return i; }
@@ -38,8 +53,11 @@
     '.aw-node{border:1px solid var(--line2);border-radius:12px;background:#1f180d;padding:8px 10px;text-align:center;font-size:15px;line-height:1.3}' +
     '.aw-hub{border-color:#D4AF37;background:#221d0c;font-weight:700}.aw-hub img{display:block;height:104px;margin:0 auto 6px;object-fit:contain}' +
     '.aw-who{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:7px 14px 7px 7px;font-weight:600}.aw-who img{width:48px;height:48px;border-radius:28%;object-fit:cover}' +
+    '.aw-demo{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:14px;align-items:center;margin-top:8px}.aw-arr{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:var(--ns-edge)}.aw-arr:hover{color:#F2D479}.aw-arr:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}.aw-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
+    '.aw-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.aw-ex>div{border-radius:18px;background:#1f180d;border:1px solid var(--line2);padding:16px 18px;min-height:124px;font-size:16px;line-height:1.4}.aw-ex>div:nth-child(2){border-color:#D4AF37;background:#2a2410;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.aw-ex img{width:64px;height:64px;border-radius:28%}.aw-ex b{display:block;color:#F2D479;margin-bottom:4px}.aw-ex.in>div{animation:awin .4s ease both}.aw-ex.in>div:nth-child(2){animation-delay:.12s}.aw-ex.in>div:nth-child(3){animation-delay:.24s}@keyframes awin{from{opacity:0;transform:translateY(10px)}}.aw-count{grid-column:1/-1;text-align:center;color:var(--muted);font-size:15px}' +
+    '@media (max-width:760px){.aw-demo{grid-template-columns:52px minmax(0,1fr) 52px}.aw-ex{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr)}.aw-ex>div{min-height:0}.aw-count{grid-column:2;grid-row:1}.aw-arr{grid-row:1}.aw-arr:last-of-type{grid-column:3}}' +
     '@media (max-width:620px){.aw-web{grid-template-columns:1fr;gap:28px}.aw-map{height:500px}.aw-team{width:104px;font-size:15px}.aw-team img{height:74px}.aw-core{width:104px;height:104px;font-size:13px}}' +
-    '@media (prefers-reduced-motion:reduce){#aiweb line.on{animation:none}}' +
+    '@media (prefers-reduced-motion:reduce){#aiweb line.on,.aw-ex.in>div{animation:none}}' +
     '#aw-sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.7}';
 
   function map(root) {
@@ -67,6 +85,14 @@
     wrap.appendChild(core);
     detail = el('div', 'aw-web'); detail.id = 'awDetail'; detail.setAttribute('aria-live', 'polite');
     root.appendChild(wrap); root.appendChild(detail);
+    var demo = el('div', 'aw-demo'), ex = el('div', 'aw-ex'), count = el('div', 'aw-count'), at = 0; ex.setAttribute('aria-live', 'polite');
+    function arrow(d, say, path) { var b = el('button', 'aw-arr'); b.type = 'button'; b.setAttribute('aria-label', say); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; b.addEventListener('click', function () { example((at + d + DEMO.length) % DEMO.length, true); }); return b; }
+    demo.appendChild(arrow(-1, 'Previous example', 'M15 5l-7 7 7 7')); demo.appendChild(ex); demo.appendChild(arrow(1, 'Next example', 'M9 5l7 7-7 7')); demo.appendChild(count); root.appendChild(demo);
+    function example(i, move) {
+      at = i; var d = DEMO[i], t = TEAMS.filter(function (x) { return x.id === d[0]; })[0]; if (move && t !== current) show(t, true);
+      ex.textContent = ''; ex.classList.remove('in'); [['What came in', d[2]], ['What the AI did', d[3]], ['What you do', d[4]]].forEach(function (c, n) { var box = el('div'), txt = el('span'); txt.appendChild(el('b', '', c[0])); txt.appendChild(document.createTextNode(c[1])); if (n === 1) box.appendChild(pic(d[1], true)); box.appendChild(txt); ex.appendChild(box); });
+      void ex.offsetWidth; ex.classList.add('in'); count.textContent = 'Sample ' + (i + 1) + ' of ' + DEMO.length;
+    }
 
     function column(title, items) {
       var c = el('div', 'aw-col'); c.appendChild(el('small', '', title));
@@ -87,8 +113,8 @@
       cols[0].querySelectorAll('.aw-node').forEach(function (n) { join(n, true); });
       cols[2].querySelectorAll('.aw-node').forEach(function (n) { join(n, false); });
     }
-    function show(t) {
-      current = t;
+    function show(t, fromArrow) {
+      current = t; if (!fromArrow) example(DEMO.map(function (d) { return d[0]; }).indexOf(t.id));
       TEAMS.forEach(function (x) {
         buttons[x.id].setAttribute('aria-pressed', String(x === t));
         spokes[x.id].setAttribute('class', x === t ? 'on' : '');
