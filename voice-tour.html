@@ -287,6 +287,23 @@ select { background: var(--panel2); border: 1px solid var(--line2); border-radiu
 #tkGuide a { font-size: 12px; color: var(--muted); }
 @media (max-width: 640px) { #tkGuide { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); } }
 @keyframes tkpulse { 50% { box-shadow: 0 0 0 10px rgba(212,175,55,.25); } }
+/* the guided tour: the website fills the screen, the controls get their own strip under it, so nothing is covered */
+.tk.touring { display: flex; flex-direction: column; }
+.tk.touring iframe { position: relative; inset: auto; flex: 1 1 0; height: auto; min-height: 0; }
+.tk.touring .tk-acts, .tk.touring #tkGuide { display: none; }
+.tk-tour { position: relative; flex: none; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 12px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); background: #17120b; border-top: 1px solid rgba(212, 175, 55, .55); }
+.tk-tour[hidden] { display: none; }
+.tk-tour .gface { width: 56px; height: 56px; }
+.tk-tour b { display: block; color: var(--gold-bright); font-size: 14px; }
+.tk-tour p { margin: 2px 0 0; font-size: 17px; line-height: 1.4; color: var(--head); min-height: 2.8em; max-width: 78ch; }
+.tk-tour .ta { display: flex; gap: 8px; align-items: center; }
+.tk-tour .btn { min-height: 46px; padding: 8px 18px; font-size: 16px; white-space: nowrap; }
+.tk-tour .btn.icon { width: 46px; padding: 0; }
+.tk-tour #ttPlay { min-width: 104px; }
+.tk-tour .tl { position: absolute; left: 0; right: 0; top: -1px; height: 3px; }
+.tk-tour .tl i { display: block; height: 100%; width: 0; background: var(--gold-bright); transition: width .4s; }
+@media (max-width: 1100px) { .tk-tour { grid-template-columns: 48px minmax(0, 1fr); } .tk-tour .gface { width: 48px; height: 48px; align-self: start; } .tk-tour .ta { grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; } }
+@media (max-width: 640px) { .tk-tour { padding-top: 10px; } .tk-tour p { font-size: 15px; } .tk-tour .btn { padding: 6px 13px; font-size: 15px; min-height: 44px; } .tk-tour .btn.icon { width: 42px; } .tk-tour #ttPlay { min-width: 84px; } .tk-tour .ta { gap: 6px; flex-wrap: nowrap; } .tk-tour .lg { display: none; } .tk-tour p { height: 5.6em; overflow-y: auto; } }
 .tk-offer { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) { .tk-cursor.tap::after, #tkMic.live { animation: none; } }
 </style>
@@ -312,9 +329,9 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
 
 <main class="wrap">
   <header class="hero"><div class="gfig" aria-hidden="true"><img src="brand/handbook.webp" alt=""><img src="brand/frontdesk.webp" alt=""><img src="brand/reports.webp" alt=""></div>
-    <p class="eyebrow">Live voice &middot; preview with sample data</p>
+    <p class="eyebrow">Live voice &middot; portal shown with sample data</p>
     <h1>Meet your AI Guide</h1>
-    <p class="lede">It talks you through the client portal while the screen follows along. When it finishes, ask it anything about NEW SITES, out loud or by typing. The portal below shows sample data, and a few of the features are still rolling out.</p>
+    <p class="lede">It takes you around this website, clicks Client login and opens the portal with sample data, talking the whole way. Then ask it anything about NEW SITES, out loud or by typing. A few of the portal features it shows are still rolling out.</p>
     <div class="hero-cta">
       <button type="button" class="btn primary" id="heroPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start the tour</button>
       <button type="button" class="btn" id="heroTalk">Talk to it now</button>
@@ -327,111 +344,6 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     <p>The orchestrator picks the playbook for the job. Each playbook writes a draft, and nothing is sent without your OK.</p>
   </section>
 
-  <section class="window" aria-label="Portal preview with sample data">
-    <div class="wbar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="wtitle">NewSites Portal &middot; Preview &middot; Sample Business</span>
-      <div class="chip"><span class="chip-text" id="chipText" role="status"></span><button type="button" class="chip-btn" id="chipBtn" hidden></button></div>
-    </div>
-    <div class="previewstrip">Preview. Everything here is sample data, and some features shown are still rolling out.</div>
-    <div class="wbody">
-      <nav class="side" aria-label="Portal sections">
-        <div class="pb" aria-hidden="true">NEWSITES</div>
-        <button type="button" class="nav" data-nav="overview">Overview</button>
-        <button type="button" class="nav" data-nav="request">Request<span class="lg"> an agent</span></button>
-        <button type="button" class="nav" data-nav="workflow">Workflow</button>
-        <button type="button" class="nav" data-nav="memory">Memory</button>
-      </nav>
-      <div class="viewport" id="viewport" tabindex="0" aria-label="Portal page, sample data">
-
-        <section class="view" data-view="overview">
-          <div class="vhead" data-focus="top"><h2 class="vt">Good morning, Sample Business</h2><span class="tag">Sample data</span></div>
-          <div class="kpis" data-focus="kpis">
-            <div class="kpi"><span>Revenue this month</span><b>$18,420</b><em>up 12% on last month</em></div>
-            <div class="kpi"><span>New leads this week</span><b>23</b><em>5 more than last week</em></div>
-            <div class="kpi"><span>Calls answered</span><b>148</b><span>96% picked up</span></div>
-            <div class="kpi"><span>Hot leads</span><b>4</b><span>waiting on your call</span></div>
-          </div>
-          <div class="card" data-focus="needs">
-            <h3 class="ct">3 things need you</h3>
-            <div class="row"><div>A caller asked for a refund<p>The receptionist agent is not allowed to give refunds.</p></div><button type="button" class="mini" tabindex="-1">Open</button></div>
-            <div class="row"><div>2 reply drafts are waiting for your OK<p>The reviews agent cannot post a reply without you.</p></div><button type="button" class="mini" tabindex="-1">Review</button></div>
-          </div>
-          <div class="card" data-focus="agents">
-            <h3 class="ct">What your agents are doing</h3>
-            <p class="sub">Last 24 hours &middot; 48 things handled &middot; from the agent activity log</p>
-            <div class="row" data-focus="a-reception"><div>Receptionist agent &middot; 31 calls and texts handled<p>Last action 9:12 AM: texted Priya K. back after a missed call.</p></div><span class="pillchip warn">1 needs you</span></div>
-            <div class="row" data-focus="a-follow"><div>Follow-up agent &middot; 12 quote reminders sent<p>Last action 8:47 AM: sent a quote reminder to Marcus T.</p></div><span class="pillchip">Cannot send invoices</span></div>
-            <div class="row" data-focus="a-reviews"><div>Reviews agent &middot; 5 review requests sent<p>Last action 7:55 AM: asked Dana R. for a review after her kitchen job.</p></div><span class="pillchip warn">2 drafts waiting</span></div>
-          </div>
-          <div class="card" data-focus="ask-input">
-            <h3 class="ct">Ask your assistant</h3>
-            <p class="sub">Ask what any agent can do or what it did. You always get an answer.</p>
-            <div class="askrow"><input id="q" type="text" aria-label="Sample question" placeholder="Ask what an agent can do" readonly tabindex="-1"><button type="button" class="gold" tabindex="-1">Ask</button></div>
-          </div>
-          <div class="card answer" id="answer" data-focus="ask-answer">
-            <p class="hint">The answer appears here.</p>
-            <div class="ans-body">
-              <p class="lead">No. The Follow-up agent can't send invoices or take payments. None of your three agents does that yet.</p>
-              <p class="src">Source: the Follow-up agent's workflow notes (a known limit)</p>
-              <div><button type="button" class="mini" data-go="request">Request an agent for this</button></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="view" data-view="request">
-          <div class="vhead"><h2 class="vt">Request an agent</h2><span class="tag">Sample data</span></div>
-          <div class="card" data-focus="describe">
-            <h3 class="ct">In your own words, what should this agent do?</h3>
-            <textarea id="desc" aria-label="Sample agent request" readonly tabindex="-1">When a customer asks for a quote after hours, text them back, collect the job details, and book a site visit for the next morning.</textarea>
-            <p class="note-sm">In this preview the text is already filled in.</p>
-          </div>
-          <div class="card" data-focus="model">
-            <h3 class="ct">Which model should do the job?</h3>
-            <p class="sub">The first option is our recommendation. You pick.</p>
-            <div class="opts" role="radiogroup" aria-label="Model">
-              <button type="button" class="opt" role="radio" aria-checked="true"><span class="dot"></span><span class="nm">Claude Sonnet 5.5</span><span class="pillchip good">Recommended</span></button>
-              <button type="button" class="opt" role="radio" aria-checked="false"><span class="dot"></span><span class="nm">Grok 4.7</span><span class="pillchip">Alternative</span></button>
-              <button type="button" class="opt" role="radio" aria-checked="false"><span class="dot"></span><span class="nm">Muse Wonder (Meta)</span><span class="pillchip">Alternative</span></button>
-            </div>
-            <p class="note-sm">The models offered are examples and can change.</p>
-          </div>
-        </section>
-
-        <section class="view" data-view="workflow">
-          <div class="vhead"><h2 class="vt">Attach an agent to any tool</h2><span class="tag">Sample data</span></div>
-          <div class="card" data-focus="ladder">
-            <h3 class="ct">How far "any tool" honestly goes</h3>
-            <div class="ladder">
-              <div class="lv"><span class="n">1</span><b>Built in</b><p>Phone, SMS, the NewSites CRM, tasks. Nothing to connect.</p></div>
-              <div class="lv"><span class="n">2</span><b>A ready connector</b><p>The tool has a ready connector. You sign in and approve access.</p></div>
-              <div class="lv"><span class="n">3</span><b>An extra action on a connected tool</b><p>The connector is missing the one action the agent needs, so we send that request to the tool's own API.</p></div>
-              <div class="lv"><span class="n">4</span><b>Generated glue</b><p>No connector, but the tool has an API, webhooks, file export or email notices. We build the listener or import script and show it to you first.</p></div>
-              <div class="lv"><span class="n">5</span><b>A person does the last step</b><p>The tool has only a web login. The agent does everything around it and hands a person an exact task.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="view" data-view="memory">
-          <div class="vhead"><h2 class="vt">Memory</h2><span class="tag">Sample data</span></div>
-          <div class="tiers" data-focus="tiers">
-            <div class="card"><h3 class="ct">What your agents remember</h3><ul><li>Your services, prices, hours and the way you like things said.</li><li>Agents suggest additions. Nothing counts until a person on your team approves it.</li><li>Everything an agent does is written to an activity log you can read.</li></ul></div>
-            <div class="card"><h3 class="ct">Who can see it</h3><ul><li>Your team, by role.</li><li>Each business is kept apart from every other business.</li><li>NewSites staff can open it read-only for clients we manage, and every open is written to your audit log.</li><li>Export it or erase it any time, with your business name typed to confirm.</li></ul></div>
-          </div>
-        </section>
-
-      </div>
-    </div>
-    <div class="toast" id="toast" hidden role="group" aria-label="Move the screen?">
-      <p id="toastText"></p>
-      <div class="btns">
-        <button type="button" class="gold" id="tYes">Yes, show me</button>
-        <button type="button" class="mini" id="tNo">Not now</button>
-        <button type="button" class="mini" id="tAlways">Always do this</button>
-      </div>
-    </div>
-  </section>
-
   <section class="talk off" id="talk" aria-labelledby="talkH">
     <div class="talk-head">
       <span class="gface"></span><h2 id="talkH">Talk to it</h2>
@@ -439,7 +351,6 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
       <span class="tstatus" id="tStatus" role="status" data-s="idle"><i></i><span id="tStatusText">Checking the voice server</span></span>
     </div>
     <p class="talk-sub" id="talkSub">Ask anything about NewSites: what it does, what it costs, how to get started. Press the microphone and speak, or type.</p>
-    <p><button type="button" class="mini" id="tkStart">Watch it move around the website</button></p>
     <div class="talk-off" id="talkOff"><p id="talkOffMsg"></p><div class="acts"><button type="button" class="mini" id="talkRetry">Try again</button><a class="mini" style="text-decoration:none;display:inline-flex;align-items:center" href="index.html#start">Book a demo</a></div></div>
     <div class="log" id="tLog" role="log" aria-live="polite" aria-label="Conversation"></div>
     <div class="chips" id="tChips">
@@ -466,8 +377,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
       </div>
       <div class="now"><span class="now-n" id="nowN"></span><span class="now-l" id="nowL"></span></div>
       <div class="bar-right">
-        <button type="button" class="btn ghost" id="talkBtn" data-focus="talk-btn">Talk to it</button>
-        <button type="button" class="btn ghost" id="listen" aria-pressed="false" data-focus="listen-btn">Listen only</button>
+        <button type="button" class="btn ghost" id="talkBtn" >Talk to it</button>
+        <button type="button" class="btn ghost" id="listen" aria-pressed="false" >Listen only</button>
       </div>
     </div>
     <div class="ticks" id="ticks" role="group" aria-label="Tour steps"></div>
@@ -476,7 +387,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
       <summary id="setSum">Voice and screen options</summary>
       <div class="bar-ctl">
         <label class="field"><span>Voice</span><select id="voice"></select></label>
-        <div class="field"><span id="scrLbl">Screen</span>
+        <div class="field"><span id="scrLbl">When you ask it something</span>
           <div class="seg" role="group" aria-labelledby="scrLbl">
             <button type="button" id="mTake" aria-pressed="true">Show me automatically</button>
             <button type="button" id="mAsk" aria-pressed="false">Ask me first</button>
@@ -494,7 +405,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   <div class="ptxt"><span class="pk">Listening only</span><span class="pl" id="pLabel"></span></div>
   <button type="button" class="pshow" id="pTalk">Talk to it</button>
   <button type="button" class="pshow" id="pShow">Show me</button>
-  <button type="button" class="pshow" id="pFull">Full view</button>
+  <button type="button" class="pshow" id="pFull">Close</button>
 </div>
 
 <div class="tk" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" hidden>
@@ -507,6 +418,18 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     <p id="tkGuideText" aria-live="polite"></p>
     <div><button type="button" class="mini" id="tkNext">Next</button><button type="button" class="mini" id="tkPause" hidden>Pause</button><a href="portal.html">I am a client, sign me in</a></div>
   </div>
+  <section class="tk-tour" id="tkTour" aria-label="Tour controls" hidden>
+    <span class="gface" aria-hidden="true"></span>
+    <div class="tt"><b id="ttKicker"></b><p id="ttText" aria-live="polite"></p></div>
+    <div class="ta">
+      <button type="button" class="btn icon" id="ttPrev" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button type="button" class="btn primary" id="ttPlay">Pause</button>
+      <button type="button" class="btn icon" id="ttNext" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button>
+      <button type="button" class="btn" id="ttAsk">Ask<span class="lg">&nbsp;a question</span></button>
+      <button type="button" class="btn" id="ttEnd">End<span class="lg">&nbsp;tour</span></button>
+    </div>
+    <div class="tl" aria-hidden="true"><i id="ttBar"></i></div>
+  </section>
   <div class="tk-acts">
     <button type="button" class="gold" id="tkClose">Back to the chat</button>
     <button type="button" id="tkMic" aria-label="Talk to it" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V22h1.5v-3.04A7.5 7.5 0 0 0 19.5 11.5z"/></svg></button>
@@ -517,7 +440,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
 (function () {
   'use strict';
   var API = 'https://164.92.110.116.nip.io/voice'; /*API*/
-  var STEPS = /*STEPS*/[{"id":"intro","view":"overview","focus":"top","label":"Welcome","agent":false,"text":"Welcome. This is a short tour of the NewSites client portal. Everything on screen is a preview with sample data, and a few of these features are still rolling out. I will talk, the screen follows along, and you stay in control the whole time."},{"id":"kpis","view":"overview","focus":"kpis","label":"Your numbers","agent":false,"text":"Good morning. Revenue this month is $18,420, up 12 percent on last month. You had 23 new leads this week, and 4 hot leads are waiting on your call."},{"id":"agents","view":"overview","focus":"agents","label":"Your agents","agent":true,"text":"Here is what your agents are doing. Your 3 agents handled 48 things in the last day."},{"id":"receptionist","view":"overview","focus":"a-reception","label":"Receptionist agent","agent":true,"text":"The receptionist agent handled 31 calls and texts. Its latest action was texting Priya K. back after a missed call, at 9:12 AM."},{"id":"followup","view":"overview","focus":"a-follow","label":"Follow-up agent","agent":true,"text":"The follow-up agent sent 12 quote reminders. Its latest went to Marcus T. It cannot send invoices or take payments."},{"id":"reviews","view":"overview","focus":"a-reviews","label":"Reviews agent","agent":true,"text":"The reviews agent sent 5 review requests. 2 reply drafts are waiting, and it cannot post a reply without your OK."},{"id":"needs","view":"overview","focus":"needs","label":"Needs you","agent":false,"text":"3 things need you: a caller asked for a refund, which the receptionist is not allowed to give, and 2 reply drafts are waiting for your OK."},{"id":"ask","view":"overview","focus":"ask-input","label":"Ask your assistant","agent":false,"text":"You can also just ask. For example: can the follow-up agent send an invoice?"},{"id":"answer","view":"overview","focus":"ask-answer","label":"The answer","agent":true,"text":"No. The follow-up agent can't send invoices or take payments. None of your 3 agents does that yet. If you want that, you can request an agent for it."},{"id":"request","view":"request","focus":"describe","label":"Request an agent","agent":false,"text":"If you need something new, describe it in your own words and request an agent."},{"id":"model","view":"request","focus":"model","label":"Pick the model","agent":false,"text":"Then you pick the model that does the job. We recommend one and list it first, and you can choose another."},{"id":"tools","view":"workflow","focus":"ladder","label":"Attach to any tool","agent":false,"text":"Agents can attach to any tool. If a tool has an API, we connect to it directly. If it only has a login, a person does the last step, and we tell you which."},{"id":"memory","view":"memory","focus":"tiers","label":"Memory","agent":false,"text":"Your business gets its own private memory. Agents suggest what to remember, and a person approves it before it counts. It stays yours, and you can export it or erase it whenever you like."},{"id":"listen","view":"memory","focus":"listen-btn","label":"Listen only","agent":false,"text":"If you want to look at something else while I talk, press Listen only. I will keep going, and the screen stays yours."},{"id":"outro","view":"memory","focus":"talk-btn","label":"Try it","agent":false,"text":"That is the tour. Now you can talk to me. Press Talk to it, and ask anything about NewSites, out loud or by typing."}];
+  var STEPS = /*STEPS*/[{"id":"intro","label":"Welcome","text":"Welcome to NEW SITES. I'm the AI Guide. I'll take you around this website, then open the client portal with sample data, so you can see what a client sees. Scroll or click whenever you like, and I'll keep going.","at":"#top"},{"id":"team","label":"The employees","text":"These are the AI employees. Each one has a single job, and it asks you before it does anything you'd want to check.","at":"#team","click":"#pick button:nth-of-type(4)","then":["#pick",4200]},{"id":"build","label":"Your industry","text":"Every kind of business gets its own team. Pick your trade, or type what you do, and you'll see where time and money get lost, and who we'd start with.","at":"#build","click":"#kinds button:nth-of-type(3)","then":["#crew",4600]},{"id":"board","label":"The shared board","text":"Your people and your AI employees work on one board. Watch the cards go from to-do, to in progress, to review, to complete. Move one yourself, and the rest of the team keeps working.","at":"#workspace","then":["#macScreen",2600]},{"id":"how","label":"How it works","text":"A custom build starts with a call about your week. You approve a written plan, we test the team on your real work, and then we put them to work.","at":"#how","then":["#how ol",1800]},{"id":"phone","label":"Calls and texts","text":"Here you can see both ways to save a call. An AI employee answers it, or it texts the caller back when nobody could pick up.","at":"#phone","then":["#phoneStage",2400]},{"id":"calc","label":"Missed calls","text":"This shows what missed calls could be costing you. Move the sliders until they match your business.","at":"#calculator"},{"id":"price","label":"Plans and prices","text":"We price custom builds with you on a call. We walk you through what yours costs, then you get it in writing. The monthly plans are listed right below.","at":"#pricing","then":[".plans",5200]},{"id":"login","label":"Client login","text":"Now let's go inside. I'm clicking Client login. Clients get in with the private link we email them. You don't need one today, because I'll open the sample account."},{"id":"overview","label":"Portal overview","text":"This is the client portal, filled with sample data. The overview shows how the business is doing at a glance. Some features you'll see are still rolling out.","tab":"overview"},{"id":"agent","label":"Agent tasks","text":"This is where you watch your AI employees work. Every card shows the character who owns the job, and anything in review is waiting for your okay.","tab":"agent"},{"id":"crm","label":"CRM","text":"Calls, texts and forms become contacts in the CRM. Each one gets a score, so you know who to call first.","tab":"crm"},{"id":"demo","label":"An agent at work","text":"Open any agent and you can watch it do its job on made-up data. This is Missed Call Follow-Up. A call is missed, and the caller gets a text back."},{"id":"finance","label":"Finance","text":"Finance matches your revenue to where each lead came from, so you can see what is earning you money. These are example numbers.","tab":"finance"},{"id":"settings","label":"You are in charge","text":"And you stay in charge. In settings you decide what your AI employees may do without asking, and one master switch stops them all.","tab":"settings"},{"id":"outro","label":"Your turn","text":"That's the tour. When you're ready, tell us who we should build first, and we'll call you back within one business day. Or go back to the chat and ask me anything.","at":"#start"}];
   var VOICES = [
     { id: 'heart', name: 'Heart · American woman' },
     { id: 'bella', name: 'Bella · American woman' },
@@ -526,119 +449,43 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     { id: 'george-fx', name: 'George with robot effect' },
     { id: 'blend', name: 'Heart and Bella blend' }
   ];
-  var Q = 'Can the follow-up agent send an invoice?';
   var N = STEPS.length;
   var FOOT = document.getElementById('foot').textContent;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  var st = { i: 0, playing: false, voice: 'heart', mode: 'take', listen: false, view: 'overview', follow: 'voice', declined: null, ended: false, audioBad: false, pausedByTalk: false };
+  var st = { i: 0, playing: false, voice: 'heart', mode: 'take', listen: false, ended: false, audioBad: false, pausedByTalk: false };
   try {
     var sv = localStorage.getItem('ns.vt.voice'); if (VOICES.some(function (v) { return v.id === sv; })) st.voice = sv;
     var sm = localStorage.getItem('ns.vt.mode'); if (sm === 'ask' || sm === 'take') st.mode = sm;   /* automatic unless the visitor chose otherwise */
   } catch (e) {}
   var audio = new Audio(); audio.preload = 'auto';
-  var timers = { type: null, typeDelay: null, fallback: null };
+  var timers = { fallback: null };
   var keep = null;
-  var viewport = $('#viewport'), toast = $('#toast'), bar = $('#bar'), pill = $('#pill'), talk = $('#talk');
-
-  /* ================= portal preview ================= */
-  function setView(v) {
-    st.view = v;
-    $$('.view').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-view') === v); });
-    $$('.nav').forEach(function (b) { if (b.getAttribute('data-nav') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  }
-  function clearFocus() { $$('.is-focus').forEach(function (e) { e.classList.remove('is-focus'); }); }
-  function focusEl(name) {
-    clearFocus();
-    var el = document.querySelector('[data-focus="' + name + '"]');
-    if (!el || (el.closest('.view') && !el.closest('.view').classList.contains('on'))) return;
-    if (name === 'top') { viewport.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
-    el.classList.add('is-focus');
-    var dt = el.closest('details'); if (dt && !dt.open) dt.open = true;
-    if (viewport.contains(el)) {
-      var top = el.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - 24;
-      viewport.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }
-  /* The voice bar sticks to the bottom, so keep the portal window above it when the voice moves the screen. */
-  function ensureWindow() {
-    var w = $('.window'), r = w.getBoundingClientRect();
-    var avail = window.innerHeight - (bar.hidden ? 0 : bar.getBoundingClientRect().height + 16);
-    if (r.top >= 0 && r.bottom <= avail) return;
-    var y = window.scrollY + r.top - Math.max(8, (avail - r.height) / 2);
-    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
-  }
-  var booted = false;   /* the page never scrolls by itself when it first opens */
-  function show(step) {
-    if (booted) { bar.classList.add('live'); renderChip(); }
-    var changed = st.view !== step.view;
-    setView(step.view);
-    if (changed) viewport.scrollTop = 0;
-    focusEl(step.focus);
-    if (booted && step.focus !== 'talk-btn') ensureWindow();
-  }
-  function renderChip() {
-    var t = $('#chipText'), b = $('#chipBtn'), s = STEPS[st.i];
-    b.hidden = false;
-    if (st.listen) { t.textContent = 'Listening only. The screen is yours.'; b.textContent = 'Show me this'; }
-    else if (st.mode === 'ask') { t.textContent = 'Asks before it moves the screen'; b.hidden = true; }
-    else if (st.follow === 'voice' && !bar.classList.contains('live')) { t.textContent = 'The screen will follow the voice'; b.hidden = true; }
-    else if (st.follow === 'voice') { t.textContent = 'The voice is showing you this'; b.textContent = 'Take back'; }
-    else { t.textContent = 'You are driving. The voice is on: ' + s.label; b.textContent = 'Show me'; }
-  }
-  $('#chipBtn').addEventListener('click', function () {
-    if (!st.listen && st.mode === 'take' && st.follow === 'voice') { st.follow = 'user'; clearFocus(); renderChip(); }
-    else showMe();
-  });
-  function showMe() {
-    toast.hidden = true;
-    if (st.mode === 'take') st.follow = 'voice';
-    show(STEPS[st.i]);
-    renderChip();
-  }
-  function renderAnswer() {
-    var asking = STEPS[st.i].id === 'ask';
-    clearInterval(timers.type); clearTimeout(timers.typeDelay);
-    $('#answer').classList.toggle('pending', asking);
-    var q = $('#q');
-    if (!asking || reduce) { q.value = Q; return; }
-    q.value = '';
-    timers.typeDelay = setTimeout(function () {
-      var n = 0;
-      timers.type = setInterval(function () { n++; q.value = Q.slice(0, n); if (n >= Q.length) clearInterval(timers.type); }, 55);
-    }, 1900);
-  }
+  var bar = $('#bar'), pill = $('#pill'), talk = $('#talk');
 
   function renderSum() {
     var v = VOICES.filter(function (x) { return x.id === st.voice; })[0];
-    $('#setSum').innerHTML = 'Voice and screen options<span class="sumx"> &middot; <b>' + (v ? v.name.split(' \u00b7 ')[0] : '') + '</b> &middot; <b>' + (st.mode === 'take' ? 'screen follows automatically' : 'asks before moving the screen') + '</b></span>';
+    $('#setSum').innerHTML = 'Voice and screen options<span class="sumx"> &middot; <b>' + (v ? v.name.split(' \u00b7 ')[0] : '') + '</b> &middot; <b>' + (st.mode === 'take' ? 'shows you as it answers' : 'asks before showing you') + '</b></span>';
   }
   /* ================= tour stepping ================= */
+  /* The tour drives the real website in the full-screen view. "Listen only" leaves the screen alone. */
   function enter(i) {
     st.i = i;
-    toast.hidden = true;
-    var s = STEPS[i];
-    renderAnswer();
-    if (st.listen) { /* the screen is the visitor's */ }
-    else if (st.mode === 'take') { if (st.follow === 'voice') show(s); }
-    else {
-      if (st.view === s.view) focusEl(s.focus);
-      else if (st.declined !== s.view) askToMove(s);
-    }
-    renderBar(); renderChip();
+    renderBar();
+    if (touring()) scene(STEPS[i]);
   }
-  function askToMove(s) {
-    $('#toastText').textContent = s.agent
-      ? 'The voice is talking about: ' + s.label + '. Want to see it?'
-      : 'The voice moved to: ' + s.label + '. Want to see it?';
-    toast.hidden = false;
+  function startTour(from) {
+    stopTalk(true);
+    st.pausedByTalk = false; $('#resumeTour').hidden = true;
+    st.listen = false; bar.hidden = false; pill.hidden = true; $('#listen').setAttribute('aria-pressed', 'false');
+    st.ended = false; st.playing = true;
+    openTour();
+    if (typeof from === 'number') { enter(from); startAudio(); }
+    else { scene(STEPS[st.i]); resumeAudio(); }
+    renderBar();
   }
-  $('#tYes').addEventListener('click', showMe);
-  $('#tNo').addEventListener('click', function () { toast.hidden = true; st.declined = STEPS[st.i].view; });
-  $('#tAlways').addEventListener('click', function () { setMode('take'); showMe(); });
-
   function renderBar() {
     var s = STEPS[st.i];
     $('#nowN').textContent = 'Step ' + (st.i + 1) + ' of ' + N;
@@ -651,12 +498,17 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     $('#playIcon').innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
     $('#pPlay').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>') + '</svg>';
     $('#pPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    $('#ttKicker').textContent = s.label + ' \u00b7 ' + (st.i + 1) + ' of ' + N;
+    $('#ttText').textContent = s.text;
+    $('#ttBar').style.width = Math.round((st.i + 1) / N * 100) + '%';
+    $('#ttPlay').textContent = playing ? 'Pause' : st.ended ? 'Play again' : st.i || audio.currentTime ? 'Resume' : 'Play';
+    $('#ttPrev').disabled = !st.i; $('#ttNext').disabled = st.i === N - 1;
     $('#heroPlay').lastChild.textContent = playing ? 'Pause the tour' : (st.ended ? 'Play the tour again' : (st.i > 0 ? 'Resume the tour' : 'Start the tour'));
   }
 
   /* ---------- tour audio (recorded clips) ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function clip(i) { return 'voice-tour/audio/' + st.voice + '/' + pad(i + 1) + '.mp3'; }
+  function clip(i) { return 'voice-tour/site/' + st.voice + '/' + pad(i + 1) + '.mp3'; }
   function clearTimers() { clearTimeout(timers.fallback); }
   function wordsFor(s) { return s.text.split(/\s+/).length; }
   var playTok = 0;
@@ -691,59 +543,53 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     enter(i);
     if (st.playing) startAudio(); else { audio.pause(); }
   }
+  function resumeAudio() {
+    if (audio.src && audio.src.indexOf(clip(st.i)) > -1 && audio.currentTime > 0 && !audio.ended) audio.play().catch(function (err) { if (err && err.name === 'AbortError') return; if (err && err.name === 'NotAllowedError') { st.playing = false; renderBar(); } else fallback(); });
+    else startAudio();
+  }
   function togglePlay() {
     if (st.playing) { st.playing = false; audio.pause(); clearTimers(); renderBar(); return; }
+    if (!st.listen) return startTour(st.ended ? 0 : null);
     stopTalk(true);
     st.pausedByTalk = false; $('#resumeTour').hidden = true;
     st.playing = true;
-    if (!st.listen && st.mode === 'take' && st.follow === 'voice') ensureWindow();
-    if (st.ended) { st.ended = false; enter(0); startAudio(); renderBar(); return; }
-    if (audio.src && audio.src.indexOf(clip(st.i)) > -1 && audio.currentTime > 0 && !audio.ended) { audio.play().catch(function (err) { if (err && err.name === 'AbortError') return; if (err && err.name === 'NotAllowedError') { st.playing = false; renderBar(); } else fallback(); }); renderBar(); }
-    else { startAudio(); renderBar(); }
+    if (st.ended) { st.ended = false; enter(0); startAudio(); } else resumeAudio();
+    renderBar();
   }
   /* the tour has ended: offer the live conversation right away */
   function tourFinished() {
-    $('#talkSub').textContent = 'That was the tour. Now it is your turn: ask anything about NewSites. Press the microphone and speak, or type.';
-    revealTalk(false);
+    $('#talkSub').textContent = 'That was the tour. Now it is your turn: ask anything about NEW SITES. Press the microphone and speak, or type.';
+    if (!touring()) revealTalk(false);          /* on the website view it stays on the last stop, with the buttons under it */
   }
 
   /* ---------- tour controls ---------- */
   function setMode(m) {
-    st.mode = m; st.follow = 'voice'; st.declined = null; toast.hidden = true;
+    st.mode = m;
     $('#mTake').setAttribute('aria-pressed', m === 'take'); $('#mAsk').setAttribute('aria-pressed', m === 'ask');
     try { localStorage.setItem('ns.vt.mode', m); } catch (e) {}
-    renderChip(); renderSum();
+    renderSum();
   }
   function setListen(on) {
-    st.listen = on; bar.hidden = on; pill.hidden = !on; toast.hidden = true;
+    if (!on && st.playing) togglePlay();
+    st.listen = on; bar.hidden = on; pill.hidden = !on;
     $('#listen').setAttribute('aria-pressed', on);
-    if (on) { clearFocus(); $('#pPlay').focus(); }
-    else { if (st.mode === 'take' && st.follow === 'voice') show(STEPS[st.i]); $('#listen').focus(); }
-    renderChip(); renderBar();
+    if (on) { $('#pPlay').focus(); if (!st.playing) togglePlay(); } else $('#listen').focus();
+    renderBar();
   }
   $('#play').addEventListener('click', togglePlay);
   $('#heroPlay').addEventListener('click', togglePlay);
   $('#pPlay').addEventListener('click', togglePlay);
   $('#prev').addEventListener('click', function () { go(st.i - 1); });
   $('#next').addEventListener('click', function () { go(st.i + 1); });
-  $('#mTake').addEventListener('click', function () { setMode('take'); showMe(); });
+  $('#mTake').addEventListener('click', function () { setMode('take'); });
   $('#mAsk').addEventListener('click', function () { setMode('ask'); });
   $('#listen').addEventListener('click', function () { setListen(!st.listen); });
   $('#pFull').addEventListener('click', function () { setListen(false); });
-  $('#pShow').addEventListener('click', function () { toast.hidden = true; st.follow = 'voice'; show(STEPS[st.i]); });
+  $('#pShow').addEventListener('click', function () { startTour(st.ended ? 0 : null); });
   $('#pTalk').addEventListener('click', function () { setListen(false); revealTalk(true); });
   $('#talkBtn').addEventListener('click', function () { revealTalk(true); });
   $('#heroTalk').addEventListener('click', function () { revealTalk(true); });
-  $('#resumeTour').addEventListener('click', function () { stopTalk(true); togglePlay(); });
-  $$('.nav').forEach(function (b) {
-    b.addEventListener('click', function () { setView(b.getAttribute('data-nav')); clearFocus(); viewport.scrollTop = 0; toast.hidden = true; if (st.mode === 'take' && !st.listen) st.follow = 'user'; renderChip(); });
-  });
-  $$('[data-go]').forEach(function (b) {
-    b.addEventListener('click', function () { setView(b.getAttribute('data-go')); clearFocus(); viewport.scrollTop = 0; if (st.mode === 'take' && !st.listen) st.follow = 'user'; renderChip(); });
-  });
-  $$('.opt').forEach(function (o) {
-    o.addEventListener('click', function () { $$('.opt').forEach(function (x) { x.setAttribute('aria-checked', x === o ? 'true' : 'false'); }); });
-  });
+  $('#resumeTour').addEventListener('click', function () { startTour(st.ended ? 0 : null); });
   var sel = $('#voice');
   VOICES.forEach(function (v) { var o = document.createElement('option'); o.value = v.id; o.textContent = v.name; sel.appendChild(o); });
   sel.value = st.voice;
@@ -775,8 +621,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   }
   var OFF_MSG = {
     budget: 'Today’s free live conversations are used up, and they reset tomorrow. The tour still works, and you can press Plan my build and we’ll call you back.',
-    unreachable: 'I can’t reach the voice server right now. The tour above still works, and you can press Plan my build and we’ll call you back.',
-    soon: 'Live conversation is switching on soon. The tour above works now, and you can press Plan my build and we’ll call you back.'
+    unreachable: 'I can’t reach the voice server right now. The tour still works, and you can press Plan my build and we’ll call you back.',
+    soon: 'Live conversation is switching on soon. The tour works now, and you can press Plan my build and we’ll call you back.'
   };
   function renderTalk() {
     var off = tk.ok !== true;
@@ -874,6 +720,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var ctrl = new AbortController(); tk.ctrl = ctrl;
     var turn = ++tk.sent;
     var payload = { message: text, voice: st.voice };
+    if (/pric|cost|how much|start(s|ing)? at|ballpark|budget|expensive|afford|quote|fee\b|\$|dollar|thousand|\b\d+ ?k\b/i.test(text) && text.length < 260) payload.message += ' (Pricing page note: custom builds have no published starting price. If this is about custom build cost, say we get on a call and walk you through the price, and give no figure.)';
     /* what is on sale right now, said first so every answer agrees with the pricing section. Remove when the plans reopen. */
     payload.history = [
       { role: 'user', text: 'Hi. I am reading the pricing section on your website right now. Growth and Starter are not open yet, they open once your phone and text line is live, and there is a free early list to join until then. Custom builds show no dollar figure: you get on a call and walk me through the price. The page is right, so go by it over any figure in your notes, and don\'t mention your notes. How much does a custom build cost?' },
@@ -1174,6 +1021,40 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   var tkEl = $('#takeover'), tkFrame = $('#tkFrame'), tkCursor = $('#tkCursor');
   var tkTimers = [], tkRun = 0, tkAt = null, tkPos = { x: 40, y: 40 };
   var tkPage = 'index.html';
+  function touring() { return !tkEl.hidden && tkEl.classList.contains('touring'); }
+  function openTour() {
+    var fresh = tkEl.hidden;
+    stopRun(); guide(null);
+    tkEl.classList.add('touring'); $('#tkTour').hidden = false;
+    $('#tkTitle').textContent = 'Guided tour of the NEW SITES website and client portal'; $('#tkSay').textContent = '';
+    tkEl.hidden = false; document.body.style.overflow = 'hidden';
+    if (fresh) { place(tkFrame.clientWidth * .7, tkFrame.clientHeight * .7); $('#ttPlay').focus(); }
+  }
+  function endTourView() { tkEl.classList.remove('touring'); $('#tkTour').hidden = true; }
+  /* one stop: get to the right page, glide there, and click what the voice is talking about */
+  function scene(s) {
+    stopRun(); var run = tkRun, inPortal = !s.at && s.id !== 'login';
+    function on(page, then) { loadPage(page); whenSite(run, function (d) { handOver(d); after(run, 250, then); }); }
+    if (s.id === 'login') {
+      var sample = function () { on('portal.html', function () {
+        var lg = frameDoc().querySelector('[data-panel="login"]');
+        if (lg && lg.hidden) tkFrame.contentWindow.NewSitesPortal.signOut();        /* came back a step: show the login again */
+        after(run, 1500, function () { intoSample(run, function () {}); });
+      }); };
+      if (tkPage === 'portal.html' && frameDoc()) return sample();
+      return on('index.html', function () { point('.acts a[href="portal.html"]', run, sample, true); });
+    }
+    if (!inPortal) return on('index.html', function () {
+      travel(s.at, run, function () {
+        if (s.click) after(run, 1400, function () { point(s.click, run); });
+        if (s.then) after(run, s.then[1] - 1200, function () { travel(s.then[0], run, function () {}); });        /* then down to the thing itself, so it fills the screen */
+      });
+    });
+    on('portal.html', function () { intoSample(run, function () {
+      if (s.id === 'demo') return playAgent(1, run, function () {});
+      point(tab(s.tab), run, function () { var b = frameDoc().getElementById('wsScroll'); if (b) b.scrollTop = 0; frameDoc().defaultView.scrollTo(0, 0); });
+    }); });
+  }
   function frameDoc() { try { var d = tkFrame.contentDocument; return d && d.readyState === 'complete' && d.location.pathname.split('/').pop() === tkPage && (tkPage !== 'portal.html' || /demo=1/.test(d.location.search)) && d.querySelector({ 'index.html': '#pricing', 'portal.html': '#portalNav', 'agents.html': '#app > *' }[tkPage]) ? d : null; } catch (e) { return null; } }
   function loadPage(page) {
     tkPage = page;
@@ -1222,12 +1103,14 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   function stopRun() { tkRun++; tkTimers.forEach(clearTimeout); tkTimers = []; tkAt = null; delete tkEl.dataset.stop; }
   function closeTakeover() {
     if (tkEl.hidden) return;
-    stopRun(); guide(null); tkEl.hidden = true; document.body.style.overflow = '';
+    if (touring()) pauseTourForTalk();
+    stopRun(); guide(null); endTourView(); tkEl.hidden = true; document.body.style.overflow = '';
     if (!coarse && !elIn.disabled) elIn.focus();
   }
   function openTakeover(demo, words) {
+    if (demo === TOUR) return startTour(0);
     var fresh = tkEl.hidden;
-    stopRun(); var run = tkRun;
+    stopRun(); endTourView(); var run = tkRun;
     pauseTourForTalk();                             /* one voice at a time */
     $('#tkTitle').textContent = demo.title;
     $('#tkSay').textContent = tk.cur && tk.cur.spoken ? tk.cur.spoken : '';
@@ -1401,7 +1284,11 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   /* "Client Login" tapped on the site inside this view opens the guided demo */
   function catchLogin(e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a && /(portal|signin)\.html/.test(a.getAttribute('href'))) { e.preventDefault(); openTakeover(PORTAL, ''); }
+    if (!a) return;
+    if (/voice-tour\.html/.test(a.getAttribute('href'))) { e.preventDefault(); leaveTakeover(); return; }        /* already here: never a guide inside the guide */
+    if (!/(portal|signin)\.html/.test(a.getAttribute('href'))) return;
+    e.preventDefault();
+    if (touring()) { if (e.isTrusted) go(STEPS.map(function (s) { return s.id; }).indexOf('overview')); } else openTakeover(PORTAL, '');
   }
   /* it is the normal website: the moment the visitor scrolls or taps it, the guide lets go */
   function letGo() { stopRun(); $('#tkNext').disabled = false; if (!$('#tkPause').hidden) $('#tkPause').textContent = 'Resume'; tkCursor.style.transform = 'translate(-60px,-60px)'; }
@@ -1418,7 +1305,11 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   }
   $('#tkMic').addEventListener('click', function () { elMic.click(); micState(); });
   new MutationObserver(micState).observe(elMic, { attributes: true });
-  $('#tkStart').addEventListener('click', function () { openTakeover(TOUR, ''); });
+  $('#ttPlay').addEventListener('click', togglePlay);
+  $('#ttPrev').addEventListener('click', function () { go(st.i - 1); });
+  $('#ttNext').addEventListener('click', function () { go(st.i + 1); });
+  $('#ttEnd').addEventListener('click', leaveTakeover);
+  $('#ttAsk').addEventListener('click', function () { leaveTakeover(); revealTalk(true); });
   /* "Show me automatically" takes the screen; "Ask me first" offers a button; "Listen only" leaves the screen alone. */
   function takeOver(text) {
     var t = text.toLowerCase().trim(), inside = !tkEl.hidden && tkPage === 'portal.html';
@@ -1430,6 +1321,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     }
     var demo = matchDemo(text, inside);
     if (!demo || st.listen) return;                  /* small talk leaves an open view where it is */
+    if (demo === TOUR) { startTour(0); return true; }
     if (st.mode === 'take') { openTakeover(demo, text); return; }
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mini tk-offer'; b.textContent = 'Show me: ' + demo.title;
     b.addEventListener('click', function () { openTakeover(demo, text); });
@@ -1443,10 +1335,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   /* the options start folded on laptops and phones so the controls do not cover the portal; tall desktop screens show them */
   $('#settings').open = !!(window.matchMedia && matchMedia('(min-width: 761px) and (min-height: 900px)').matches);
   renderSum();
-  setView('overview');
   enter(0);
-  focusEl('top');
-  booted = true;
+  if (location.hash === '#tour') startTour(0);        /* the homepage button starts it straight away */
   renderTalk();
   checkHealth(true);
   window.__vt = { match: function (t, inside) { return matchDemo(t, inside); }, hear: function (t) { takeOver(t); }, st: st, tk: tk, go: go, STEPS: STEPS, audio: audio, ai: ai, send: sendMessage, check: checkHealth };
