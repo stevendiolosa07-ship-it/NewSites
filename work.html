@@ -341,7 +341,7 @@ function draw(force){
 }
 function load(force){
   clearTimeout(timer);
-  return api("GET", "/state").then(function(r){ S = r; draw(force); }, function(e){ if(e.status === 401){ S = null; $("h").textContent = "Open this from your portal"; $("off").hidden = false; $("off").textContent = "This page needs your private link. Open it from your client portal, or ask the account owner for yours."; $("ask").hidden = $("tabs").hidden = $("main").hidden = true; return "stop"; } if(!S) $("h").textContent = "Can’t reach the server"; toast(e.message); }).then(function(x){
+  return api("GET", "/state").then(function(r){ S = r; draw(force); }, function(e){ if(e.status === 401){ S = null; $("h").textContent = "Open this from your portal"; $("off").hidden = false; $("off").textContent = "This page needs your private link. Open it from your client portal, or ask the account owner for yours."; $("ask").hidden = $("tabs").hidden = $("main").hidden = true; return "stop"; } if(!S && (e.status === 404 || e.status === 503)){ $("h").textContent = "Almost ready"; $("off").hidden = false; $("off").textContent = "Pipelines are being switched on for your account. Your client portal works as usual in the meantime."; return "stop"; } if(!S) $("h").textContent = "Can’t reach the server"; toast(e.message); }).then(function(x){
     if(x === "stop") return; var live = S && S.jobs.some(function(j){ return j.status === "running" || j.status === "planning"; }); timer = setTimeout(load, document.hidden ? 60000 : DEMO ? 700 : live ? 2500 : 20000);
   });
 }
