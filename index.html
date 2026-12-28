@@ -436,6 +436,98 @@ html .ws-auto,html .ws-item.active{background:var(--glass);box-shadow:inset 0 1p
 </div></section>
 
 <style>
+.apps{background:var(--gold);color:var(--ink)}
+.apps .grp{display:grid;grid-template-columns:92px minmax(0,1fr);gap:9px 18px;align-items:start;margin-top:26px}.apps .grp>b{padding-top:12px;font-size:18px}
+.apps .chips{display:flex;flex-wrap:wrap;gap:9px}
+.apps .chips button{min-height:50px;padding:10px 20px;border:0;border-radius:999px;font-size:17px;font-weight:600;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2) 48%,rgba(255,255,255,.36));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.4),0 6px 16px rgba(90,64,4,.2)}
+.apps .chips button[aria-pressed=true]{color:var(--gold-bright);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 46%),var(--ink)}
+.apps .try{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,60px);align-items:center;margin-top:30px}
+.apps .paper{background:#FFFDF6;border-radius:26px;padding:clamp(20px,2.4vw,32px);box-shadow:0 18px 40px rgba(90,64,4,.26);min-height:430px;display:flex;flex-direction:column}
+.apps .paper h3{font-size:clamp(22px,1.9vw,27px)}.apps .paper dl{margin:14px 0 20px}
+.apps .paper dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid rgba(12,10,6,.14);line-height:1.42;font-size:17px}
+.apps .paper dt{font-weight:700}.apps .paper dd{white-space:pre-line;overflow-wrap:anywhere}
+.apps .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto}.apps .act p{flex:1 1 180px;font-weight:600;font-size:16px;line-height:1.35}
+.apps .by img{display:block;width:min(100%,400px);height:clamp(190px,21vw,280px);object-fit:contain;object-position:0 100%;filter:drop-shadow(0 18px 16px rgba(70,48,0,.35))}
+.apps .by h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em;margin-top:18px}.apps .by p{font-size:19px;line-height:1.42;margin-top:10px;max-width:30em}
+.ways{background:var(--ink);color:var(--cream)}.ways h2{font-size:clamp(30px,4vw,56px)}
+.ways .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(26px,3.4vw,46px);border-radius:30px;overflow:hidden;background:radial-gradient(70% 90% at 50% 0,#4a3a12,#17120a 78%)}
+.ways article{padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column}.ways article+article{box-shadow:inset 1px 0 0 rgba(255,255,255,.18)}
+.ways h3{font-size:clamp(23px,2vw,29px)}.ways .who{color:var(--gold-bright);font-weight:600;margin-top:10px;line-height:1.42}
+.ways ol{margin:16px 0 0 1.25em;font-size:17px;line-height:1.45}.ways li{padding:5px 0 5px 4px}.ways li::marker{color:var(--gold-bright);font-weight:700}
+.ways .why{color:var(--soft);font-size:16px;line-height:1.45;margin-top:auto;padding-top:18px}
+.ways .end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:28px}.ways .end p{font-size:19px;max-width:600px}.ways .fine{color:var(--soft);margin-top:24px}
+@media(max-width:900px){.apps .try,.ways .three{grid-template-columns:minmax(0,1fr)}.ways article+article{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}.apps .by{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;align-items:center;order:-1}.apps .by img{height:110px;grid-row:1/3}.apps .by h3{margin:0;align-self:end}.apps .by p{margin:0;align-self:start}.apps .paper{min-height:0}}
+@media(max-width:560px){.apps .grp{grid-template-columns:minmax(0,1fr)}.apps .grp>b{padding:0}.apps .chips button{padding:10px 16px;font-size:16px}.apps .paper dl div{grid-template-columns:minmax(0,1fr);gap:2px}.apps .by{grid-template-columns:84px minmax(0,1fr)}.apps .by img{height:80px}.apps .by h3{font-size:23px}.apps .by p{font-size:17px}.apps .act .btn{width:100%}}
+</style>
+<section class="sec apps" id="apps"><div class="wrap">
+<h2>It writes the post. You say yes.</h2>
+<p class="lead">Show the AI a finished job or something you’re selling. It writes the posting to suit the app and sends it to you first. Pick an app to see one.</p>
+<div class="grp"><b id="apA">Social</b><div class="chips" id="apSoc" role="group" aria-labelledby="apA"></div><b id="apB">Selling</b><div class="chips" id="apSell" role="group" aria-labelledby="apB"></div></div>
+<div class="try"><div class="paper"><h3 id="apT"></h3><dl id="apF"></dl><div class="act"><button type="button" class="btn dark" id="apGo"></button><p id="apSay" role="status"></p></div></div>
+<div class="by"><img src="brand/social.webp" alt="" width="528" height="362" loading="lazy"><h3 id="apH"></h3><p id="apP"></p></div></div>
+</div></section>
+<section class="sec ways" id="ways"><div class="wrap">
+<h2>How it works on each app</h2>
+<div class="three">
+<article><h3>Link it, approve, done</h3><p class="who">Facebook, Instagram, LinkedIn, TikTok, X and Discord</p>
+<ol><li>You link the account once, on the app’s own sign-in page.</li><li>The AI writes the post and sends it to you.</li><li>You approve it and it goes up.</li></ol>
+<p class="why">Instagram needs a Business or Creator account. Instagram and TikTok posts always need a photo or video from you. On Discord, you add a bot to your server.</p></article>
+<article><h3>Link it, then paste</h3><p class="who">eBay</p>
+<ol><li>You link your eBay account on eBay’s own sign-in page.</li><li>The AI reads your listings, so it knows what you sell and what needs work.</li><li>It sends you the finished listing and you paste it in.</li></ol>
+<p class="why">You press the button on eBay yourself, so nothing is listed without you.</p></article>
+<article><h3>Send photos, then paste</h3><p class="who">OfferUp, Facebook Marketplace, Depop, Etsy, Amazon, Poshmark, Mercari, Grailed, TikTok Shop and Reddit</p>
+<ol><li>You send photos and a few words about the item.</li><li>The AI sends back the finished posting.</li><li>You paste it into the app, the same way you’d post it yourself.</li></ol>
+<p class="why">Some of these apps ban outside software and others have to approve it first. So there’s nothing to link, and we never ask for your password.</p></article>
+</div>
+<div class="end"><a class="btn gold" href="#start">Plan my custom build</a><p>We set this up with you as part of a custom build. Tell us which apps you use.</p></div>
+<p class="fine">App names belong to their owners. NEW SITES is independent and isn’t endorsed by them.</p>
+</div></section>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, now, WAY = {
+    link: ["You approve, it goes up", "Link the account once. Every post still waits for your yes.", "Approve this post", "Approved. On a linked account, it would go up now."],
+    read: ["It reads your shop, you paste", "Link your account so the AI can read your listings. It sends you the finished one to paste in.", "Copy this listing", "Copied. Next you’d paste it into "],
+    send: ["Send photos, get it back ready", "There’s nothing to link. Copy the finished posting and paste it in, as if you wrote it.", "Copy this posting", "Copied. Next you’d paste it into "]
+  }, JACKET = "Waxed canvas work jacket, men’s large", APPS = [
+    ["Facebook", "link", [["Post", "This deck was soft underfoot on Monday. By Friday it had new joists, new boards and a wider stair, and the family ate dinner out there.\n\nWondering about yours? Send us a photo and we’ll tell you what we’d do."], ["Photos", "Before, during and after"]]],
+    ["Instagram", "link", [["Caption", "Monday: soft boards. Friday: dinner on the new deck.\n\nSwipe for the before.\n\n#deckbuilder #beforeandafter"], ["Photos", "Finished deck first, then the before"]]],
+    ["LinkedIn", "link", [["Post", "A client asked us to replace a few deck boards last week. We lifted three and found the joists had gone.\n\nWe stopped, sent photos and a new price, and waited for a yes before touching anything else. It cost us half a day and nobody was surprised by the bill."], ["Photo", "The joists we found"]]],
+    ["TikTok", "link", [["Caption", "We lifted three boards and found this #deckrepair #carpentry"], ["Video", "Your 20-second clip of the boards coming up"], ["On screen", "Would you have kept going?"]]],
+    ["X", "link", [["Post", "Lifted three deck boards today and found joists you could push a thumb through. If your deck bounces, look underneath before you buy new boards."]]],
+    ["Discord", "link", [["Channel", "#open-slots"], ["Message", "We’ve had a job move, so Thursday afternoon is open. First reply gets it."]]],
+    ["Reddit", "send", [["Community", "One you already take part in"], ["Title", "Deck felt bouncy, so we lifted three boards. Here’s what was under them"], ["Text", "The boards looked fine from above. The joists had been wet for years because the flashing was missing. Happy to answer questions about checking your own."]]],
+    ["eBay", "read", [["Title", JACKET + ", brown, blanket lined"], ["Price", "$48 or best offer"], ["Condition", "Used. Small mark on the left cuff, shown in photo 4."], ["Details", "Pit to pit 23 in, length 28 in. Zip and all snaps work. Posted within one business day."]]],
+    ["OfferUp", "send", [["Title", "Cordless drill with two batteries"], ["Price", "$60"], ["Condition", "Used, works"], ["Details", "Both batteries hold a charge. Comes with the charger and case. You’re welcome to try it before you pay."]]],
+    ["Facebook Marketplace", "send", [["Title", "Cordless drill, two batteries, case"], ["Price", "$60"], ["Condition", "Used, good"], ["Details", "Selling because we upgraded the crew. Charger and case included. Pickup only, evenings after 5."]]],
+    ["Amazon", "send", [["Title", "Cedar planter box, 24 in, untreated, drainage holes"], ["Price", "$39"], ["Key points", "Untreated cedar\nDrainage holes already drilled\nArrives assembled"]]],
+    ["Etsy", "send", [["Title", "Handmade cedar planter box, 24 inch"], ["Price", "$39"], ["Details", "Cut and joined by hand in our shop. The cedar is untreated, so it’s fine for herbs, and it will silver outdoors over time."], ["Tags", "planter, cedar, herb garden"]]],
+    ["Depop", "send", [["Text", JACKET + ". Blanket lined, worn in properly, small mark on the left cuff.\n\nPit to pit 23 in, length 28 in.\n\n#workwear #canvasjacket #vintage"], ["Price", "$48"], ["Size", "Men’s L"]]],
+    ["Poshmark", "send", [["Title", JACKET], ["Price", "$52"], ["Details", "Blanket lined with four pockets. Small mark on the left cuff, shown in photo 4. Offers welcome."]]],
+    ["Mercari", "send", [["Title", JACKET], ["Price", "$48"], ["Condition", "Good"], ["Details", "Blanket lined. Zip and snaps all work. Small mark on the left cuff."]]],
+    ["Grailed", "send", [["Title", "Waxed canvas work jacket"], ["Price", "$55"], ["Size", "Large. Pit to pit 23 in, length 28 in."], ["Details", "Heavy waxed canvas with a blanket lining. Honest wear at the cuffs, one mark on the left."]]],
+    ["TikTok Shop", "send", [["Title", "Cedar planter box, 24 inch"], ["Price", "$39"], ["Details", "Untreated cedar with drainage holes. Arrives assembled, ready for soil."], ["Video", "Your clip of one being filled and planted"]]]
+  ];
+  function add(p, tag, t){ var e = document.createElement(tag); e.textContent = t; p.appendChild(e); return e; }
+  function show(a){
+    var w = WAY[a[1]], f = $("apF"); now = a;
+    $("apT").textContent = "Sample for " + a[0]; f.textContent = "";
+    a[2].forEach(function(r){ var d = f.appendChild(document.createElement("div")); add(d, "dt", r[0]); add(d, "dd", r[1]); });
+    $("apH").textContent = w[0]; $("apP").textContent = w[1]; $("apGo").textContent = w[2]; $("apSay").textContent = "";
+    document.querySelectorAll("#apps .chips button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.textContent === a[0])); });
+  }
+  APPS.forEach(function(a, i){ add($(i < 7 ? "apSoc" : "apSell"), "button", a[0]).type = "button"; });
+  document.querySelectorAll("#apps .chips button").forEach(function(b, i){ b.addEventListener("click", function(){ show(APPS[i]); }); });
+  $("apGo").addEventListener("click", function(){
+    var a = now, w = WAY[a[1]], say = function(t){ if(now === a) $("apSay").textContent = t; };
+    if(a[1] === "link") return say(w[3]);
+    var no = function(){ say("Your browser blocked copying. Select the words and copy them."); }, t = a[2].map(function(r){ return r[0] + ": " + r[1]; }).join("\n\n");
+    try { navigator.clipboard.writeText(t).then(function(){ say(w[3] + a[0] + "."); }, no); } catch(e){ no(); }
+  });
+  show(APPS[0]);
+})();
+</script>
+
+<style>
 .phone{background:radial-gradient(40% 56% at 76% 50%,rgba(212,175,55,.22),transparent 70%),var(--ink)}
 .tour{background:var(--gold);color:var(--ink);overflow:clip}.tour .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}.tour .t{padding:clamp(48px,6vw,92px) 0}.tour .pics{display:flex;align-items:flex-end;justify-content:center;gap:0;height:100%}.tour .pics img{width:36%;margin:0 -3%;object-fit:contain;object-position:50% 100%}.tour .pics img:nth-child(2){width:44%;z-index:1}@media(max-width:820px){.tour .wrap{grid-template-columns:minmax(0,1fr);gap:0}.tour .t{padding-bottom:26px}.tour .pics{max-width:460px;margin:auto}}
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px);align-items:center}
