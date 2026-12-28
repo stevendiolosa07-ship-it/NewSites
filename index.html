@@ -51,28 +51,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 </header>
 
 <style>
-.hero{position:relative;overflow:clip;height:clamp(600px,calc(100vh - 64px),900px);background:radial-gradient(46% 64% at 78% 60%,rgba(212,175,55,.26),transparent 72%),radial-gradient(40% 40% at 44% 100%,rgba(212,175,55,.16),transparent 70%),var(--ink)}
-.hero .sc{position:absolute;right:max(-1.5vw,-28px);bottom:0;width:min(67.5vw,calc((100vh - 64px)*1.72),1480px);min-width:620px;aspect-ratio:2110/1160}
-.hero .scene{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 82%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 82%,rgba(0,0,0,.25))}
-.hero .say{position:relative;z-index:2;padding:clamp(30px,4.4vw,76px) max(5.4vw,18px) 0;pointer-events:none}.hero .say>*{pointer-events:auto}
-.hero h1{font-size:clamp(44px,min(5.7vw,10.4vh),104px);line-height:.94;letter-spacing:-.05em;max-width:7.6em;text-wrap:initial}
-.hero .lead{font-size:clamp(18px,1.36vw,25px);max-width:min(29vw,520px);color:var(--soft)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2vw,30px)}.hero .cta{max-width:min(31vw,460px)}
-.note{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;width:25%;max-width:290px;padding:13px 18px 14px;border-radius:20px;font-size:16px;line-height:1.35;text-shadow:0 1px 2px rgba(40,26,0,.55)}
+.hero{position:relative;overflow:clip;height:clamp(760px,calc(100vh - 64px),940px);background:radial-gradient(60% 70% at 78% 62%,rgba(212,175,55,.3),transparent 70%),radial-gradient(50% 50% at 30% 96%,rgba(212,175,55,.2),transparent 70%),var(--ink)}
+.hero .sc{position:absolute;left:50%;bottom:-3vw;translate:-50% 0;width:max(100%,1000px);aspect-ratio:2200/1150}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 74%,rgba(0,0,0,.1) 95%);mask-image:linear-gradient(#000 74%,rgba(0,0,0,.1) 95%)}
+.hero .say{position:relative;z-index:2;padding:clamp(28px,4.6vw,70px) max(5.4vw,18px) 0}
+.hero h1{font-size:clamp(44px,6.5vw,104px);line-height:.93;letter-spacing:-.05em;max-width:9.6em}
+.hero .lead{max-width:min(31vw,460px);color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2vw,30px)}
+.note{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;width:min(22vw,290px);padding:13px 18px 14px;border-radius:20px;font-size:16px;line-height:1.35;text-shadow:0 1px 2px rgba(40,26,0,.55)}
 .note b{font-size:16px;color:#fff}.note span{transition:opacity .35s ease}.note.swap span{opacity:0}
-.note.n1{left:5%;top:83%}.note.n2{left:36.8%;top:66%}.note.n3{left:68.6%;top:46%}
-.hero .fine{position:absolute;z-index:3;right:190px;bottom:12px;color:#fff;text-shadow:0 1px 3px rgba(40,26,0,.8)}
-.hero .note{-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%);background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 46%,rgba(255,255,255,.12)),rgba(38,26,2,.42)}
+.note.n1{left:8.6%;top:80%}.note.n2{left:38.4%;top:66%}.note.n3{left:68%;top:51%}
+.hero .fine{position:absolute;z-index:3;right:max(3vw,16px);bottom:12px;color:#fff;text-shadow:0 1px 3px rgba(40,26,0,.8)}
+.hero .note{-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%);background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 46%,rgba(255,255,255,.12)),rgba(38,26,2,.34)}
 .hero .m{display:none}
-@media(max-width:1500px){.note{font-size:14px;padding:10px 14px}.note b{font-size:14px}}@media(max-width:1240px){.note.n1{display:none}.note{width:27%}}
-@media(max-width:900px){.hero h1{font-size:clamp(44px,11vw,84px)}.hero .lead,.hero .cta{max-width:520px}.hero{height:auto;background:radial-gradient(90% 46% at 60% 74%,rgba(212,175,55,.26),transparent 70%),var(--ink)}.hero .sc{position:relative;right:auto;min-width:0;width:min(100%,640px);margin:14px auto 0;aspect-ratio:1000/1060}.hero .d{display:none}.hero .m{display:block}.note.n3{display:none}.note.n2{left:30%;top:64%;width:auto;max-width:min(66vw,270px);font-size:16px;padding:12px 16px}.note b{font-size:16px}.hero .fine{left:18px;right:auto}}
+@media(max-width:1240px){.note{font-size:14px;padding:10px 14px}.note b{font-size:14px}.note.n1{display:none}}
+@media(max-width:900px){.hero .lead{max-width:520px}.hero{height:auto;background:radial-gradient(90% 46% at 60% 74%,rgba(212,175,55,.32),transparent 70%),var(--ink)}.hero .sc{position:relative;left:auto;bottom:auto;translate:none;width:min(100%,640px);margin:14px auto 0;aspect-ratio:845/861}.hero .d{display:none}.hero .m{display:block}.note.n3{display:none}.note.n2{left:30%;top:60%;width:auto;max-width:min(66vw,270px);font-size:16px;padding:12px 16px}.note b{font-size:16px}.hero .fine{left:18px;right:auto}}
 </style>
 <section class="hero" id="top">
 <div class="say"><h1>AI employees built for your business</h1>
 <p class="lead">Tell us what eats your week. We build a team of AI employees to do that work in the tools you already use.</p>
 <div class="cta"><a class="btn gold" href="#start">Plan my custom build</a><a class="btn glass" href="#team">Meet the team</a></div></div>
-<div class="sc"><img class="scene d" alt="Nine 3D characters, the NewSites AI employees, standing on three rising gold bars shaped like the NewSites logo" src="brand/steps.webp" width="2638" height="1450" fetchpriority="high">
-<img class="scene m" alt="NewSites AI employees standing on three rising gold bars shaped like the NewSites logo" src="brand/steps-phone.webp" loading="lazy">
+<div class="sc"><img class="scene d" alt="Nine 3D characters, the NewSites AI employees, standing on three rising gold bars shaped like the NewSites logo" src="brand/hero-hd.webp" width="3200" height="1673">
+<img class="scene m" alt="NewSites AI employees standing on three rising gold bars shaped like the NewSites logo" src="brand/hero-phone-hd.webp" loading="lazy">
 <div class="note glass n1"><b>Paperwork</b><span>Filed 3 photos for the Oak Ct panel job</span></div>
 <div class="note glass n2"><b>Front desk</b><span>Took a 9:42 PM call: no heat on Hill Rd</span></div>
 <div class="note glass n3"><b>Quote follow-up</b><span>Pine St said yes to the water heater</span></div></div>
@@ -879,6 +879,7 @@ label.oktext b{font-weight:700;font-size:16px}.start label.oktext a{color:inheri
 .start select{display:block;width:100%;min-height:56px;margin-top:6px;padding:14px 44px 14px 16px;font:inherit;font-weight:400;font-size:18px;line-height:1.35;color:var(--ink);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23140f04' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;border:0;border-radius:15px;color-scheme:light;-webkit-appearance:none;appearance:none}
 .start .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 18px;align-items:end}
 .start .two{align-items:stretch}.start .two>:last-child{align-self:start}.start .two>div:first-child{display:flex;flex-direction:column}.start .own{display:block;width:calc(100% + clamp(0px,4vw,60px));max-width:none;height:auto;margin:auto 0 calc(-1*clamp(64px,8vw,124px)) calc(-1*clamp(0px,3vw,44px));padding-top:36px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.start .podium{flex:1 0 300px;margin:clamp(18px,1.8vw,30px) 0 calc(-1*clamp(64px,8vw,124px)) calc(-1*clamp(0px,1.2vw,18px));background:url(brand/start-podium.webp) top center/min(100%,640px) auto no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}@media(max-width:940px){.start .podium{flex:none;height:320px;margin:20px 0 0;background-size:min(100%,440px) auto}}
 @media(max-width:940px){.start .own{width:min(100%,460px);margin:0 auto;padding-top:20px}}
 .idea{padding-top:clamp(40px,5vw,80px);background:radial-gradient(46% 60% at 16% 84%,rgba(212,175,55,.24),transparent 70%),var(--ink)}.idea dl{margin:28px 0 0}.idea dt{font-weight:700;font-size:20px;margin-top:22px}.idea dd{margin:4px 0 0;color:var(--soft)}
 .start .btn{width:100%}#leadErr,#ideaErr{margin:0 0 14px;font-weight:600;color:#FFC9BF}
@@ -887,7 +888,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 </style>
 <section class="sec start" id="start"><div class="wrap two">
 <div><h2>Who should we build first?</h2>
-<p class="lead">Describe one job you’re tired of doing. NEW SITES calls you back within one business day to go through it, then writes your build plan with the price.</p><img class="own" src="brand/steps-first.webp" width="1426" height="736" loading="lazy" alt="" aria-hidden="true"></div>
+<p class="lead">Describe one job you’re tired of doing. NEW SITES calls you back within one business day to go through it, then writes your build plan with the price.</p><div class="podium" aria-hidden="true"></div></div>
 <div class="form glass"><form id="lead">
 <label for="job">What should your first AI employee do?<textarea id="job" rows="3" required placeholder="Example: chase the photos and permits we need before each job"></textarea></label>
 <label for="who">Your name<input id="who" type="text" autocomplete="name" required></label>
