@@ -3147,7 +3147,7 @@ async function portalConnect(token,fromForm){
   }catch(e){
     if(seq!==portalSeq) return;
     setLoginBusy(false);
-    if(e instanceof PortalAuthError){ portalStore.set(''); portalToken=''; resetPortalData(portalSample()); enterPortalLogin(fromForm?'That token wasn’t recognized.':'Your session expired. Sign in again.'); }
+    if(e instanceof PortalAuthError){ portalStore.set(''); portalToken=''; resetPortalData(portalSample()); enterPortalLogin(fromForm?'That link didn’t work. Copy all of it, up to the last character, and try again.':'Your session expired. Sign in again.'); }
     else if(!PORTAL_CONFIG.requireToken) enterPortalSample();
     else if(!fromForm&&portalMode==='live'){ portalStale=true; syncPortalChrome(); startPortalSources(); } // reopened with data on screen: keep it, flag it stale
     else{ resetPortalData(portalSample()); enterPortalLogin('Couldn’t reach the portal server. Check your connection and try again.'); }
@@ -3230,7 +3230,7 @@ if(window.__demoView) navMoreOpen(true);
 }));
 pEl('portalLogin').addEventListener('submit',e=>{
   e.preventDefault();
-  let t=pEl('portalToken').value.trim(); const whole=/[#&?]token=([^&\s]+)/.exec(t); // people paste the whole private link, so take the token out of it
+  let t=pEl('portalToken').value.replace(/This\s+link\s+is\s+this[\s\S]*$/,'').replace(/\s+/g,''); const whole=/[#&?]token=([^&]+)/.exec(t); // a link copied from a narrow terminal can hold a line break, or the sentence printed under it // people paste the whole private link, so take the token out of it
   if(whole){ try{ t=decodeURIComponent(whole[1]); }catch(e){ t=whole[1]; } }
   if(!t){ setLoginError('Enter your portal token.'); pEl('portalToken').focus(); return; }
   if(!PORTAL_TOKEN_RE.test(t)){ setLoginError('That token wasn’t recognized.'); pEl('portalToken').focus(); return; }
