@@ -37,7 +37,7 @@ body{margin:0;font:17px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}h1
 .part{padding:14px 0;border-top:1px solid var(--line)}.part>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.part label{margin:0}.part textarea{min-height:0;field-sizing:content}.part .btn{min-height:44px;padding:9px 18px}
 #emailSay:not(:empty){margin-top:14px;font-weight:600}
 .count{font-size:15px;margin-top:6px}.count.over{color:#FFB4A3;font-weight:600}
-.fbtop h2{margin:0 0 6px;outline:none}.fbtag{margin:0 0 6px;font-weight:700;color:#F2D479}.fbtip{margin:14px 0 0}.fbpage{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,246,220,.14)}.soft+.fbpage{margin-top:14px}.fbpage>div{min-width:0;overflow-wrap:anywhere}.fbpage b,.fbpage a{display:block}.fbpage a{padding:10px 0}
+.fbtop h2{margin:0 0 6px;outline:none}.fbtag{margin:0 0 6px;font-weight:700;color:#F2D479}.fbtip{margin:14px 0 0}.fbid{margin:0 0 6px}.fbid a{display:inline-block;padding:10px 0}.fbpage{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,246,220,.14)}.soft+.fbpage{margin-top:14px}.fbpage>div{min-width:0;overflow-wrap:anywhere}.fbpage b,.fbpage a{display:block}.fbpage a{padding:10px 0}
 .flag ul{margin:6px 0 0;padding-left:1.2em}.flag li{padding:2px 0}
 @media(max-width:520px){.go .btn{width:100%}.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chips button,.chips span{min-height:54px;font-size:15px;gap:9px;padding:7px 8px}.chips img{width:34px;height:34px}}@media(max-width:350px){.chips button,.chips span{font-size:14px;gap:6px;padding:7px}.chips img{width:28px;height:28px;border-radius:8px}#app-marketplace{grid-column:1/-1}}
 </style>
@@ -122,12 +122,15 @@ function result(d, f){
 var note = "", asking = false, noPage = false;
 function misses(n){ try { if(n !== undefined) sessionStorage.setItem("fb_none", n); return +sessionStorage.getItem("fb_none") || 0; } catch(e){ return 0; } }
 function missed(e){ if(e.status === 401) throw e; note = e.code === "no_pages" ? "none" : e.code === "cancelled" ? "cancelled" : !e.status || e.status >= 500 ? "down" : e.message; if(note === "none") misses(misses() + 1); }
-function connect(){ run("connect", function(){ return api("/connect", {}).then(function(j){ if(!/^https:\/\//.test(j.url)) throw new Error("down"); location.href = j.url; return new Promise(function(){}); }).catch(missed); }, function(){}); }
+/* Remembers the Page we had before a switch, so the same Page coming back is never shown as a success. */
+function was(id){ try { if(id !== undefined) sessionStorage.setItem("fb_was", id); return sessionStorage.getItem("fb_was") || ""; } catch(e){ return ""; } }
+function connect(){ var f = S.facebook; was(f.page && !f.broken ? f.page.id : ""); run("connect", function(){ return api("/connect", {}).then(function(j){ if(!/^https:\/\//.test(j.url)) throw new Error("down"); location.href = j.url; return new Promise(function(){}); }).catch(missed); }, function(){}); }
 addEventListener("pageshow", function(e){ if(e.persisted) location.reload(); });
 function pageCard(f){
   function h(t, x){ return el("div", {className: "fbtop"}, [x ? el("p", {className: "fbtag", textContent: x}) : null, el("h2", {id: "fbh", tabIndex: -1, textContent: t})]); }
   function say(t){ return el("p", {className: "soft", textContent: t}); }
   function row(l){ return el("div", {className: "row"}, l); }
+  function which(p){ return el("p", {className: "fbid"}, ["Page ID ends in " + String(p.id).slice(-4) + ". ", el("a", {href: "https://www.facebook.com/" + encodeURIComponent(p.id), target: "_blank", rel: "noopener", ariaLabel: "See " + p.name + " on Facebook", textContent: "See this Page"})]); } /* Two Pages can share a name */
   function go(t, c){ return btn(busy === "connect" ? "Opening Facebook" : t, connect, c || "gold"); }
   function flip(k, v){ return function(){ if(k === "ask") asking = v; else if(k === "page") noPage = v; else { note = v; if(v === "none") misses(misses() + 1); } draw(); if($("fbh")) $("fbh").focus({preventScroll: true}); }; }
   if(!f.page && !f.choices.length && !f.ready) return null;
@@ -138,12 +141,13 @@ function pageCard(f){
   if(note === "down") return [h("Facebook isn’t answering"), say("Nothing was changed. Wait a minute, then try again."), row([go("Try again"), keep])];
   if(f.choices.length) return [h("Which Page should we post to?"), say("Facebook shared these with us. If two names look alike, open them to check.")].concat(f.choices.map(function(p){
     var now = shut && p.id === f.page.id; /* The one we already post to. Picking it again would change nothing. */
-    return el("div", {className: "fbpage"}, [el("div", {}, [el("b", {textContent: p.name}), el("a", {href: "https://www.facebook.com/" + encodeURIComponent(p.id), target: "_blank", rel: "noopener", ariaLabel: "See " + p.name + " on Facebook", textContent: "See this Page"})]),
+    return el("div", {className: "fbpage"}, [el("div", {}, [el("b", {textContent: p.name}), el("span", {className: "soft", textContent: "Page ID ends in " + String(p.id).slice(-4)}), el("a", {href: "https://www.facebook.com/" + encodeURIComponent(p.id), target: "_blank", rel: "noopener", ariaLabel: "See " + p.name + " on Facebook", textContent: "See this Page"})]),
       now ? el("p", {className: "fbtag", textContent: "Connected now"}) : el("button", {type: "button", className: "btn gold", disabled: !!busy, ariaLabel: "Use " + p.name, textContent: "Use this Page", on: {click: function(){ run("x", function(){ return api("/page", {id: p.id}).then(load); }, function(){ note = ""; misses(0); toast("Connected to " + p.name + "."); }); }}})]); }), [row([shut ? keep : null, btn("My Page isn’t here", flip("note", "none"), "plain")])]);
   if(f.page && asking) return [h("Disconnect " + f.page.name + "?"), say("We’ll stop posting to it. Posts already on Facebook stay there."), row([btn("Disconnect", function(){ run("x", function(){ return api("/disconnect", {}).then(load); }, function(){ asking = false; note = ""; toast("Disconnected."); }); }), btn("Keep it connected", flip("ask", false), "gold")])];
   if(f.page && f.broken) return [h("Reconnect " + f.page.name, "Posts are on hold"), say("Facebook signed us out. That can happen after a password change. You can still copy and paste until it’s back."), row([go("Reconnect Facebook"), btn("Disconnect", flip("ask", true), "plain")])];
+  if(f.page && note === "same") return [h("Facebook sent back the same Page", "Not switched"), which(f.page), say("To pick another one, press Try again. When Facebook shows Continue, choose Edit settings or Edit previous settings instead. Pick current Pages only, untick this Page and tick the one you want."), row([f.ready ? go("Try again") : null, btn("Keep " + f.page.name, flip("note", ""), "plain")])];
   if(f.page && note) return [h("Your Page didn’t change", "Not switched"), say((note === "cancelled" ? "Facebook was closed before you finished." : note) + " Posts still go to " + f.page.name + "."), row([f.ready ? go("Try again") : null, btn("Keep " + f.page.name, flip("note", ""), "plain")])];
-  if(f.page) return [h(f.page.name, "Connected"), say("Posts you approve go to this Facebook Page."), row([f.ready ? btn(busy === "connect" ? "Opening Facebook" : "Change Page", connect, "plain") : null, btn("Disconnect", flip("ask", true), "plain")])];
+  if(f.page) return [h(f.page.name, "Connected"), which(f.page), say("Posts you approve go to this Facebook Page."), row([f.ready ? btn(busy === "connect" ? "Opening Facebook" : "Change Page", connect, "plain") : null, btn("Disconnect", flip("ask", true), "plain")])];
   if(note === "cancelled") return [h("Nothing was connected"), say("Facebook was closed before you finished. You can start again whenever you like."), row([go("Connect Facebook")])];
   if(note) return [h("Facebook wasn’t connected"), say(note), row([go("Try again")])];
   return [h("Connect your Facebook Page"), say("Do this once. After that, posts you approve go to your Page in one tap. Nothing goes out until you say so."), row([go("Connect Facebook")])];
@@ -167,7 +171,7 @@ function draw(){
   if(draw.to && !busy && d){ draw.to = false; var h = $("out").querySelector("h2"); h.style.outline = "none"; h.focus({preventScroll: true}); $("out").scrollIntoView({block: "start"}); }
   else if(focus && $(focus)) $(focus).focus({preventScroll: true});
 }
-if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ draw(); if(back && back.ok && S.facebook.page && !S.facebook.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("lead").textContent = "This page didn’t open."; $("app").replaceChildren(el("p", {style: "margin-bottom:14px", textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
+if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ var f = S.facebook, same = back && back.ok && f.page && !f.choices.length && f.page.id === was(); if(same) note = "same"; if(back) was(""); draw(); if(!same && back && back.ok && f.page && !f.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("lead").textContent = "This page didn’t open."; $("app").replaceChildren(el("p", {style: "margin-bottom:14px", textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
 })();
 </script>
 </body>
