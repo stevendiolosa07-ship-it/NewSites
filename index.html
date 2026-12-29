@@ -714,12 +714,12 @@ html .ps-thread{gap:calc(5*var(--u));padding-top:calc(8*var(--u))}html .ps-head{
   .calc2-right .eb-cta { display:block; width:100%; margin-top:28px; text-align:center; padding:17px 20px; }
 
   /* leak animation (same visual language as the phone: dark banner, red call icon, gold recovery) */
-  .lk-tabs { display:flex; gap:8px; margin-bottom:14px; }
+  .lk-tabs { position:relative; z-index:4; display:flex; gap:8px; margin-bottom:14px; }
   .lk-tab { appearance:none; cursor:pointer; font-family:var(--ns-font); font-size:13px; font-weight:800; letter-spacing:0.06em; padding:9px 20px; border-radius:999px; background:transparent; border:1px solid rgba(255,255,255,0.16); color:rgba(244,236,210,0.82); transition:all .25s ease; }
   .lk-tab:hover { border-color:rgba(212,175,55,0.5); color:#fff; }
   .lk-tab.on { border-color:var(--gold); color:var(--gold-bright); background:rgba(212,175,55,0.12); }
   .lk-stage { position:relative; padding-top:72px; }
-  .lk-banner { position:absolute; top:0; left:0; right:0; margin:0 auto; width:min(100%,400px); z-index:3; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:18px; background:#23252f; box-shadow:0 12px 30px rgba(0,0,0,0.55); transform:translateY(-140%); opacity:0; transition:transform .5s var(--ease-out), opacity .3s ease; }
+  .lk-banner { pointer-events:none; position:absolute; top:0; left:0; right:0; margin:0 auto; width:min(100%,400px); z-index:3; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:18px; background:#23252f; box-shadow:0 12px 30px rgba(0,0,0,0.55); transform:translateY(-140%); opacity:0; transition:transform .5s var(--ease-out), opacity .3s ease; }
   .lk-banner.show { transform:none; opacity:1; }
   .lk-banner .bi { width:36px; height:36px; border-radius:10px; background:#e5483c; display:grid; place-items:center; flex:0 0 auto; }
   .lk-banner .bi svg { width:19px; height:19px; fill:#fff; }
@@ -839,10 +839,10 @@ details p{padding:0 0 22px;max-width:760px}
 <section class="sec price" id="pricing"><div class="wrap">
 <h2>Plans and prices</h2>
 <p class="lead">Start with the CRM on its own, or with AI employees that already work in it. We set it up for your line of work and move your customers in.</p>
-<div class="tms"><div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/leads.webp" alt="" loading="lazy"></div><h3>CRM</h3><p class="p"><b>$149</b> a month</p><p class="su">$499 once, to set it up</p><p class="q">For a business that loses track of people.</p><ul><li>A list every day of who to call and who owes you</li><li>Customers book a time and accept estimates on their phone</li><li>Deals, to-dos, invoices, forms and reports</li><li>Your whole staff, with no charge per person</li><li>Half an hour of changes a month</li></ul><a class="see" href="crm.html?demo=1">Try it with made-up customers</a><a class="btn dark" href="#start" data-job="CRM: ">Get the CRM</a></div>
-<div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/leads.webp" alt="" loading="lazy"><img src="brand/inbox.webp" alt="" loading="lazy"></div><h3>CRM and one AI employee</h3><p class="p"><b>$299</b> a month</p><p class="su">$649 once, to set it up</p><p class="q">For an owner with one job that eats the week.</p><ul><li><b>The CRM</b>, with everything in it</li><li><b>One AI employee</b> that works in it. You pick which one.</li><li>It writes the follow-ups on your daily list. You read them and press OK.</li><li>One hour of changes a month</li><li>Bought one by one, this is $348 a month</li></ul><a class="btn dark" href="#start" data-job="CRM and one AI employee: ">Get both</a></div>
-<div class="tm mid"><div class="crew3" aria-hidden="true"><img src="brand/billing.webp" alt="" loading="lazy"><img src="brand/booker.webp" alt="" loading="lazy"><img src="brand/paperwork.webp" alt="" loading="lazy"></div><h3>Office team</h3><p class="p"><b>$697</b> a month</p><p class="su">$1,500 once, to set it up</p><p class="q">For an owner who still does the office work at night.</p><ul><li><b>The CRM</b>, with everything in it</li><li><b>Four AI employees</b> that work in it and pass work to each other</li><li>Pick them yourself: billing, booking, paperwork, inbox or any other ready-made one</li><li>They write the follow-ups on your daily list. You read them and press OK.</li><li>Two hours of changes a month</li><li>Bought one by one, this is $945 a month</li></ul><a class="btn gold" href="#start" data-job="Office team: ">Get the Office team</a></div>
-<div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/research.webp" alt="" loading="lazy"><img src="brand/social.webp" alt="" loading="lazy"><img src="brand/reports.webp" alt="" loading="lazy"></div><h3>Whole office</h3><p class="p"><b>$1,297</b> a month</p><p class="su">$2,500 once, to set it up</p><p class="q">For a company whose office staff are always behind.</p><ul><li><b>The CRM and eight AI employees</b></li><li><b>Marketing:</b> five posts a week from your own jobs</li><li>One connection to software of yours that has no ready-made link</li><li>Four hours of changes and a call with us every month</li><li>Bought one by one, this is $2,038 a month</li></ul><a class="btn dark" href="#start" data-job="Whole office: ">Get the Whole office</a></div>
+<div class="tms"><div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/leads.webp" alt="" loading="lazy"></div><h3>CRM</h3><p class="p"><b>$149</b> a month</p><p class="su">$499 once, to set it up</p><p class="q">For a business that loses track of people.</p><ul><li>A list every day of who to call and who owes you</li><li>Customers book a time and accept estimates on their phone</li><li>Deals, to-dos, invoices, forms and reports</li><li>Your whole staff, with no charge per person</li><li>Half an hour of changes a month</li></ul><a class="see" href="crm.html?demo=1">Try it with made-up customers</a><a class="btn dark" href="#start" data-buy="crm">Get the CRM</a></div>
+<div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/leads.webp" alt="" loading="lazy"><img src="brand/inbox.webp" alt="" loading="lazy"></div><h3>CRM and one AI employee</h3><p class="p"><b>$299</b> a month</p><p class="su">$649 once, to set it up</p><p class="q">For an owner with one job that eats the week.</p><ul><li><b>The CRM</b>, with everything in it</li><li><b>One AI employee</b> that works in it. You pick which one.</li><li>It writes the follow-ups on your daily list. You read them and press OK.</li><li>One hour of changes a month</li><li>Bought one by one, this is $348 a month</li></ul><a class="btn dark" href="#start" data-buy="one">Get both</a></div>
+<div class="tm mid"><div class="crew3" aria-hidden="true"><img src="brand/billing.webp" alt="" loading="lazy"><img src="brand/booker.webp" alt="" loading="lazy"><img src="brand/paperwork.webp" alt="" loading="lazy"></div><h3>Office team</h3><p class="p"><b>$697</b> a month</p><p class="su">$1,500 once, to set it up</p><p class="q">For an owner who still does the office work at night.</p><ul><li><b>The CRM</b>, with everything in it</li><li><b>Four AI employees</b> that work in it and pass work to each other</li><li>Pick them yourself: billing, booking, paperwork, inbox or any other ready-made one</li><li>They write the follow-ups on your daily list. You read them and press OK.</li><li>Two hours of changes a month</li><li>Bought one by one, this is $945 a month</li></ul><a class="btn gold" href="#start" data-buy="office">Get the Office team</a></div>
+<div class="tm "><div class="crew3" aria-hidden="true"><img src="brand/research.webp" alt="" loading="lazy"><img src="brand/social.webp" alt="" loading="lazy"><img src="brand/reports.webp" alt="" loading="lazy"></div><h3>Whole office</h3><p class="p"><b>$1,297</b> a month</p><p class="su">$2,500 once, to set it up</p><p class="q">For a company whose office staff are always behind.</p><ul><li><b>The CRM and eight AI employees</b></li><li><b>Marketing:</b> five posts a week from your own jobs</li><li>One connection to software of yours that has no ready-made link</li><li>Four hours of changes and a call with us every month</li><li>Bought one by one, this is $2,038 a month</li></ul><a class="btn dark" href="#start" data-buy="whole">Get the Whole office</a></div>
 </div>
 <div class="vow"><h3>Working in 14 days, or your setup fee back</h3><p>We write down what “working” means before you pay. The 14 days start when we have the sign-ins we asked for. If something we built breaks later, we fix it, and that never uses up your hours. <a href="terms.html#guarantee">Read the guarantee</a></p></div>
 <p class="every"><b>In every plan:</b> you OK things before they go out, and there is a record of everything that was done. Normal use of the AI is included. If you need more, you see the cost and decide first. Cancel any month.</p>
@@ -858,7 +858,7 @@ details p{padding:0 0 22px;max-width:760px}
 <div class="plan"><h3>Growth answers the phone</h3><p class="p"><b>$497</b> a month</p><p class="su">$500 once, to set it up</p>
 <ul><li>Front desk and text desk working day and night</li><li>1,000 call minutes a month, then $0.25 a minute. A caller is never cut off because you ran over.</li><li>Your own business number, with calls recorded and written out</li><li>Leads scored, with urgent ones sent to your phone</li><li>A review request after every job</li><li>The CRM, the client portal and everything in Starter</li></ul>
 <a class="btn dark" href="#early" data-early="Growth">Join the early list</a></div>
-<div class="plan"><h3>Starter texts back missed calls</h3><p class="p"><b>$149</b> a month</p>
+<div class="plan"><h3>Starter texts back missed calls</h3><p class="p"><b>$149</b> a month</p><p class="su">Not the same as the CRM plan. Starter texts people who call when you can’t answer. The CRM keeps track of customers, and doesn’t text callers.</p>
 <ul><li>Text desk that writes to every missed caller</li><li>Replies to texts and takes down the job</li><li>Customer list with the full contact history</li><li>One-page website</li><li>Social posts you publish to your Facebook Page in one tap</li></ul>
 <a class="btn dark" href="#early" data-early="Starter">Join the early list</a></div>
 </div>
@@ -881,6 +881,7 @@ details p{padding:0 0 22px;max-width:760px}
 <details><summary>What if one gets something wrong?</summary><p>New employees ask before they book, bill or send a document, so you catch most mistakes before they cost you anything. When you correct one, we write the correction into its instructions. If it doesn’t know an answer, it takes a message and texts you.</p></details>
 <details><summary>Do I have to switch software?</summary><p>No. We connect to what you have. If a tool you depend on has no connection yet, building one can be part of the plan.</p></details>
 <details><summary>Will my customers mind talking to AI?</summary><p>Some will: 29% of consumers told <a href="https://upfirst.ai/blog/state-of-voice-ai-2026">Upfirst</a>, which sells an AI receptionist, that they’re uncomfortable with it, and 80% want to be told. So the front desk says it’s an AI in its greeting, and it takes a message for you when someone asks for a person.</p></details>
+<details><summary>Can I buy a plan today?</summary><p>Yes. The CRM, the CRM with one AI employee and the Office team can be bought by card on this page. Press the button on the plan you want. For the Whole office, send the form and we call you. Growth and Starter open once our phone and text line is live.</p></details>
 <details><summary>Can I start with one employee?</summary><p>Yes. One ready-made employee is $249 a month plus $750 to set it up. For $50 a month more you get the CRM with it, and setup costs $101 less. You can add others at any time. If you want the phones answered, join the early list for Growth. You keep your number and forward the calls you can’t take.</p></details>
 </div></div></section>
 
@@ -929,15 +930,15 @@ label.oktext b{font-weight:700;font-size:16px}.start label.oktext a{color:inheri
 .start .podium{flex:1 0 300px;margin:clamp(18px,1.8vw,30px) 0 calc(-1*clamp(64px,8vw,124px)) calc(-1*clamp(0px,1.2vw,18px));background:url(brand/start-podium.webp) top center/min(100%,640px) auto no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}@media(max-width:940px){.start .podium{flex:none;height:320px;margin:20px 0 0;background-size:min(100%,440px) auto}}
 @media(max-width:940px){.start .own{width:min(100%,460px);margin:0 auto;padding-top:20px}}
 .idea{padding-top:clamp(40px,5vw,80px);background:radial-gradient(46% 60% at 16% 84%,rgba(212,175,55,.24),transparent 70%),var(--ink)}.idea dl{margin:28px 0 0}.idea dt{font-weight:700;font-size:20px;margin-top:22px}.idea dd{margin:4px 0 0;color:var(--soft)}
-.start .btn{width:100%}#leadErr,#ideaErr{margin:0 0 14px;font-weight:600;color:#FFC9BF}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:26px max(4vw,18px) 40px;border-top:1px solid #3A2F18;font-size:16px}
+.start .btn{width:100%}@media(max-width:940px){.start.picked .podium{display:none}}#buy{margin-bottom:22px}#buy .now{font-size:clamp(38px,3.6vw,54px);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--gold-bright)}#buy #buyThen{margin-top:12px;font-size:18px;line-height:1.45}#buy .ok14{margin:16px 0 20px;font-size:16px;line-height:1.5;color:var(--soft)}#buy a:not(.btn){color:var(--gold-bright)}#buy .fine{margin-top:12px;color:var(--soft)}#buyAsk{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,246,220,.2);font-size:26px}.swap{display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:var(--gold-bright);font:600 16px/1.3 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.swap[hidden]{display:none}#leadErr,#ideaErr{margin:0 0 14px;font-weight:600;color:#FFC9BF}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:26px max(4vw,18px) 96px;border-top:1px solid #3A2F18;font-size:16px}
 footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min-height:44px;display:inline-flex;align-items:center}
 </style>
 <section class="sec start" id="start"><div class="wrap two">
-<div><h2>Who should we build first?</h2>
-<p class="lead">Describe one job you’re tired of doing. NEW SITES calls you back within one business day to go through it, then writes your build plan with the price.</p><div class="podium" aria-hidden="true"></div></div>
-<div class="form glass"><form id="lead">
-<label for="job">What should your first AI employee do?<textarea id="job" rows="3" required placeholder="Example: chase the photos and permits we need before each job"></textarea></label>
+<div><h2 id="stH">Who should we build first?</h2>
+<p class="lead" id="stP">Describe one job you’re tired of doing. NEW SITES calls you back within one business day to go through it, then writes your build plan with the price.</p><div class="podium" aria-hidden="true"></div></div>
+<div class="form glass"><div id="buy" hidden><p class="now" id="buyNow"></p><p id="buyThen"></p><div id="buyPay"><p class="ok14"><b>What “working” means:</b> <span id="buyWork"></span> If it isn’t working 14 days after we have the sign-ins and customer list we ask for, you can get the setup fee back. <a href="terms.html#guarantee">Read the guarantee</a></p><a class="btn gold" id="buyGo" target="_blank" rel="noopener">Buy now</a><p class="fine">You pay by card on Whop’s checkout page. Any sales tax is shown before you pay.</p></div><h3 id="buyAsk">Rather ask first?</h3></div><form id="lead">
+<label for="job"><span id="stQ">What should your first AI employee do?</span><textarea id="job" rows="3" required placeholder="Example: chase the photos and permits we need before each job"></textarea></label>
 <label for="who">Your name<input id="who" type="text" autocomplete="name" required></label>
 <label for="biz">Company name<input id="biz" type="text" autocomplete="organization" required></label>
 <label for="mob">Mobile number<input id="mob" type="tel" autocomplete="tel" required></label>
@@ -945,6 +946,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 <label class="oktext" for="leadTxt"><input id="leadTxt" type="checkbox"><span><b>Optional: text me about this request.</b> I agree to receive text messages from NewSites at the number above about my request, including AI-assisted replies. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See the <a href="sms.html">Text Messaging Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
 <p id="leadErr" role="alert" hidden></p>
 <button class="btn gold" type="submit" id="leadGo">Plan my custom build</button>
+<button class="swap" type="button" id="buyOff" hidden>I want something built for me instead</button>
 </form><div id="sent" role="status"></div></div>
 </div></section>
 <section class="sec start idea" id="start-business"><div class="wrap two">
@@ -1067,7 +1069,31 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
   pick("frontdesk");
   var made = "";                       /* only replace text this page wrote, never what the visitor typed */
   function prefill(s){ var j = $("job"); if(j.value === "" || j.value === made){ j.value = made = s; } }
-  qa(document, "[data-job]").forEach(function(a){ a.addEventListener("click", function(){ prefill(a.dataset.job); }); });
+  /* a plan button turns the form at the bottom into that plan: its price, a way to pay, or a question first */
+  var CRM_OK = "your customer list is in the CRM, a test customer can book a time, and a test estimate can be accepted on a phone", BUY = {
+    crm: {n: "CRM", now: 648, set: 499, mo: 149, ok: CRM_OK + ".", go: "plan_FDyIa2zlJT7HG"},
+    one: {n: "CRM and one AI employee", now: 948, set: 649, mo: 299, ok: CRM_OK + ". Your AI employee also finishes one test job that you approve.", go: "plan_Nm1KILKng6d1u"},
+    office: {n: "Office team", now: 2197, set: 1500, mo: 697, ok: CRM_OK + ". Each of the four AI employees also finishes one test job that you approve.", go: "plan_n9BppDdYjnJcR"},
+    whole: {n: "Whole office", now: 3797, set: 2500, mo: 1297}
+  }, plan = null, plain = {h: $("stH").textContent, p: $("stP").textContent, q: $("stQ").textContent, b: $("leadGo").textContent, x: $("job").placeholder};
+  function choose(k){
+    var b = plan = BUY[k] || null, D = function(n){ return "$" + n.toLocaleString("en-US"); };
+    $("start").classList.toggle("picked", !!b); $("buy").hidden = $("buyOff").hidden = !b; $("job").required = !b;
+    $("stH").textContent = b ? b.n : plain.h;
+    $("stP").textContent = !b ? plain.p : b.go ? "Buy it now, or ask us anything first. Either way, NEW SITES contacts you within one business day." : "Send this form and NEW SITES calls you within one business day. You get what we’ll set up in writing before you pay.";
+    $("stQ").textContent = b ? (b.go ? "What would you like to know?" : "Anything we should know before we call? (optional)") : plain.q;
+    $("job").placeholder = b ? (b.go ? "Example: can you move my customers over from a spreadsheet?" : "Example: we use QuickBooks and Google Calendar") : plain.x;
+    $("leadGo").textContent = b ? (b.go ? "Send my question" : "Get the Whole office") : plain.b;
+    if(!b) return;
+    if($("job").value === made) $("job").value = made = "";
+    $("job").required = !!b.go;
+    $("buyNow").textContent = D(b.now) + " to start"; $("buyThen").textContent = D(b.set) + " once to set it up, plus " + D(b.mo) + " for the first month. After that it’s " + D(b.mo) + (b.go ? " every 30 days" : " a month") + ". Cancel any time.";
+    $("buyPay").hidden = !b.go; $("buyAsk").textContent = b.go ? "Rather ask first?" : "Tell us who you are";
+    if(b.go){ $("buyWork").textContent = b.ok; $("buyGo").href = "https://whop.com/checkout/" + b.go; $("buyGo").textContent = "Buy now, " + D(b.now); }
+  }
+  qa(document, "[data-buy]").forEach(function(a){ a.addEventListener("click", function(){ choose(a.dataset.buy); }); });
+  qa(document, 'a[href="#start"]:not([data-buy])').forEach(function(a){ a.addEventListener("click", function(){ if(plan) choose(""); }); });
+  $("buyOff").addEventListener("click", function(){ choose(""); $("job").focus(); });
   $("eB").addEventListener("click", function(){ if(picked !== "yours") prefill(TEAM[picked][0] + ": " + TEAM[picked][1]); });
 
   /* ---------- a team for any industry: the playbook first, then a live answer ---------- */
@@ -1628,7 +1654,7 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
     });
   }
   wire({form: "lead", go: "leadGo", err: "leadErr", sent: "sent", who: "who", biz: "biz", mob: "mob", em: "em", txt: "leadTxt",
-    message: function(v){ return "[Homepage build request] " + v("job"); },
+    message: function(v){ return (plan ? "[Wants the " + plan.n + " plan] " : "[Homepage build request] ") + (v("job") || "No question, just call."); },
     ok: ["Got it. We’ll call you within one business day.", "Your request is with NEW SITES. Have an example of the job handy, like a form or a photo, and the call goes faster."]});
   wire({form: "idea", go: "ideaGo", err: "ideaErr", sent: "ideaSent", who: "nbWho", biz: "nbBiz", mob: "nbMob", em: "nbEm", txt: "nbTxt",
     message: function(v){ return "[New business idea] Stage: " + v("nbStage") + ". First priority: " + v("nbNeed") + ". Idea: " + v("nbIdea"); },
