@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .nav .btn{min-height:44px;font-size:16px;padding:8px 20px;white-space:nowrap}
 .nav .acts{display:flex;gap:8px}.nav nav{margin-left:auto}
 @media(max-width:1060px){.nav nav{display:none}}@media(max-width:480px){.nav{gap:8px;padding:0 12px}.nav .btn{font-size:15px;padding:8px 13px}.nav .brand{font-size:0;gap:0}.nav .brand svg{width:32px;height:32px}}
-.guide{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 20px 5px 6px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.5);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 46%,rgba(255,255,255,.12)),rgba(38,28,6,.62)!important}.guide .av{width:46px;height:46px;border-radius:50%}@media(max-width:760px){.guide{font-size:0;gap:0;padding:5px;min-height:0}.guide .av{width:52px;height:52px}}
+.guide.aside{opacity:0;visibility:hidden}.guide{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 20px 5px 6px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.5);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 46%,rgba(255,255,255,.12)),rgba(38,28,6,.62)!important}.guide .av{width:46px;height:46px;border-radius:50%}@media(max-width:760px){.guide{font-size:0;gap:0;padding:5px;min-height:0}.guide .av{width:52px;height:52px}}
 </style>
 <header class="nav">
 <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEWSITES</a>
@@ -973,6 +973,11 @@ footer div{display:flex;flex-wrap:wrap;gap:0 24px}footer a{color:var(--soft);min
 <footer><span class="brand">NEW SITES</span><div>
 <a href="#about">About</a><a href="voice-tour.html">AI Guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sms.html">Text messaging</a></div></footer>
 <a class="guide glass" href="voice-tour.html" aria-label="Open the AI Guide"><span class="av" data-av="frontdesk"></span>AI Guide</a>
+<script>/* the floating button steps aside while a contact form is on screen, so it never covers the send button */
+(function(){ var g = document.querySelector("a.guide"), on = []; if(!g || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var i = on.indexOf(e.target); if(e.isIntersecting && i < 0) on.push(e.target); if(!e.isIntersecting && i >= 0) on.splice(i, 1); }); g.classList.toggle("aside", on.length > 0); });
+  document.querySelectorAll("#start form, #early form").forEach(function(f){ io.observe(f); }); })();
+</script>
 
 <script>
 (function(){
