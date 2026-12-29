@@ -12,6 +12,8 @@ window.__demoView=/[?&]demo=1(&|#|$)/.test(location.search);
 (function(){
   try{
     if(window.__demoView) return;
+    /* "Keep me logged in on this device": only when the person chose it, or opened this as an app from their home screen. Logging out forgets it. */
+    try{ var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,on=localStorage.getItem('ns_stay'); if(on===null&&app) localStorage.setItem('ns_stay',on='1'); var kept=on==='1'&&localStorage.getItem('ns_stay_key'); if(kept&&!sessionStorage.getItem('portal_token')) sessionStorage.setItem('portal_token',kept); }catch(e){}
     var u=new URL(location.href),t='',viaQuery=false;
     if(u.searchParams.has('token')){ viaQuery=true; t=(u.searchParams.get('token')||'').trim(); u.searchParams.delete('token'); }
     var m=/^#\/portal\?(?:[^#]*&)?token=([^&#]*)/.exec(u.hash);
@@ -23,6 +25,7 @@ window.__demoView=/[?&]demo=1(&|#|$)/.test(location.search);
 })();
 </script>
 <title>NewSites — Client Portal</title>
+<link rel="manifest" href="portal.webmanifest"><link rel="apple-touch-icon" href="brand/app-180.png"><link rel="icon" href="brand/app-192.png"><meta name="theme-color" content="#0C0A06"><meta name="apple-mobile-web-app-title" content="NEW SITES"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1426,6 +1429,13 @@ body{overflow-x:hidden}
           <div class="st-rows" id="stAiRows"></div>
           <p class="st-fine">Opt-out requests (STOP) and HELP replies are always honored, even when Auto-AI is off. Messages already scheduled before you turn a section off are skipped, not sent late.</p>
         </article>
+        <article class="p-card st-card" id="stDevice">
+          <h3>This device</h3>
+          <div class="st-rows">
+            <div class="st-row"><div><b id="stStayT">Keep me logged in here</b><p>Only turn this on for your own phone or computer. Logging out forgets it.</p></div><button type="button" class="st-switch" id="stStay" role="switch" aria-checked="false" aria-labelledby="stStayT"></button></div>
+            <div class="st-row" id="stAppRow"><div><b>Put NEW SITES on your home screen</b><p id="stAppSay">Open it like an app, with your guide in the corner.</p></div><button type="button" class="p-btn" id="stApp" hidden>Install</button></div>
+          </div>
+        </article>
       </div>
 
       <div class="st-pane" id="stPaneHelp" role="tabpanel" aria-labelledby="stTabHelp" hidden>
@@ -2642,9 +2652,10 @@ const PORTAL_ALIASES={leads:'totalLeads',total_leads:'totalLeads',new_this_week:
   pipeline_new_lead:'pipelineNewLead',pipelineLeadCount:'pipelineNewLead',pipeline_lead_count:'pipelineNewLead'};
 const portalEl=document.getElementById('portal'),portalDocTitle=document.title;
 const pEl=id=>document.getElementById(id);
+const portalStay=v=>{ try{ if(v&&localStorage.getItem('ns_stay')==='1') localStorage.setItem('ns_stay_key',v); else localStorage.removeItem('ns_stay_key'); }catch(_){ /* private window */ } };
 const portalStore={
   get(){ if(window.__demoView) return ''; try{ return sessionStorage.getItem(PORTAL_TOKEN_KEY)||''; }catch(_){ return ''; } },
-  set(v){ if(window.__demoView) return; try{ if(v) sessionStorage.setItem(PORTAL_TOKEN_KEY,v); else sessionStorage.removeItem(PORTAL_TOKEN_KEY); }catch(_){ /* storage blocked: token stays in memory only */ } }
+  set(v){ if(window.__demoView) return; try{ if(v) sessionStorage.setItem(PORTAL_TOKEN_KEY,v); else sessionStorage.removeItem(PORTAL_TOKEN_KEY); portalStay(v); }catch(_){ /* storage blocked: token stays in memory only */ } }
 };
 let portalMode='login';   // 'login' | 'loading' | 'live' | 'sample'
 let portalTab='overview',portalToken='',portalPlan='',portalSeq=0,portalUpdatedAt=0,portalStale=false;
@@ -3227,6 +3238,18 @@ if(window.__demoView) navMoreOpen(true);
   if(b.hasAttribute('data-locked')) showPortalToast(portalTabLabel(b)+' is locked on your current plan.'); else setPortalTab(b.dataset.tab);
 }));
 const LOGIN_FOR={posts:'Social media',approvals:'your approvals',work:'your AI employees',crm:'the CRM',results:'your results',credits:'your credits',chat:'Team chat'}; // pages that send people here to log in, and get them back after
+/* This device: stay logged in, and the home screen app */
+(function(){
+  const sw=pEl('stStay'),btn=pEl('stApp'),words=pEl('stAppSay'); let ask=null; if(!sw) return;
+  const on=()=>{ try{ return localStorage.getItem('ns_stay')==='1'; }catch(_){ return false; } },paint=()=>sw.setAttribute('aria-checked',String(on()));
+  sw.addEventListener('click',()=>{ if(portalMode!=='live') return showPortalToast('Log in first.'); try{ localStorage.setItem('ns_stay',on()?'0':'1'); portalStay(portalToken); }catch(_){ showPortalToast('This browser is not letting us remember you.'); } paint(); }); paint();
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true) pEl('stAppRow').hidden=true;
+  else if(/iPhone|iPad|iPod/.test(navigator.userAgent)) words.textContent='In Safari, press Share, then Add to Home Screen. Open it from there and log in once: copy the private link from our email and paste it in.';
+  else words.textContent='In your browser’s menu, press Install or Add to Home screen.';
+  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; btn.hidden=false; words.textContent='Open it like an app, with your guide in the corner.'; });
+  btn.addEventListener('click',()=>{ if(!ask) return; ask.prompt(); ask=null; btn.hidden=true; });
+  addEventListener('appinstalled',()=>{ pEl('stAppRow').hidden=true; });
+})();
 const LOGIN_NEXT=(/[?&]next=(\w+)/.exec(location.search)||[])[1],LOGIN_PAGE=Object.hasOwn(LOGIN_FOR,LOGIN_NEXT||'')?LOGIN_NEXT:'';
 if(LOGIN_PAGE) pEl('portalLede').textContent='Log in to open '+LOGIN_FOR[LOGIN_PAGE]+'. Type your email and we’ll send you a link that logs you in.';
 pEl('portalToken').addEventListener('input',e=>{ const i=e.target,link=i.value.length>24&&!/^[^\s@/=]+@/.test(i.value); i.type=link?'password':'text'; setLoginError(''); if(!pEl('portalLoginBtn').classList.contains('busy')) setLoginBusy(false); }); // a private link is a key, so it is hidden like a password
