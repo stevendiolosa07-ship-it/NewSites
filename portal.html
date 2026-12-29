@@ -1344,8 +1344,8 @@ body{overflow-x:hidden}
     <section data-panel="login" aria-label="Client login" hidden><a class="lg-home" href="index.html"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEWSITES</a><img class="lg-pic" src="brand/hero-hd.webp" alt="" aria-hidden="true">
       <form class="p-card p-login" id="portalLogin" novalidate autocomplete="off">
         <h2>Welcome back</h2>
-        <p class="p-login-lede">Use the private link in your welcome email, or paste your portal token here.</p>
-        <label for="portalToken">PORTAL TOKEN</label>
+        <p class="p-login-lede">Use the private link in your welcome email, or paste the link here.</p>
+        <label for="portalToken">PRIVATE LINK OR TOKEN</label>
         <input id="portalToken" name="portal-token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="portalLoginErr">
         <p class="p-login-err" id="portalLoginErr" role="alert"></p>
         <button type="submit" class="p-btn" id="portalLoginBtn">Sign in</button>
@@ -3230,7 +3230,8 @@ if(window.__demoView) navMoreOpen(true);
 }));
 pEl('portalLogin').addEventListener('submit',e=>{
   e.preventDefault();
-  const t=pEl('portalToken').value.trim();
+  let t=pEl('portalToken').value.trim(); const whole=/[#&?]token=([^&\s]+)/.exec(t); // people paste the whole private link, so take the token out of it
+  if(whole){ try{ t=decodeURIComponent(whole[1]); }catch(e){ t=whole[1]; } }
   if(!t){ setLoginError('Enter your portal token.'); pEl('portalToken').focus(); return; }
   if(!PORTAL_TOKEN_RE.test(t)){ setLoginError('That token wasn’t recognized.'); pEl('portalToken').focus(); return; }
   setLoginError(''); portalConnect(t,true);
