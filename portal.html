@@ -608,7 +608,7 @@ section{margin-bottom:56px}
 .gr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.pl-vrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}#growthNote:empty{display:none}
 .pl-sel,.pl-date{font:600 12px var(--sans);color:var(--ink);background:rgba(24,21,15,.7);border:1px solid var(--border);border-radius:8px;padding:6px 8px;max-width:132px}
 .pl-note{width:100%;box-sizing:border-box;font:13px/1.4 var(--sans);color:var(--ink);background:rgba(24,21,15,.7);border:1px solid var(--border);border-radius:8px;padding:8px;margin:6px 0}
-.pl-due{color:var(--gold);font-weight:700}.pl-sub{display:block;font-size:11.5px;color:var(--ink-dim)}.pl-table td{vertical-align:top}.pl-hist{font-size:12px;color:var(--ink-dim);margin:0 0 6px}
+.pl-due{color:var(--gold);font-weight:700}.pl-sub{display:block;font-size:11.5px;color:var(--ink-dim)}.pl-table td{vertical-align:top}.pl-table td:last-child .pl-away{margin-left:8px}.pl-hist{font-size:12px;color:var(--ink-dim);margin:0 0 6px}
 .crm-score.hot{color:#FF9A8A}
 .p-sn{color:var(--gold);font-weight:800;margin-right:2px}
 .mod-lede{color:var(--ink-dim);font-size:14px;line-height:1.55;margin:6px 0 0;max-width:70ch}
@@ -1497,7 +1497,7 @@ body{overflow-x:hidden}
         <article class="p-card p-metric"><b class="p-num" data-bind="hotLeads">0</b><span>Hot Leads</span></article>
         <article class="p-card p-metric"><b class="p-num" data-bind="scheduledFollowups">0</b><span>Scheduled Follow-ups</span></article>
       </div>
-      <article class="p-card gr-card" id="crmFull"><h3>Your full CRM</h3><p class="st-lede" id="crmFullSay">Deals, to-dos, booking, estimates and invoices, and what to do first today.</p><div class="gr-actions"><a class="dm-btn" id="crmFullGo" href="crm.html?demo=1" style="display:inline-flex;align-items:center;text-decoration:none">Open the CRM</a></div></article>
+      <article class="p-card gr-card" id="crmFull"><h3>Your full CRM</h3><p class="st-lede" id="crmFullSay">Deals, to-dos, booking, estimates and invoices, and what to do first today.</p><div class="gr-actions"><a class="dm-btn" id="crmFullGo" href="crm.html?demo=1" style="display:inline-flex;color:#14100a;align-items:center;text-decoration:none">Open the CRM</a></div></article>
       <article class="p-card crm-card">
         <div class="crm-bar">
           <label class="sr-only" for="crmSearch">Search contacts</label>
@@ -3627,6 +3627,14 @@ function plSave(id,patch){
     const i=crmSt.pipe.leads.findIndex(l=>l.id===id); if(i>=0) crmSt.pipe.leads[i]=v; plCounts(); renderPortalCrm();
   }).catch(e=>{ crmSt.err='Couldn’t save that change: '+String(e&&e.message||'error').slice(0,120); renderPortalCrm(); });
 }
+/* Takes somebody out of the list. Nothing is deleted: the full CRM keeps the record, and they show up here again if they get in touch. */
+function plAway(l){
+  crmSt.err='';
+  return fetch('https://164.92.110.116.nip.io/portal-api/agents/crm/do',{method:'POST',headers:portalHeaders(portalToken,{'Content-Type':'application/json'}),body:JSON.stringify({act:'contact.archive',id:l.id}),credentials:'omit',cache:'no-store'})
+    .then(r=>{ if(r.ok||r.status===404) return; return r.json().catch(()=>({})).then(j=>{ throw new Error(j&&j.error?String(j.error):'HTTP '+r.status); }); })
+    .then(()=>{ crmSt.pipe.leads=crmSt.pipe.leads.filter(x=>x.id!==l.id); if(crmSt.open===l.id) crmSt.open=''; plCounts(); renderPortalCrm(); })
+    .catch(e=>{ crmSt.err='Couldn’t put '+(l.name||'them')+' away: '+String(e&&e.message||'error').slice(0,120); renderPortalCrm(); });
+}
 function plDay(v){ if(!v) return ''; const d=new Date(String(v).slice(0,10)+'T12:00:00'); return isNaN(d.getTime())?String(v).slice(0,10):d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
 function renderPipe(){
   const p=crmSt.pipe,today=p.today||'',all=p.leads,isPast=l=>l.stage==='Won'||l.stage==='Lost',isDue=l=>!!l.follow_up_at&&l.follow_up_at<=today&&!isPast(l);
@@ -3645,7 +3653,7 @@ function renderPipe(){
   if(crmSt.err){ const e=pipelineNode('p','dm-note',crmSt.err); host.appendChild(e); }
   if(p.due&&view!=='__due'&&view!=='__past'){ const d=pipelineNode('p','dm-note pl-due',p.due+(p.due===1?' follow-up is':' follow-ups are')+' due today or overdue.'); host.appendChild(d); }
   if(!rows.length){ note.textContent=all.length?'No leads here.':'No leads yet. New leads appear here the moment a bot captures them or your team adds them.'; return; }
-  note.textContent='Scores are automatic: intent, contact details and how far a lead has moved. Hover a score to see why. Moving a lead to Replied, Booked, Won or Lost stops any automatic emails to it.';
+  note.textContent='Scores are automatic: intent, contact details and how far a lead has moved. Hover a score to see why. Moving a lead to Replied, Booked, Won or Lost stops any automatic emails to it. Put away takes somebody off this list without deleting them.';
   const t=pipelineNode('table','dm-table pl-table'),th=pipelineNode('thead'),hr=pipelineNode('tr');
   ['Lead','Contact','Stage','Score','Follow-up','Email','Notes'].forEach(h=>{ const c=pipelineNode('th','',h); c.scope='col'; hr.appendChild(c); }); th.appendChild(hr); t.appendChild(th);
   const tb=pipelineNode('tbody');
@@ -3664,6 +3672,8 @@ function renderPipe(){
     const c6=pipelineNode('td','',es||'–');
     const c7=pipelineNode('td',''),nb=pipelineNode('button','dm-btn ghost',crmSt.open===l.id?'Close':(l.notes.length?'Notes ('+l.notes.length+')':'Add note')); nb.type='button';
     nb.addEventListener('click',()=>{ crmSt.open=crmSt.open===l.id?'':l.id; renderPortalCrm(); }); c7.appendChild(nb);
+    const pa=pipelineNode('button','dm-btn ghost pl-away','Put away'); pa.type='button'; pa.setAttribute('aria-label','Put '+(l.name||l.email||l.phone||'this person')+' away');
+    pa.addEventListener('click',()=>{ if(pa.dataset.sure){ pa.disabled=true; pa.textContent='Putting away…'; plAway(l); return; } pa.dataset.sure='1'; pa.textContent='Yes, put away'; setTimeout(()=>{ if(pa.isConnected&&!pa.disabled){ delete pa.dataset.sure; pa.textContent='Put away'; } },5000); }); c7.appendChild(pa);
     tr.append(c1,c2,c3,c4,c5,c6,c7); tb.appendChild(tr);
     if(crmSt.open===l.id){
       const r2=pipelineNode('tr'),td=pipelineNode('td',''); td.colSpan=7;
