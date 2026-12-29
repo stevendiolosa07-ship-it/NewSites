@@ -721,7 +721,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     var turn = ++tk.sent;
     var payload = { message: text, voice: st.voice };
     var hint = ' (Answer what was asked first. If it is general, name the four plans on sale today with prices. Custom build: priced on a call, no figure.)';
-    if (/pric|cost|how much|how do i (pay|buy|start)|\bplans?\b|packages?|start(s|ing)? at|ballpark|budget|expensive|afford|quote|fee\b|\$|dollar|thousand|\b\d+ ?k\b|sign ?up|\bbuy\b/i.test(text) && text.length + hint.length <= 300) payload.message += hint;   /* the voice server refuses anything over 300 */
+    if (/pric|cost|how much|how do i (pay|buy|start)|\bplans?\b|packages?|start(s|ing)? at|ballpark|budget|expensive|afford|quote|fee\b|\$|dollar|thousand|\b\d+ ?k\b|sign ?up|\bbuy\b/i.test(text) && text.length + hint.length <= 300) payload.message += hint;
+    else if (/\b(call|talk|speak|person|human|someone|book|meeting|appointment|demo)\b/i.test(text) && !/answer|phone|missed/i.test(text) && text.length <= 190) payload.message += ' (To talk to a person at NewSites, press Book a call near the bottom of the homepage and pick a time.)';   /* the voice server refuses anything over 300 */
     /* what is on sale right now, said first so every answer agrees with the pricing section. Change it when the prices change. The server keeps 500 letters of each. */
     payload.history = [
       { role: 'user', text: 'I\'m on your pricing page. Go by this over your notes, and don\'t mention notes. On sale today, none answer phones or text callers: CRM $149 a month, $499 setup. CRM and one AI employee $299, $649 setup. Office team (CRM, four AI employees) $697, $1,500 setup. Whole office (CRM, eight, marketing) $1,297, $2,500 setup. Not open until your phone line is live: Growth answers phones, $497, $500 setup. Starter texts missed callers, $149. Custom builds: price on a call, no figure. What can I buy today?' },
