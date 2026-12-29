@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src data:; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>Social media | NEW SITES</title>
 <link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2"><link rel="stylesheet" href="phone.css">
 <style>
@@ -174,5 +174,6 @@ function draw(){
 if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ var f = S.facebook, same = back && back.ok && f.page && !f.choices.length && f.page.id === was(); if(same) note = "same"; if(back) was(""); draw(); if(!same && back && back.ok && f.page && !f.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("lead").textContent = "This page didn’t open."; $("app").replaceChildren(el("p", {style: "margin-bottom:14px", textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
 })();
 </script>
+<script src="my-guide.js" defer></script>
 </body>
 </html>

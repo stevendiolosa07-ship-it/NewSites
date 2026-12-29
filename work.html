@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src data:; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'; worker-src 'self'">
 <title>Work | NEW SITES</title>
 <link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
 <style>
@@ -443,6 +443,9 @@ function load(force){
     if(x === "stop") return; var live = S && S.jobs.some(function(j){ return j.status === "running" || j.status === "planning"; }); timer = setTimeout(load, document.hidden ? 60000 : DEMO ? 700 : live ? 2500 : 20000);
   });
 }
+// Your own guide opens screens through these two, and in no other way. New work only fills in the box: a person presses the button and approves the plan.
+window.nsAt = function(){ return "work." + tab; };
+window.nsGo = function(p, o){ if(!S) return false; var t = p === "job" || p === "new" ? "work" : p; if(!allowed(t)) return true; if(p === "job") cur = o.id; if(p === "work") cur = null; show(t); if(p === "new" && !$("ask").hidden){ $("said").value = o.text; $("said").focus(); } return true; };
 $("ask").addEventListener("submit", function(e){ e.preventDefault(); var t = $("said").value.trim(); if(t.length < 8) return toast("Say a little more about the job."); act("/jobs", {ask: t}, function(r){ $("said").value = ""; cur = r.id; tab = "work"; }); });
 addEventListener("popstate", fromLink); addEventListener("hashchange", fromLink);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden){ socAt = 0; load(); } });
@@ -540,5 +543,6 @@ if(DEMO) $("sample").hidden = false;
 load();
 })();
 </script>
+<script src="my-guide.js" defer></script>
 </body>
 </html>

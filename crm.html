@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src data:; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>CRM | NEW SITES</title>
 <link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
 <style>
@@ -47,7 +47,7 @@ main{margin-top:30px}
 .who{display:grid;grid-template-columns:34px minmax(150px,1.5fr) minmax(130px,1.2fr) minmax(110px,.9fr) 110px 110px;gap:14px;align-items:center;padding:12px 6px;border-top:1px solid var(--line);cursor:pointer}.who:hover{background:rgba(255,246,220,.04)}.who.head{cursor:default;color:var(--muted);font-weight:600;border:0;background:none}.who>*{min-width:0;overflow-wrap:anywhere}.who .n{text-align:right}.tag{display:inline-block;font-size:15px;line-height:1.2;padding:4px 10px;border-radius:999px;background:rgba(212,175,55,.2);color:#F8E7B0;margin:4px 6px 0 0}
 .bulk{position:sticky;bottom:12px;background:#2a2212;border-radius:20px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.5);margin-top:14px;z-index:5}.bulk input,.bulk select{width:auto;flex:1 1 150px}
 /* one customer */
-dialog{border:0;padding:0;color:var(--text);background:#15110a;max-width:none;max-height:none}dialog::backdrop{background:rgba(5,4,2,.72)}dialog.side{margin:0 0 0 auto;height:100dvh;width:min(640px,100vw);overflow-y:auto;padding:clamp(18px,3vw,32px);box-shadow:-20px 0 60px rgba(0,0,0,.5)}dialog.mid{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}.x{float:right;margin:-6px -6px 0 12px}
+dialog{border:0;padding:0;color:var(--text);background:#15110a;max-width:none;max-height:none}dialog::backdrop{background:rgba(5,4,2,.72)}dialog.side{margin:0 0 0 auto;height:100dvh;width:min(640px,100vw);overflow-y:auto;padding:clamp(18px,3vw,32px);box-shadow:-20px 0 60px rgba(0,0,0,.5)}dialog.soft{position:fixed;inset:0 0 0 auto;z-index:86}dialog.mid{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}.x{float:right;margin:-6px -6px 0 12px}
 .time{list-style:none;margin:8px 0 0;padding:0}.time li{padding:12px 0 12px 20px;border-left:3px solid rgba(255,246,220,.18);white-space:pre-wrap;overflow-wrap:anywhere}.time li.note{border-color:#D4AF37}.time small{display:block;color:var(--muted);font-size:15px}
 .sec{margin-top:28px}.sec>h3{margin-bottom:8px}.line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}.line>div:first-child{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
 /* calendar, papers, numbers, set up */
@@ -441,8 +441,12 @@ function stageOf(d){ return pipeOf(d).stages.filter(function(s){ return s.id ===
 function team(){ return ["", "Owner"].concat(S.team).map(function(x){ return [x, x || "Nobody yet"]; }); }
 function vals(f){ var o = {}; [].forEach.call(f.elements, function(e){ if(!e.name || e.disabled) return; if(e.name.indexOf("f:") === 0){ o.fields = o.fields || {}; o.fields[e.name.slice(2)] = e.type === "checkbox" ? e.checked : e.value; } else o[e.name] = e.type === "checkbox" ? e.checked : e.value; }); return o; }
 function form(kids, go, more){ return el("form", Object.assign({className: "stack", on: {submit: function(e){ e.preventDefault(); go(vals(this), this); }}}, more), kids); }
-function openD(cls, title, kids){ if(dlg) dlg.remove(); dlg = el("dialog", {className: cls, "aria-label": title, on: {close: function(){ this.remove(); if(dlg === this) dlg = null; }, click: function(e){ if(e.target === this && cls === "side") this.close(); }}}, [B("Close", "x", function(){ dlg.close(); })].concat(kids)); document.body.append(dlg); dlg.showModal(); dlg.scrollTop = 0; return dlg; }
+function openD(cls, title, kids){ if(dlg) dlg.remove(); dlg = el("dialog", {className: cls, "aria-label": title, on: {close: function(){ this.remove(); if(dlg === this) dlg = null; }, click: function(e){ if(e.target === this && cls === "side") this.close(); }}}, [B("Close", "x", function(){ dlg.close(); })].concat(kids)); document.body.append(dlg); if(soft){ dlg.classList.add("soft"); dlg.show(); } else dlg.showModal(); dlg.scrollTop = 0; return dlg; }
 function shut(){ if(dlg) dlg.close(); }
+// Your own guide opens screens through these two, and in no other way. A card it opens leaves the rest of the page usable, so you can keep talking.
+var soft = false;
+window.nsAt = function(){ return "crm." + tab; };
+window.nsGo = function(p, o){ if(!S) return false; if(document.querySelector("dialog:modal")) return true; var t = p === "person" ? "people" : p; if(!TABS.some(function(x){ return x[0] === t; }) || (t === "setup" && !can(true))) return true; shut(); if(t === "people"){ F.q = ""; F.list = ""; F.found = null; } go(t); if(p === "person"){ var open = function(){ soft = true; try { person(o.id); } finally { soft = false; } }; by(o.id) ? open() : load(true).then(open); } return true; };
 function copy(t, msg){ navigator.clipboard.writeText(t).then(function(){ toast(msg || "Copied."); }, function(){ window.prompt("Copy this:", t); }); }
 function csv(rows){ return rows.map(function(r){ return r.map(function(v){ v = v === null || v === undefined ? "" : String(v); if(/^[=+\-@\t]/.test(v) && !/^\+?[\d\s().-]+$/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n"); }
 function save(name, text){ var a = el("a", {href: URL.createObjectURL(new Blob(["\ufeff" + text], {type: "text/csv"})), download: name}); document.body.append(a); a.click(); a.remove(); }
@@ -666,5 +670,6 @@ function demo(path, b){
 if(!tok && !DEMO){ load(); } else { load(); setInterval(function(){ if(!DEMO && !dlg && !busy && !document.hidden && !$("main").contains(document.activeElement) && document.activeElement !== $("q") && !document.querySelector(".drag") && !Object.keys(F.pick).length && tab !== "setup") load(true); }, 30000); }
 })();
 </script>
+<script src="my-guide.js" defer></script>
 </body>
 </html>
