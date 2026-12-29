@@ -355,8 +355,9 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     <div class="log" id="tLog" role="log" aria-live="polite" aria-label="Conversation"></div>
     <div class="chips" id="tChips">
       <button type="button" class="sug">What does NewSites cost?</button>
-      <button type="button" class="sug">Can it answer my phone?</button>
-      <button type="button" class="sug">What can the agents do?</button>
+      <button type="button" class="sug">What can the AI employees do?</button>
+      <button type="button" class="sug">What if the AI makes a mistake?</button>
+      <button type="button" class="sug">Is my data safe?</button>
       <button type="button" class="sug">How do I get started?</button>
     </div>
     <form class="tform" id="tForm" autocomplete="off">
@@ -725,8 +726,8 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     else if (/\b(call|talk|speak|person|human|someone|book|meeting|appointment|demo)\b/i.test(text) && !/answer|phone|missed/i.test(text) && text.length <= 190) payload.message += ' (To talk to a person at NewSites, press Book a call near the bottom of the homepage and pick a time.)';   /* the voice server refuses anything over 300 */
     /* what is on sale right now, said first so every answer agrees with the pricing section. Change it when the prices change. The server keeps 500 letters of each. */
     payload.history = [
-      { role: 'user', text: 'I\'m on your pricing page. Go by this over your notes, and don\'t mention notes. On sale today, none answer phones or text callers: CRM $149 a month, $499 setup. CRM and one AI employee $299, $649 setup. Office team (CRM, four AI employees) $697, $1,500 setup. Whole office (CRM, eight, marketing) $1,297, $2,500 setup. Not open until your phone line is live: Growth answers phones, $497, $500 setup. Starter texts missed callers, $149. Custom builds: price on a call, no figure. What can I buy today?' },
-      { role: 'assistant', text: 'You can start four plans today. None answers the phone. The CRM is $149 a month plus $499 once. With one AI employee it\'s $299 plus $649. The Office team is $697 plus $1,500. The Whole office is $1,297 plus $2,500. Press the button on a plan in the pricing section. You can pay by card there for the first three, and for the Whole office you send the form. Custom builds are priced on a call. Growth, which does answer it, is $497 and not open yet. It has a free early list.' }
+      { role: 'user', text: 'I own a business and I am looking at your website. The prices on the page today, which are right: CRM $149 a month, $499 setup. CRM and one AI employee $299, $649 setup. Office team, which is the CRM and four AI employees, $697, $1,500 setup. Whole office, with eight and marketing, $1,297, $2,500 setup. Not open yet: Growth answers phones, $497, $500 setup, and Starter texts missed callers, $149. Custom builds are priced on a call.' },
+      { role: 'assistant', text: 'Thanks, those are right. The first three are paid by card with the button on the plan. For the Whole office you send the form, and you can press Book a call to talk to a person first. None of the four answers the phone or texts callers yet. What would you like to know?' }
     ].concat(tk.hist.slice(-4));
     fetch(API + '/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal, cache: 'no-store' })
       .then(function (res) {
@@ -874,15 +875,15 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
   /* ---------- screen takeover: the visitor asks for a function and the screen shows how it goes ----------
      It only illustrates the steps with sample wording. Nothing is booked, sent or posted. */
   var DEMOS = [
-    { id: 'textback', at: '#phone', re: /missed[ -]?calls?|text (them |me |people |callers? )?back/, title: 'Missed-call text-back', steps: ['A call comes in and nobody can pick up', 'The caller gets a text back in seconds', 'The AI replies and collects what they need', 'They appear in your CRM as a new lead'] },
-    { id: 'calls', at: '#phone', re: /answer(ing)? (my |the |our )?(phone|calls?)|receptionist|pick(s|ing)? up/, title: 'Call answering', steps: ['The AI says it is your AI assistant and the call may be recorded', 'It answers from your services, prices and hours', 'Anything it is unsure of goes to a person', 'The transcript is saved to your portal'] },
+    { id: 'textback', at: '#phone', re: /missed[ -]?calls?|text (them |me |people |callers? )?back/, title: 'Missed-call text-back (not open yet)', steps: ['A call comes in and nobody can pick up', 'The caller gets a text back in seconds', 'The AI replies and collects what they need', 'They appear in your CRM as a new lead'] },
+    { id: 'calls', at: '#phone', re: /answer(ing)? (my |the |our )?(phone|calls?)|receptionist|pick(s|ing)? up/, title: 'Call answering (not open yet)', steps: ['The AI says it is your AI assistant and the call may be recorded', 'It answers from your services, prices and hours', 'Anything it is unsure of goes to a person', 'The transcript is saved to your portal'] },
     { id: 'booking', at: '#workspace', re: /\bbook(ing)?\b(?! (a )?demo)|appointment|schedul/, title: 'Booking', steps: ['A caller asks for a time', 'The AI checks your real open hours', 'It books a slot that is not taken', 'You get a text and it shows on your calendar'] },
     { id: 'score', at: '#team', re: /scor(e|ing)|hot leads?|qualif/, title: 'Lead scoring', steps: ['A new inquiry arrives', 'It is scored by how ready they are to buy', 'A hot lead alerts you right away', 'It opens an urgent task for follow-up'] },
     { id: 'quote', at: '#workspace', re: /quote|estimate|follow(ing)?[ -]?up/, title: 'Quote follow-up', steps: ['A quote goes quiet', 'A follow-up is drafted for your approval', 'You approve and it goes out', 'Any reply is handed to your sales person'] },
     { id: 'reviews', at: '#workspace', re: /reviews?\b/, title: 'Review requests', steps: ['A job is marked finished', 'The customer is asked for an honest review', 'A complaint comes to you first', 'Reply drafts wait for your OK'] },
     { id: 'winback', at: '#workspace', re: /win(ning)?[ -]?back|old customers|went quiet|reactivat/, title: 'Customer win-back', steps: ['Customers who went quiet are found', 'A friendly invite is drafted', 'You approve what goes out', 'Replies come back to your CRM'] },
     { id: 'social', at: '#team', re: /social|facebook|instagram|tiktok|linkedin|\bpost(s|ing)?\b/, title: 'Social posts', steps: ['The AI writes a post for your business', 'It designs a branded visual card', 'You approve it', 'One click publishes it to your Facebook Page'] },
-    { id: 'website', at: '#pricing', re: /web ?site|landing page/, title: 'Your website', steps: ['You share your services and branding', 'A one-page site is built', 'It goes live, usually within 24 hours', 'Its forms feed your CRM'] },
+    { id: 'website', at: '#pricing', re: /web ?site|landing page/, title: 'Your website', steps: ['You share your services and branding', 'A one-page site is built', 'You check it before it goes live', 'Its forms feed your CRM'] },
     { id: 'crm', at: '#workspace', re: /\bcrm\b|contacts|pipeline|my leads/, title: 'CRM and pipeline', steps: ['Calls, forms and texts become contacts', 'Each keeps its source and history', 'You move them through stages', 'The list shows who needs you first'] }
   ];
   var CUSTOM = { id: 'custom', at: '#build', title: 'Custom agent', steps: ['You describe the job in your own words', 'The NewSites team builds it, with a quote and timeline by email', 'It is attached to your tools', 'A person on your team approves what matters'] };
