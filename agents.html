@@ -43,12 +43,13 @@ input{width:100%;max-width:560px;font:inherit;background:#17120b;color:inherit;b
 @media(max-width:520px){body{font-size:17px}.bar nav a{padding:9px 12px;font-size:12.5px}.brand{font-size:23px}.demo{padding:14px}}
 </style>
 <link rel="stylesheet" href="ns-font.css">
-<link rel="stylesheet" href="brand.css"><style>
+<link rel="stylesheet" href="brand.css?v=2"><style>
 h1{font-size:clamp(40px,6.4vw,92px)!important;max-width:9em}.side h1{font-size:clamp(36px,4.2vw,58px)!important;overflow-wrap:break-word}h2{font-size:clamp(28px,3.4vw,46px)!important;text-transform:uppercase}h3,.card h3{font-size:22px;text-transform:none!important;letter-spacing:-.02em!important;font-weight:700!important;line-height:1.15}
 .lead{color:#E6DAB6;font-size:21px;line-height:1.42}.card,.demo{border:0!important;border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 46%,rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.12)}
 .card p,.card li a{color:#E6DAB6}.card .go,.back,.tag,.k,.btn{text-transform:none!important;letter-spacing:0!important;font-size:16px!important}
 input{background:#FFFDF6!important;color:#140f04!important;border:0!important;border-radius:999px!important;min-height:62px;font-size:20px!important;padding:14px 22px!important}input::placeholder{color:#6b5c33}
 .btn{border:0!important;color:#140f04!important;background:var(--ns-gold)!important;box-shadow:var(--ns-gold-edge)}.tag{border-radius:999px}
+.wrap{max-width:1760px;padding:clamp(16px,2vw,34px) max(3vw,16px) 90px}.side h1{max-width:none}html .nsban h1{font-size:clamp(36px,5vw,84px)!important;max-width:none}a.card.emp{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;align-items:start}.emp img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#1d170c;box-shadow:0 0 0 3px rgba(212,175,55,.55)}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.side .who{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;background:#1d170c;box-shadow:0 0 0 4px #D4AF37;margin-bottom:18px}@media(min-width:1000px){.side ol,.side p{max-width:62ch}}
 </style><link rel="stylesheet" href="phone.css">
 </head>
 <body>
@@ -909,6 +910,8 @@ function h(tag,attrs){var e=document.createElement(tag);for(var k in attrs||{})e
 var NOTE='Every demo plays on sample data and sends nothing. Each agent is set up, connected to your tools and tested with you before it goes live.';
 function mkU(){var t=[],on=true,reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   return {reduce:reduce,T:function(ms,fn){if(reduce){fn();return}t.push(setTimeout(function(){if(on)fn()},ms))},stop:function(){on=false;t.forEach(clearTimeout)}}}
+var FACE='leads frontdesk booker dispatcher quotes billing paperwork reviews winback status signoff renewals cover frontdesk estimator dispatcher social research books inbox notes hiring reports handbook improver'.split(' ');
+function face(a,c){var n=UNI.indexOf(a);return h('img',{src:'brand/'+(n<0?'yours':FACE[n])+'-face.webp',alt:'',class:c||'',width:76,height:76})}
 function home(){
   var list=h('div',{class:'grid'});
   function draw(){
@@ -917,14 +920,14 @@ function home(){
       return h('div',{class:'card'},h('h3',null,n),h('ul',null,by[n].map(function(a){return h('li',null,h('a',{href:'#'+a.id},a.name))})))}));
   }
   var box=h('input',{type:'search',placeholder:'Type your industry',value:query,'aria-label':'Search industries'});box.oninput=function(){query=box.value;draw()};draw();
-  app.replaceChildren(h('h1',null,'Agents for your industry'),h('p',{class:'lead'},'Pick an employee to watch it work. Each demo plays the real steps on sample data, with the explanation beside it.'),
-    h('h2',null,'For any business'),h('div',{class:'grid'},UNI.map(function(a){return h('a',{class:'card',href:'#'+a.id},h('h3',null,a.name),h('p',null,a.problem),h('span',{class:'go'},'Watch it work'))})),
+  app.replaceChildren(h('div',{class:'nsban'},h('div',null,h('h1',null,'Agents for your industry'),h('p',null,'Pick an employee to watch it work. Each demo plays the real steps on sample data, with the explanation beside it.')),h('div',{class:'nscrew','aria-hidden':'true'},['estimator','frontdesk','research'].map(function(n){return h('img',{src:'brand/'+n+'.webp',alt:''})}))),
+    h('h2',null,'For any business'),h('div',{class:'grid'},UNI.map(function(a){return h('a',{class:'card emp',href:'#'+a.id},face(a),h('div',null,h('h3',null,a.name),h('p',null,a.problem),h('span',{class:'go'},'Watch it work')))})),
     h('h2',null,'For your industry'),box,list,h('p',{class:'note'},NOTE+' Health practices need a separate, dedicated setup before any patient information is used. Ask us.'));
 }
 function page(a){
   var host=h('div',{class:'demo'}), fn=window.NSUniDemos[a.id]||window.NSUniDemos.industry(a);
   live=mkU();fn(host,live);
-  var side=h('div',{class:'side'},h('span',{class:'tag'},a.niche),h('h1',null,a.name),h('p',{class:'lead'},a.problem),
+  var side=h('div',{class:'side'},face(a,'who'),h('span',{class:'tag'},a.niche),h('h1',null,a.name),h('p',{class:'lead'},a.problem),
     h('div',{class:'k'},'Starts when'),h('p',null,a.trigger+'.'),
     h('div',{class:'k'},'What it does'),h('ol',null,a.actions.map(function(x){return h('li',null,x)})),
     h('div',{class:'k'},'Where you stay in charge'),h('p',null,a.human),

@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>Social media | NEW SITES</title>
-<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2"><link rel="stylesheet" href="phone.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+p{margin:0}.soft{color:var(--muted)}
 .card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
 .need{border-radius:14px;background:#5B1A10;color:#FFE9E3;padding:12px 16px;margin:0 0 14px;font-weight:600}
 .flag{border-radius:14px;background:rgba(212,175,55,.16);padding:12px 16px;margin:0 0 14px}
@@ -25,9 +25,12 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 main a{color:#F2D479}.big{font-size:44px;font-weight:700;line-height:1.1}.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}.line:first-of-type{border-top:0}.line b{white-space:nowrap}
 [hidden]{display:none!important}
 body{margin:0;font:17px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}h1{font-size:clamp(34px,5vw,54px);margin:0 0 10px}h2{font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0;font-weight:700}.soft{color:var(--muted)}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #F8DE8C;outline-offset:2px}
-main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{min-height:180px}.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.post{padding:14px 0;border-top:1px solid var(--line)}
-.grp{margin:0 0 14px}.grp>b{display:block;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:600 16px/1.2 var(--ns-font);min-height:46px;padding:10px 17px;border:0;border-radius:999px;cursor:pointer;color:#FFF6DC;background:var(--ns-glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.chips button[aria-pressed=true]{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.chips button:disabled{cursor:default}
+#text{min-height:180px}#tip{margin-bottom:16px}.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.post{padding:14px 0;border-top:1px solid var(--line)}
+.grp{margin:0 0 14px}.grp>b{display:block;margin-bottom:8px}.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+/* fills the screen: apps on the left, writing on the right. On a phone it is one column */
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.cols .card{margin:0;padding:clamp(18px,2vw,30px)}.cols>div{display:grid;gap:18px;align-content:start;min-width:0}.cols h2{font-size:clamp(24px,1.8vw,30px);margin-bottom:16px}
+@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:clamp(18px,1.6vw,28px)}.cols>.b{grid-column:2;grid-row:1/3}.cols>.c{grid-column:1}.cols #about{min-height:210px}.cols.one{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.cols.one>.b{grid-column:1}.cols.one>.c{grid-column:2}}
+.chips button,.chips span{display:flex;align-items:center;gap:11px;text-align:left;font:600 16px/1.2 var(--ns-font);min-height:60px;padding:9px 12px 9px 10px;border:0;border-radius:18px;color:#FFF6DC;background:rgba(255,246,220,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);min-width:0}.chips button{cursor:pointer;transition:background .15s}.chips button:hover{background:rgba(255,246,220,.14)}.chips button[aria-pressed=true]{color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}.chips img{flex:none;width:40px;height:40px;border-radius:11px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.35)}.apphead{display:flex;align-items:center;gap:14px}.apphead img{width:46px;height:46px;border-radius:13px;flex:none}.cols .apphead{margin-bottom:16px}.cols .apphead h2{margin:0;min-width:0;overflow-wrap:anywhere}.chips button:disabled{cursor:default}
 #out{scroll-margin-top:80px}.add{position:relative;margin:0;overflow:hidden}.add input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.add:focus-within{outline:3px solid #F8DE8C;outline-offset:3px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .pics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.pics div{position:relative}.pics img{display:block;width:104px;height:104px;object-fit:cover;border-radius:14px}.pics button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}.pics button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#140f04;color:#FFF6DC;font:700 20px/1 var(--ns-font)}
@@ -36,12 +39,16 @@ main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{
 .count{font-size:15px;margin-top:6px}.count.over{color:#FFB4A3;font-weight:600}
 .fbtop h2{margin:0 0 6px;outline:none}.fbtag{margin:0 0 6px;font-weight:700;color:#F2D479}.fbtip{margin:14px 0 0}.fbpage{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,246,220,.14)}.soft+.fbpage{margin-top:14px}.fbpage>div{min-width:0;overflow-wrap:anywhere}.fbpage b,.fbpage a{display:block}.fbpage a{padding:10px 0}
 .flag ul{margin:6px 0 0;padding-left:1.2em}.flag li{padding:2px 0}
-@media(max-width:520px){.go .btn{width:100%}}
+@media(max-width:520px){.go .btn{width:100%}.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chips button,.chips span{min-height:54px;font-size:15px;gap:9px;padding:7px 8px}.chips img{width:34px;height:34px}}@media(max-width:350px){.chips button,.chips span{font-size:14px;gap:6px;padding:7px}.chips img{width:28px;height:28px;border-radius:8px}#app-marketplace{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="chat.html">Team chat</a><a href="portal.html">Client portal</a></div></header>
-<main id="app"><h1>Social media</h1><p class="soft">Loading</p></main>
+<main class="nswide">
+<div class="nsban"><div><h1>Social media</h1><p id="lead">Loading</p></div><div class="nscrew" aria-hidden="true"><img src="brand/winback.webp" alt=""><img src="brand/social.webp" alt=""><img src="brand/reviews.webp" alt=""></div></div>
+<div id="app"></div>
+<footer class="nsfoot"><a href="index.html"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEW SITES</a><span>App names and icons belong to their owners.</span></footer>
+</main>
 <div id="toast" role="status" hidden></div>
 <script>
 (function(){
@@ -65,12 +72,16 @@ function login(){ S = null;
     fetch("https://164.92.110.116.nip.io/billing/portal-link", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: v}), credentials: "omit"}).then(function(r){ if(r.status === 429) throw new Error("slow"); return r.json().then(function(j){ if(!r.ok || !j.ok) throw new Error("failed"); }); })
       .then(function(){ go.textContent = "Sent"; say.textContent = "If that email is on a NEW SITES account, your link is on its way. Open it, then tap Social media in the menu. Check your spam folder too."; })
       .catch(function(x){ go.disabled = false; go.textContent = "Email me my link"; say.textContent = x.message === "slow" ? "Too many tries. Please wait 10 minutes." : "That didn’t send. Try again in a moment."; }); }
-  $("app").replaceChildren(el("h1", {textContent: "Social media"}), el("p", {style: "margin-bottom:22px", textContent: "This page opens with your private sign-in link. Type the email on your account and we’ll send it to you."}),
-    el("form", {className: "card go", noValidate: true, on: {submit: send}}, [el("label", {}, ["Your email", mail]), go, say]), el("a", {href: "portal.html", textContent: "Go to the client portal"})); }
+  $("lead").textContent = "This page opens with your private sign-in link. Type the email on your account and we’ll send it to you.";
+  $("app").replaceChildren(el("div", {className: "cols"}, [el("div", {}, [el("form", {className: "card go", noValidate: true, on: {submit: send}}, [el("h2", {textContent: "Open your page"}), el("label", {}, ["Your email", mail]), go, say]), el("a", {href: "portal.html", textContent: "Go to the client portal"})]),
+    el("section", {className: "card b"}, [el("h2", {textContent: "It writes for all of these"}), el("div", {className: "chips"}, APPS.map(function(a){ return el("span", {}, [logo(a), a[1]]); }))])])); }
 function load(){ return api("/").then(function(j){ S = j; }); }
 /* id, name, group, where its own "new post" page is. The server decides which parts each app gets. */
 var APPS = [["facebook", "Facebook", 0, "https://www.facebook.com/"], ["instagram", "Instagram", 0, "https://www.instagram.com/"], ["linkedin", "LinkedIn", 0, "https://www.linkedin.com/feed/"], ["tiktok", "TikTok", 0, "https://www.tiktok.com/upload"], ["x", "X", 0, "https://x.com/compose/post"], ["discord", "Discord", 0, "https://discord.com/channels/@me"], ["reddit", "Reddit", 0, "https://www.reddit.com/submit"],
   ["ebay", "eBay", 1, "https://www.ebay.com/sl/sell"], ["offerup", "OfferUp", 1, "https://offerup.com/"], ["marketplace", "Facebook Marketplace", 1, "https://www.facebook.com/marketplace/create/item"], ["amazon", "Amazon", 1, "https://sellercentral.amazon.com/"], ["etsy", "Etsy", 1, "https://www.etsy.com/your/shops/me/listing-editor/create"], ["depop", "Depop", 1, "https://www.depop.com/products/create/"], ["poshmark", "Poshmark", 1, "https://poshmark.com/create-listing"], ["mercari", "Mercari", 1, "https://www.mercari.com/sell/"], ["grailed", "Grailed", 1, "https://www.grailed.com/sell/new"], ["tiktokshop", "TikTok Shop", 1, "https://seller-us.tiktok.com/"]];
+/* Each logo is made once and reused, so the pictures don't blink when the page redraws. */
+var PIC = {marketplace: "facebook", tiktokshop: "tiktok"}, LOGO = {};
+function logo(a, big){ var k = a[0] + (big ? "+" : ""); return LOGO[k] = LOGO[k] || el("img", {src: "brand/apps/" + (PIC[a[0]] || a[0]) + ".webp", alt: "", width: 40, height: 40}); }
 var app = APPS[0], about = "", price = "", cond = "", pics = [], DONE = {};
 function size(t, x){ return x ? Array.from(t.replace(/https?:\/\/\S+/g, "12345678901234567890123")).length : t.length; }
 function shrink(img, side, q){ var k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"), g; c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k)); g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
@@ -143,23 +154,24 @@ function pageCard(f){
 }
 function draw(){
   var f = S.facebook, d = DONE[app[0]], sell = app[2], pc = pageCard(f), focus = document.activeElement && document.activeElement.id;
-  function chips(g){ return el("div", {className: "chips", role: "group", ariaLabel: g ? "Selling apps" : "Social apps"}, APPS.filter(function(a){ return a[2] === g; }).map(function(a){ return el("button", {type: "button", id: "app-" + a[0], textContent: a[1], disabled: !!busy, ariaPressed: String(a === app), on: {click: function(){ app = a; draw(); }}}); })); }
-  $("app").replaceChildren(el("h1", {textContent: "Social media"}), el("p", {className: "soft", id: "lead", textContent: S.writer ? "Pick an app and say what it’s about. The AI writes the whole posting, and you copy it in." : "Say what it’s about. The AI writes the post, and you copy it in."}),
-    pc ? el("section", {className: "card", id: "fbcard"}, pc) : "",
-    el("section", {className: "card"}, [
-      S.writer ? el("div", {className: "grp"}, [el("b", {textContent: "Social"}), chips(0)]) : null, S.writer ? el("div", {className: "grp", style: "margin-bottom:20px"}, [el("b", {textContent: "Selling"}), chips(1)]) : null,
+  function chips(g){ return el("div", {className: "chips", role: "group", ariaLabel: g ? "Selling apps" : "Social apps"}, APPS.filter(function(a){ return a[2] === g; }).map(function(a){ return el("button", {type: "button", id: "app-" + a[0], disabled: !!busy, ariaPressed: String(a === app), on: {click: function(){ app = a; draw(); }}}, [logo(a), a[1]]); })); }
+  $("lead").textContent = S.writer ? "Pick an app and say what it’s about. The AI writes the whole posting, and you copy it in." : "Say what it’s about. The AI writes the post, and you copy it in.";
+  var left = [pc ? el("section", {className: "card", id: "fbcard"}, pc) : null, S.writer ? el("section", {className: "card", id: "pick"}, [el("h2", {textContent: "Where is it going?"}), el("div", {className: "grp"}, [el("b", {textContent: "Social"}), chips(0)]), el("div", {className: "grp", style: "margin:20px 0 0"}, [el("b", {textContent: "Selling"}), chips(1)])]) : null].filter(Boolean);
+  $("app").replaceChildren(el("div", {className: left.length ? "cols" : "cols one"}, [left.length ? el("div", {}, left) : null, el("div", {className: "b"}, [
+    el("section", {className: "card", id: "write"}, [
+      el("div", {className: "apphead"}, [logo(app, 1), el("h2", {textContent: "New " + app[1] + (sell ? " listing" : " post")})]),
       el("label", {}, [sell ? "What are you selling?" : "What is it about?", el("textarea", {id: "about", maxLength: S.writer ? 1500 : 600, value: about, placeholder: sell ? "Example: canvas work jacket, men’s large, small mark on the left cuff" : "Example: deck was soft and unsafe on Monday, by Friday we put in new joists and a wider stair, the family ate dinner out there", on: {input: function(){ about = this.value; }}})]),
       S.writer ? el("p", {className: "soft", id: "tip", textContent: sell ? "It only writes what you tell or show it. Say the size, what’s included and any flaws." : "The more you tell it, the better it reads. Say what changed, how long it took and who it was for."}) : null,
       sell ? el("div", {className: "pair"}, [el("label", {}, ["Price", el("input", {id: "price", type: "text", inputMode: "decimal", maxLength: 40, value: price, placeholder: "Example: $48", on: {input: function(){ price = this.value; }}})]), el("label", {}, ["Condition", el("select", {id: "cond", on: {change: function(){ cond = this.value; }}}, [["", "Pick one"], ["New", "New"], ["Like new", "Like new"], ["Good", "Good"], ["Worn", "Worn"], ["For parts", "For parts"]].map(function(o){ return el("option", {value: o[0], textContent: o[1], selected: o[0] === cond}); }))])]) : null,
       S.writer || f.page ? el("div", {style: "margin-bottom:14px"}, pics.length < 4 ? [el("label", {className: "btn add"}, [pics.length ? "Add more photos" : "Add photos", el("input", {id: "file", type: "file", multiple: !!S.writer, disabled: !!busy, accept: "image/png,image/jpeg,image/webp", on: {change: function(){ addPics(this.files); }}})]), el("p", {className: "soft", style: "font-size:15px;margin-top:8px", textContent: S.writer ? "Up to 4. The AI only describes what it can see." : "Optional."})] : [el("p", {className: "soft", textContent: "You’ve added 4 photos. Remove one to swap it."})]) : null,
       pics.length ? el("div", {className: "pics"}, pics.map(function(p, i){ return el("div", {}, [el("img", {src: p.small, alt: "Photo " + (i + 1)}), el("button", {type: "button", ariaLabel: "Remove photo " + (i + 1), disabled: !!busy, on: {click: function(){ pics.splice(i, 1); draw(); }}}, [el("span", {textContent: "×", ariaHidden: "true"})])]); })) : null,
       el("div", {className: "row go"}, [btn(busy === "write" ? "Writing" : d ? "Write it again" : "Write my " + app[1] + (sell ? " listing" : " post"), write, d ? "" : "gold")])]),
-    d ? result(d, f) : "",
-    S.posts.length ? el("section", {className: "card"}, [el("h2", {textContent: "Posted"})].concat(S.posts.map(function(p){ return el("div", {className: "post"}, [el("p", {className: "soft", textContent: new Date(p.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}), el("p", {className: "said", textContent: p.text}), p.link ? el("a", {href: p.link, target: "_blank", rel: "noopener", textContent: "See it on Facebook"}) : null]); }))) : "");
+    d ? result(d, f) : null]),
+    S.posts.length ? el("section", {className: "card c"}, [el("h2", {textContent: "Posted"})].concat(S.posts.map(function(p){ return el("div", {className: "post"}, [el("p", {className: "soft", textContent: new Date(p.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}), el("p", {className: "said", textContent: p.text}), p.link ? el("a", {href: p.link, target: "_blank", rel: "noopener", textContent: "See it on Facebook"}) : null]); }))) : null]));
   if(draw.to && !busy && d){ draw.to = false; var h = $("out").querySelector("h2"); h.style.outline = "none"; h.focus({preventScroll: true}); $("out").scrollIntoView({block: "start"}); }
   else if(focus && $(focus)) $(focus).focus({preventScroll: true});
 }
-if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ draw(); if(back && back.ok && S.facebook.page && !S.facebook.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("app").replaceChildren(el("p", {textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
+if(!tok) login(); else (back && back[1] !== "cancelled" ? api("/finish", {state: back[1]}).then(function(){ back.ok = 1; misses(0); }, missed) : Promise.resolve(back && (note = "cancelled"))).then(load).then(function(){ draw(); if(back && back.ok && S.facebook.page && !S.facebook.choices.length) toast("Connected to " + S.facebook.page.name + "."); if(back && $("fbh")) $("fbh").focus({preventScroll: true}); }).catch(function(e){ if(e.status === 401) return login(); $("lead").textContent = "This page didn’t open."; $("app").replaceChildren(el("p", {style: "margin-bottom:14px", textContent: e.message}), btn("Try again", function(){ location.reload(); })); });
 })();
 </script>
 </body>

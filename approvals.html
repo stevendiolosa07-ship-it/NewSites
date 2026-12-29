@@ -7,14 +7,14 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>Approvals | NEW SITES</title>
-<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font:17px/1.5 var(--ns-font);min-height:100vh;-webkit-font-smoothing:antialiased}
-main{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) max(3vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.sides{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start}.sides:has(>aside[hidden]){grid-template-columns:minmax(0,1fr)}#rest{display:block;width:min(100%,760px);height:auto;margin:0 auto}
+@media(max-width:900px){.sides{grid-template-columns:minmax(0,1fr)}}
 h1{font-size:clamp(34px,5vw,58px);margin:0 0 10px}h2{font-size:26px;margin:0 0 14px}h3{font-size:19px;margin:0;font-weight:700}
-p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+p{margin:0}.soft{color:var(--muted)}
 .card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}.top time{color:var(--muted);font-size:15px}
 .by{color:var(--muted);font-size:16px;margin:2px 0 14px}
@@ -41,13 +41,17 @@ fieldset{border:0;margin:0;padding:0;min-width:0}.ai{display:grid;grid-template-
 </head>
 <body>
 <header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="portal.html">Client portal</a></div></header>
-<main>
-<section aria-live="polite"><h1 id="h">Loading</h1><p class="soft" id="lead"></p><div id="wait"></div><details id="oldBox" hidden><summary>Finished</summary><div id="old"></div></details></section>
+<main class="nswide">
+<div class="nsban"><div aria-live="polite"><h1 id="h">Loading</h1><p id="lead"></p></div><div class="nscrew" aria-hidden="true"><img src="brand/inbox.webp" alt=""><img src="brand/signoff.webp" alt=""><img src="brand/quotes.webp" alt=""></div></div>
+<div class="sides">
+<section aria-live="polite"><div id="wait"></div><details id="oldBox" hidden><summary>Finished</summary><div id="old"></div></details></section>
 <aside id="side" hidden>
 <div class="card"><h2>Give your team a job</h2><form id="job"><label>What needs doing?<textarea id="said" rows="3" maxlength="600" required placeholder="Example: follow up with Dana about the water heater quote"></textarea></label><label>Who is it about?<select id="who"><option value="">Nobody in particular</option></select></label><button class="btn gold" id="jobGo">Write a draft</button></form></div>
 <div class="card" id="aiBox" hidden><h2 id="aiH">Which AI writes your drafts</h2><fieldset id="ais" aria-labelledby="aiH"></fieldset></div>
 <div class="card"><h2>Your AI employees</h2><p class="soft" style="font-size:16px;margin-bottom:8px">Switch on the jobs you want done. Every text waits here for you first.</p><div id="books"></div></div>
 </aside>
+</div>
+<footer class="nsfoot"><a href="index.html"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEW SITES</a><span>Nothing goes out until you say so.</span></footer>
 </main>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -134,15 +138,16 @@ function draw(force){
   $("h").textContent = !S.enabled ? "Not switched on yet" : n ? n + " waiting for you" : "Nothing waiting";
   $("lead").textContent = !S.enabled ? "NEW SITES switches your AI employees on when your setup is ready. You’ll approve their work here." : !S.ai_on ? "Auto-AI is off, so nothing new is written or sent. Switch it back on in the portal under Settings." : n ? "Your AI employees wrote these. Nothing goes out until you say so." : "When an AI employee writes something, it waits here for your OK.";
   live.sort(function(a, b){ return (b.needs_human ? 1 : 0) - (a.needs_human ? 1 : 0); });
-  $("wait").replaceChildren.apply($("wait"), live.map(card));
+  if(live.length || !$("rest")) $("wait").replaceChildren.apply($("wait"), live.length ? live.map(card) : [team("rest")]);
   $("oldBox").hidden = !rest.length; $("old").replaceChildren.apply($("old"), rest.map(function(x){ var a = x.actions.filter(function(a){ return a.type === "send_sms"; })[0]; return el("div", {className: "done"}, [el("span", {textContent: who(x) + ": " + (x.result || (a ? (a.state === "sent" ? (a.by_hand ? "you texted them" : "text sent") : a.state === "blocked" ? "blocked, they don’t want texts" : a.state === "expired" ? "expired" : "not sent") : "done"))}), el("time", {className: "soft", textContent: ago(x.created_at)})]); }));
   $("side").hidden = !S.enabled;
   if(typing){ var t = document.querySelector('textarea[data-key="' + typing + '"]'); if(t){ t.focus(); t.setSelectionRange(at[0], at[1]); } }
 }
+function team(x){ return el("img", {src: "brand/hero-hd.webp", alt: "", id: x || "", width: 3200, height: 1673}); }
 function login(wrong){
   if($("key")) return; tok = ""; try { sessionStorage.removeItem(KEY); } catch(e){}
   var box = el("input", {id: "key", type: "password", name: "portal-token", autocomplete: "off", required: true, spellcheck: false});
-  $("wait").replaceChildren(el("form", {className: "card", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), m = /token=([^&\s]+)/.exec(v); if(m) v = decodeURIComponent(m[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(x){} $("wait").replaceChildren(); $("h").textContent = "Loading"; $("lead").textContent = ""; load(); }}}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That key didn’t work. Check it and try again."}) : null, el("label", {}, ["Private key or private link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open my approvals"})]));
+  $("wait").replaceChildren(el("div", {className: "nsin"}, [el("form", {className: "card", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), m = /token=([^&\s]+)/.exec(v); if(m) v = decodeURIComponent(m[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(x){} $("wait").replaceChildren(); $("h").textContent = "Loading"; $("lead").textContent = ""; load(); }}}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That key didn’t work. Check it and try again."}) : null, el("label", {}, ["Private key or private link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open my approvals"})]), team()]));
 }
 var shown = "";
 function load(){

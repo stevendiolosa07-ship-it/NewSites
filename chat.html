@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <title>Team chat | NEW SITES</title>
 <link rel="manifest" href="chat.webmanifest"><link rel="apple-touch-icon" href="brand/chat-192.png"><link rel="icon" href="brand/chat-192.png"><meta name="apple-mobile-web-app-title" content="NewSites Chat"><meta name="theme-color" content="#0C0A06">
-<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2"><link rel="stylesheet" href="phone.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
@@ -38,6 +38,8 @@ body{margin:0;font:17px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}h1
 .ring{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;background:linear-gradient(135deg,#3a2c0b,#17120b 60%);border-bottom:1px solid var(--line2)}.ring[hidden]{display:none}.ring>div:first-child{flex:1 1 190px;min-width:0}.ring b{display:block;font-size:18px;overflow-wrap:anywhere}.ring .soft{font-size:15px}.ring .row{margin:0;gap:10px;flex:0 1 auto}.ring .btn{min-height:48px}.ring .end{background:#B3261E!important;color:#fff!important;box-shadow:none}
 @media(max-width:480px){.bar{padding:8px 10px;gap:7px}.bar .btn{padding:8px 12px}.ring .row{width:100%}.ring .btn{flex:1}#log{padding:14px 12px}#send{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}#send .row{gap:8px}.chip{padding:8px 13px}#pane{padding:20px 14px 48px}}@media(max-height:480px){.nsnav{display:none}.bar{min-height:52px;padding-block:4px}#send textarea{min-height:44px;padding-block:8px}}
 .back{display:none!important}@media(max-width:800px){#app{grid-template-columns:minmax(0,1fr)}#list{border:0}body.open #list{display:none}body:not(.open) #room{display:none}.back{display:inline-flex!important}}
+/* signed out: the banner and the team fill the screen */
+@media(min-width:0){body.gate #app{grid-template-columns:minmax(0,1fr);overflow:auto}body.gate #list{display:none}body.gate #room{display:block}body.gate #pane{max-width:1760px;margin:0 auto;padding-inline:max(3vw,16px);overflow:visible}}
 </style>
 </head>
 <body>
@@ -72,18 +74,19 @@ function bad(e){ if(e.status === 401) return gate(true); toast(e.message); }
 function run(p, ok){ if(busy) return; busy = true; p().then(ok).catch(bad).then(function(){ busy = false; }); }
 
 function gate(wrong){
-  if(wrong){ tok = ""; keep(KEY, ""); } S = null; clearTimeout(poll); document.body.classList.add("open"); $("list").replaceChildren();
+  if(wrong){ tok = ""; keep(KEY, ""); } S = null; clearTimeout(poll); document.body.classList.add("open", "gate"); $("list").replaceChildren();
   var box = el("input", {type: "text", autocomplete: "off", spellcheck: false, required: true});
-  $("room").replaceChildren(el("div", {id: "pane"}, [el("h1", {textContent: "Team chat"}), wrong ? el("p", {className: "need", role: "alert", textContent: "That link doesn’t work any more. Ask your admin for a new one."}) : null,
+  $("room").replaceChildren(el("div", {id: "pane", className: "nswide"}, [el("div", {className: "nsban"}, [el("div", {}, [el("h1", {textContent: "Team chat"}), el("p", {textContent: "Your people and your AI employees in one place."})]), el("div", {className: "nscrew", ariaHidden: "true"}, ["texter", "frontdesk", "booker"].map(function(n){ return el("img", {src: "brand/" + n + ".webp", alt: ""}); }))]),
+    el("div", {className: "nsin"}, [el("div", {className: "card"}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That link doesn’t work any more. Ask your admin for a new one."}) : null,
     el("form", {on: {submit: function(e){ e.preventDefault(); var t = grab(box.value); if(!t) return toast("That isn’t a team chat link."); tok = t; keep(KEY, t); start(); }}}, [el("label", {}, ["Paste your personal chat link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open chat"})]),
-    el("p", {className: "soft", style: "margin-top:22px"}, ["Is this your account? ", el("a", {href: "portal.html", textContent: "Sign in to the client portal"}), ", then open Team chat there."])]));
+    el("p", {className: "soft", style: "margin-top:22px"}, ["Is this your account? ", el("a", {href: "portal.html", textContent: "Sign in to the client portal"}), ", then open Team chat there."])]), el("img", {src: "brand/hero-hd.webp", alt: "", width: 3200, height: 1673})])]));
 }
 function start(){
   if(!tok && portal){ var p = portal; tok = p; return api("/device", {}).then(function(j){ tok = j.token; keep(KEY, tok); return start(); }).catch(function(e){ tok = ""; gate(false); if(e.status !== 401) toast(e.message); }); }
   if(!tok) return gate(false);
   return load().then(function(){ var want = new URLSearchParams(location.search).get("c"); if(want && S.chats.some(function(c){ return c.id === want; })) open(want); else if(S.chats.length && (innerWidth > 800 || (S.me.guest && S.chats.length === 1))) open(S.chats[0].id); else home(); }).catch(function(e){ if(e.status === 401) return gate(true); $("room").replaceChildren(el("div", {id: "pane"}, [el("p", {textContent: e.message}), btn("Try again", start)])); document.body.classList.add("open"); });
 }
-function load(){ return api("/").then(function(j){ var was = S && JSON.stringify(S); S = j; S.chats.forEach(function(c){ if(!c.call) delete noRing[c.id]; }); if(was !== JSON.stringify(S)) list(); }); }
+function load(){ return api("/").then(function(j){ document.body.classList.remove("gate"); var was = S && JSON.stringify(S); S = j; S.chats.forEach(function(c){ if(!c.call) delete noRing[c.id]; }); if(was !== JSON.stringify(S)) list(); }); }
 function list(){
   var rows = S.chats.slice().sort(function(a, b){ return (b.last ? Date.parse(b.last.at) : 0) - (a.last ? Date.parse(a.last.at) : 0); }).map(function(c){
     var fresh = c.id !== cur && c.last && c.last.n > (seenN[c.id] || 0), tag = c.call ? "On a call: " : fresh ? "New: " : "";

@@ -7,14 +7,14 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
 <title>Results | NEW SITES</title>
-<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font:17px/1.5 var(--ns-font);min-height:100vh;-webkit-font-smoothing:antialiased}
-main{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) max(3vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.sides{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start}.sides:has(>aside[hidden]){grid-template-columns:minmax(0,1fr)}.list2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}.list2 .card{margin:0}
+@media(max-width:900px){.sides{grid-template-columns:minmax(0,1fr)}}
 h1{font-size:clamp(34px,5vw,58px);margin:0 0 10px}h2{font-size:26px;margin:0 0 14px}h3{font-size:19px;margin:0;font-weight:700}
-p{margin:0}.soft{color:var(--muted)}#lead{margin-bottom:26px;max-width:56ch}
+p{margin:0}.soft{color:var(--muted)}
 .card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(18px,2.4vw,26px);margin-bottom:18px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}.top time{color:var(--muted);font-size:15px}
 .by{color:var(--muted);font-size:16px;margin:2px 0 14px}
@@ -50,9 +50,13 @@ main a.btn.gold{color:#140f04}</style>
 </head>
 <body>
 <header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="credits.html">Credits</a><a href="portal.html">Client portal</a></div></header>
-<main>
-<section aria-live="polite"><h1 id="h">Loading</h1><p class="soft" id="lead"></p><div id="list"></div></section>
+<main class="nswide">
+<div class="nsban"><div aria-live="polite"><h1 id="h">Loading</h1><p id="lead"></p></div><div class="nscrew" aria-hidden="true"><img src="brand/booker.webp" alt=""><img src="brand/frontdesk.webp" alt=""><img src="brand/reports.webp" alt=""></div></div>
+<div class="sides">
+<section aria-live="polite"><div id="list" class="list2"></div></section>
 <aside id="side" hidden></aside>
+</div>
+<footer class="nsfoot"><a href="index.html"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEW SITES</a><span>Every booked job comes with the call that proves it.</span></footer>
 </main>
 <div class="stage" id="in" hidden><div id="inbox"></div><img class="pic" src="brand/hero-hd.webp" alt=""></div>
 <div id="toast" role="status" hidden></div>
