@@ -1309,7 +1309,13 @@ body{overflow-x:hidden}
 .lw .ws-side .nav-more svg{width:15px;height:15px;flex:0 0 auto;fill:currentColor}.lw.lw-collapsed .ws-side .nav-more{justify-content:center;padding:9px 0}.lw.lw-collapsed .ws-side .nav-more .lbl-t{display:none}
 @media(max-width:760px){.lw.lw .ws-side .nav-more svg{width:21px;height:21px}}
 .lw .p-login[hidden]{display:none!important}
-.lw .p-login #portalLostEmail{background:#FFFDF6!important;color:#140f04!important;border:0!important;min-height:54px;color-scheme:light;font-size:16px}
+.p-login-err:empty{min-height:0;margin:0}.lw .p-login .p-login-err{font-size:16px;line-height:1.4}
+/* the one login button: gold at the top of the left bar until you are in, then Log out at the bottom */
+.lw .ws-side .ws-log{flex:none;min-height:44px}.lw .ws-side .ws-log[hidden]{display:none}
+.lw .ws-side .ws-log.in{margin:2px 0 8px;justify-content:center;color:#140f04;background:var(--ns-gold);box-shadow:var(--ns-gold-edge);border-radius:999px;font-weight:700}.lw .ws-side .ws-log.in:hover{filter:brightness(1.08)}.lw .ws-side .ws-log.in svg{opacity:1}
+.lw .ws-side .ws-log:not(.in){position:sticky;bottom:-14px;z-index:2;margin-top:8px;background:#1b160d;border:1px solid rgba(255,246,220,.18);color:#FFF6DC}.lw .ws-side .ws-log:not(.in):hover{background:#2a2213}
+.lw .ws-side .ws-log:focus-visible{outline:2px solid #FFF6DC;outline-offset:2px}
+@media(max-width:760px){.lw.lw .ws-side .ws-log svg.ic{width:21px;height:21px}.lw.lw .ws-side .ws-log.in{border-radius:16px}.lw.lw .ws-side #portalSignOut.ws-log:not(.in){position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));margin-top:6px}}
 .p-lost-btn{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#F8DE8C;font:600 16px/1.3 var(--ns-sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.p-lost-btn:focus-visible{outline:2px solid #F8DE8C;outline-offset:2px;border-radius:8px}
 .p-login-err.ok{color:#8fe3b5}
 </style>
@@ -1337,29 +1343,19 @@ body{overflow-x:hidden}
 @media (max-width:760px){.lw .ws-org{display:flex;flex:0 0 auto;padding:0;gap:2px}.lw .ws-org .ws-org-name{display:none}.lw .ws-head .hint,.lw .ws-head .meta,.lw .ws-head .p-so-text,.lw .ws-head .ws-auto span{display:none}}
 </style>
 <div class="portal" id="portal">
-  <div class="lw" id="lw"><div class="mac-lid"><span class="mac-cam"></span><div class="mac-screen" id="macScreen"><div class="ws"><aside class="ws-side" aria-label="Workspace navigation"><div class="ws-org"><a class="ws-home" href="index.html" title="Back to the main page"><span class="ws-logo"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg></span><span class="ws-org-name">NewSites</span></a><a class="p-exit" href="index.html" id="portalExit" title="Back to the main page" aria-label="Back to the main page">&larr;</a></div><nav class="ws-nav" id="portalNav" aria-label="Client portal"><button type="button" class="ws-item ws-stage" data-stage="0" style="--c:#a9aec2"><span class="cnt">0</span>To-do</button><button type="button" class="ws-item ws-stage" data-stage="1" style="--c:#7db4ff"><span class="cnt">0</span>In progress</button><button type="button" class="ws-item ws-stage" data-stage="2" style="--c:#F2D479"><span class="cnt">0</span>In review</button><button type="button" class="ws-item ws-stage" data-stage="3" style="--c:#52d28c"><span class="cnt">0</span>Complete</button><div class="ws-group">Every day</div><button type="button" class="p-link ws-item" data-tab="overview" title="Overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="lbl-t">Overview</span></button><button type="button" class="p-link ws-item active" aria-current="page" data-tab="company" title="Company Tasks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><span class="lbl-t">Company Tasks</span><span class="cnt p-sn" data-cnt="company"></span></button><button type="button" class="p-link ws-item" data-tab="scheduling" title="Scheduling"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span class="lbl-t">Scheduling</span></button><button type="button" class="p-link ws-item" data-tab="crm" title="CRM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><circle cx="12" cy="10" r="2.4"/><path d="M8 17c.6-2 2-3 4-3s3.4 1 4 3"/></svg><span class="lbl-t">CRM</span></button><a class="p-link ws-item" id="nsPosts" href="posts.html" title="Social media"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.7l6.9-3.9M8.3 13.3l6.9 3.9"/></svg><span class="lbl-t">Social media</span></a><a class="p-link ws-item ns-ai" id="nsWork" href="work.html" title="AI employees" onclick="try{this.search=sessionStorage.getItem('portal_token')?'':'?demo=1'}catch(e){}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="12" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.6 6H12a3 3 0 0 1 3 3v3M8.6 18H12a3 3 0 0 0 3-3v-3"/></svg><span class="lbl-t">AI employees</span></a><a class="p-link ws-item" id="nsApprove" href="approvals.html" title="Approvals"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg><span class="lbl-t">Approvals</span><span class="cnt" id="nsApproveN"></span></a><a class="p-link ws-item" id="nsChat" href="chat.html" title="Team chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="lbl-t">Team chat</span></a><button type="button" class="p-link ws-item" data-tab="settings" title="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h8M17 7h2M5 17h2M11 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lbl-t">Settings</span></button><button type="button" class="ws-item nav-more" id="navMore" aria-expanded="false" aria-controls="portalNav"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.5" cy="8" r="1"/></svg><span class="lbl-t">More tools</span></button><div class="ws-group nav-adv">Your team</div><button type="button" class="p-link nav-adv ws-item" data-tab="team" title="Team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M16.5 14c2.4 0 3.8 1.2 4.3 3.6"/></svg><span class="lbl-t">Team</span><span class="cnt p-sn" data-cnt="team"></span></button><button type="button" class="p-link nav-adv ws-item" data-tab="agent" title="Agent Tasks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.5 13h.01M14.5 13h.01M9 16h6"/></svg><span class="lbl-t">Agent Tasks</span><span class="cnt p-sn" data-cnt="agent"></span></button><div class="ws-group nav-adv">Business</div><button type="button" class="p-link nav-adv ws-item" data-tab="leads" title="Lead Generation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 1v-7z"/></svg><span class="lbl-t">Lead Generation</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="growth" title="Growth"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg><span class="lbl-t">Growth</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="voice" title="AI Voice & SMS"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l1.5 4-2 1.5a10 10 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg><span class="lbl-t">AI Voice &amp; SMS</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="social" title="Social Engine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 11l6.6-4M8.2 13l6.6 4"/></svg><span class="lbl-t">Social Engine</span></button><div class="ws-group nav-adv">Money</div><button type="button" class="p-link nav-adv ws-item" data-tab="finance" title="Finance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg><span class="lbl-t">Finance</span></button><a class="p-link nav-adv ws-item" id="nsResults" href="results.html" title="Results"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span class="lbl-t">Results</span></a><a class="p-link nav-adv ws-item" id="nsCredits" href="credits.html" title="Credits"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5h-3.6a1.6 1.6 0 000 3.2h2.2a1.6 1.6 0 010 3.2H9.3"/></svg><span class="lbl-t">Credits</span></a><button type="button" class="p-link nav-adv ws-item" data-tab="forecast" data-gated title="Forecast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/><path d="M16 6h3v3"/></svg><span class="lbl-t">Forecast</span></button><div class="ws-group nav-adv">Advanced</div><button type="button" class="p-link nav-adv ws-item" data-tab="ops" title="Operations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span class="lbl-t">Operations</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="war" title="War Room"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span class="lbl-t">War Room</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="modules" title="Modules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span class="lbl-t">Modules</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="automations" data-gated title="Automations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><span class="lbl-t">Automations</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="roles" data-gated title="Access & Roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lbl-t">Access &amp; Roles</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="audit" data-gated title="Audit Log"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="lbl-t">Audit Log</span><span class="cnt p-sn" data-cnt="audit"></span></button></nav><div class="ws-foot"><b id="wsDone">0</b> tasks completed this session by humans and agents together.</div></aside><div class="ws-main"><div class="ws-head"><button type="button" class="ws-col-btn" id="lwCollapse" aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><h4 id="wsTitle">Company Tasks</h4><span class="meta" id="wsMeta"></span><span class="hint" id="wsHint"></span><div class="lw-act"><span class="lw-prev" id="lwPrev" hidden><span id="lwPrevT"></span><button type="button" id="lwPrevX">Exit</button></span><button type="button" class="lw-btn" id="wsNew" hidden>+ New task</button><button class="ws-auto" id="wsAuto" type="button" aria-live="polite" hidden><i></i><span id="wsAutoTx">Agents working</span></button><span class="p-ai" id="portalAi" hidden><i aria-hidden="true"></i><span id="portalAiText">AI ON</span></span><div class="p-actions"><a class="p-signout ns-ap" href="approvals.html">Approvals<b id="nsApproveN2" hidden></b></a><button type="button" class="p-signout" id="portalSignOut" aria-label="Sign out" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 5 13.5 8l-3 3M13 8H6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-so-text" id="portalSoText">Sign out</span></button></div></div></div><div class="ws-scroll" id="wsScroll"><main class="p-main" id="portalMain" tabindex="-1">
+  <div class="lw" id="lw"><div class="mac-lid"><span class="mac-cam"></span><div class="mac-screen" id="macScreen"><div class="ws"><aside class="ws-side" aria-label="Workspace navigation"><div class="ws-org"><a class="ws-home" href="index.html" title="Back to the main page"><span class="ws-logo"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg></span><span class="ws-org-name">NewSites</span></a></div><button type="button" class="ws-item ws-log" id="portalSignOut" hidden><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 5 13.5 8l-3 3M13 8H6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl-t" id="portalSoText">Log in</span></button><nav class="ws-nav" id="portalNav" aria-label="Client portal"><button type="button" class="ws-item ws-stage" data-stage="0" style="--c:#a9aec2"><span class="cnt">0</span>To-do</button><button type="button" class="ws-item ws-stage" data-stage="1" style="--c:#7db4ff"><span class="cnt">0</span>In progress</button><button type="button" class="ws-item ws-stage" data-stage="2" style="--c:#F2D479"><span class="cnt">0</span>In review</button><button type="button" class="ws-item ws-stage" data-stage="3" style="--c:#52d28c"><span class="cnt">0</span>Complete</button><div class="ws-group">Every day</div><button type="button" class="p-link ws-item" data-tab="overview" title="Overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="lbl-t">Overview</span></button><button type="button" class="p-link ws-item active" aria-current="page" data-tab="company" title="Company Tasks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><span class="lbl-t">Company Tasks</span><span class="cnt p-sn" data-cnt="company"></span></button><button type="button" class="p-link ws-item" data-tab="scheduling" title="Scheduling"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span class="lbl-t">Scheduling</span></button><button type="button" class="p-link ws-item" data-tab="crm" title="CRM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><circle cx="12" cy="10" r="2.4"/><path d="M8 17c.6-2 2-3 4-3s3.4 1 4 3"/></svg><span class="lbl-t">CRM</span></button><a class="p-link ws-item" id="nsPosts" href="posts.html" title="Social media"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.7l6.9-3.9M8.3 13.3l6.9 3.9"/></svg><span class="lbl-t">Social media</span></a><a class="p-link ws-item ns-ai" id="nsWork" href="work.html" title="AI employees" onclick="try{this.search=sessionStorage.getItem('portal_token')?'':'?demo=1'}catch(e){}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="12" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.6 6H12a3 3 0 0 1 3 3v3M8.6 18H12a3 3 0 0 0 3-3v-3"/></svg><span class="lbl-t">AI employees</span></a><a class="p-link ws-item" id="nsApprove" href="approvals.html" title="Approvals"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg><span class="lbl-t">Approvals</span><span class="cnt" id="nsApproveN"></span></a><a class="p-link ws-item" id="nsChat" href="chat.html" title="Team chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="lbl-t">Team chat</span></a><button type="button" class="p-link ws-item" data-tab="settings" title="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h8M17 7h2M5 17h2M11 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lbl-t">Settings</span></button><button type="button" class="ws-item nav-more" id="navMore" aria-expanded="false" aria-controls="portalNav"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.5" cy="8" r="1"/></svg><span class="lbl-t">More tools</span></button><div class="ws-group nav-adv">Your team</div><button type="button" class="p-link nav-adv ws-item" data-tab="team" title="Team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M16.5 14c2.4 0 3.8 1.2 4.3 3.6"/></svg><span class="lbl-t">Team</span><span class="cnt p-sn" data-cnt="team"></span></button><button type="button" class="p-link nav-adv ws-item" data-tab="agent" title="Agent Tasks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.5 13h.01M14.5 13h.01M9 16h6"/></svg><span class="lbl-t">Agent Tasks</span><span class="cnt p-sn" data-cnt="agent"></span></button><div class="ws-group nav-adv">Business</div><button type="button" class="p-link nav-adv ws-item" data-tab="leads" title="Lead Generation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 1v-7z"/></svg><span class="lbl-t">Lead Generation</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="growth" title="Growth"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg><span class="lbl-t">Growth</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="voice" title="AI Voice & SMS"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l1.5 4-2 1.5a10 10 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg><span class="lbl-t">AI Voice &amp; SMS</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="social" title="Social Engine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 11l6.6-4M8.2 13l6.6 4"/></svg><span class="lbl-t">Social Engine</span></button><div class="ws-group nav-adv">Money</div><button type="button" class="p-link nav-adv ws-item" data-tab="finance" title="Finance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg><span class="lbl-t">Finance</span></button><a class="p-link nav-adv ws-item" id="nsResults" href="results.html" title="Results"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span class="lbl-t">Results</span></a><a class="p-link nav-adv ws-item" id="nsCredits" href="credits.html" title="Credits"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5h-3.6a1.6 1.6 0 000 3.2h2.2a1.6 1.6 0 010 3.2H9.3"/></svg><span class="lbl-t">Credits</span></a><button type="button" class="p-link nav-adv ws-item" data-tab="forecast" data-gated title="Forecast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/><path d="M16 6h3v3"/></svg><span class="lbl-t">Forecast</span></button><div class="ws-group nav-adv">Advanced</div><button type="button" class="p-link nav-adv ws-item" data-tab="ops" title="Operations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span class="lbl-t">Operations</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="war" title="War Room"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span class="lbl-t">War Room</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="modules" title="Modules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span class="lbl-t">Modules</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="automations" data-gated title="Automations"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><span class="lbl-t">Automations</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="roles" data-gated title="Access & Roles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lbl-t">Access &amp; Roles</span></button><button type="button" class="p-link nav-adv ws-item" data-tab="audit" data-gated title="Audit Log"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="lbl-t">Audit Log</span><span class="cnt p-sn" data-cnt="audit"></span></button></nav><div class="ws-foot"><b id="wsDone">0</b> tasks completed this session by humans and agents together.</div></aside><div class="ws-main"><div class="ws-head"><h4 id="wsTitle">Company Tasks</h4><span class="meta" id="wsMeta"></span><span class="hint" id="wsHint"></span><div class="lw-act"><span class="lw-prev" id="lwPrev" hidden><span id="lwPrevT"></span><button type="button" id="lwPrevX">Exit</button></span><button type="button" class="lw-btn" id="wsNew" hidden>+ New task</button><button class="ws-auto" id="wsAuto" type="button" aria-live="polite" hidden><i></i><span id="wsAutoTx">Agents working</span></button><span class="p-ai" id="portalAi" hidden><i aria-hidden="true"></i><span id="portalAiText">AI ON</span></span></div></div><div class="ws-scroll" id="wsScroll"><main class="p-main" id="portalMain" tabindex="-1">
     <h1 class="sr-only" id="portalTitle">Overview</h1>
     <nav class="p-subnav" id="portalSubnav" aria-label="Modules" hidden></nav>
 
     <section data-panel="login" aria-label="Client login" hidden><a class="lg-home" href="index.html"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEWSITES</a><img class="lg-pic" src="brand/hero-hd.webp" alt="" aria-hidden="true">
       <form class="p-card p-login" id="portalLogin" novalidate autocomplete="off">
-        <h2>Welcome back</h2>
-        <p class="p-login-lede">Use the private link in your welcome email, or paste the link here.</p>
-        <label for="portalToken">PRIVATE LINK OR TOKEN</label>
-        <input id="portalToken" name="portal-token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="portalLoginErr">
+        <h2>Client login</h2>
+        <p class="p-login-lede" id="portalLede">Type your email and we’ll send you a link that logs you in.</p>
+        <label for="portalToken">Your email, or your private link</label>
+        <input id="portalToken" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="portalLoginErr">
         <p class="p-login-err" id="portalLoginErr" role="alert"></p>
-        <button type="submit" class="p-btn" id="portalLoginBtn">Sign in</button>
-        <button type="button" class="p-lost-btn" id="portalLostBtn" aria-expanded="false" aria-controls="portalLost">Lost your link? Email it to me</button>
-        <button type="button" class="p-btn p-btn-ghost" id="portalPreview">Preview with sample data</button>
-      </form>
-      <form class="p-card p-login" id="portalLost" novalidate hidden>
-        <h2>Get your link</h2>
-        <p class="p-login-lede">Type the email you signed up with. We’ll send your private sign-in link there.</p>
-        <label for="portalLostEmail">YOUR EMAIL</label>
-        <input id="portalLostEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="portalLostMsg">
-        <p class="p-login-err" id="portalLostMsg" role="alert"></p>
-        <button type="submit" class="p-btn" id="portalLostGo">Email me my link</button>
-        <button type="button" class="p-lost-btn" id="portalLostBack">Back to sign in</button>
+        <button type="submit" class="p-btn" id="portalLoginBtn">Log in</button>
+        <button type="button" class="p-lost-btn" id="portalPreview">Not a client yet? See a sample</button>
       </form>
     </section>
 
@@ -2867,7 +2863,7 @@ async function loadPortalConv(){
     portalConv=n||portalEmptyConv('unavailable');
   }catch(e){
     if(seq!==portalSeq||portalMode!=='live') return;
-    if(e instanceof PortalAuthError){ portalSignOut('Your session expired. Sign in again.'); return; }
+    if(e instanceof PortalAuthError){ portalSignOut('You were logged out. Please log in again.'); return; }
     if(/^HTTP (404|501)$/.test(String(e&&e.message))) portalConvMissing=true; // no such route on the server yet
     if(portalConv.status!=='ok') portalConv=portalEmptyConv('unavailable'); // a transient failure keeps the threads already on screen
   }
@@ -3089,8 +3085,9 @@ function syncPortalChrome(){ { const b=document.getElementById('demoBanner'); if
   pEl('portalHelpFab').hidden=login;
   renderPortalSettings();
   pEl('portalAi').hidden=login;
-  const so=pEl('portalSignOut'),word=portalMode==='live'?'Sign out':'Sign in';
-  so.hidden=login||loading||!portalNeedsLogin(); pEl('portalSoText').textContent=word; so.setAttribute('aria-label',word);
+  const so=pEl('portalSignOut'),nav=pEl('portalNav'),live=portalMode==='live'; // Log in sits at the top of the left bar, Log out at the bottom
+  so.hidden=login||loading||!portalNeedsLogin(); pEl('portalSoText').textContent=live?'Log out':'Log in'; so.classList.toggle('in',!live);
+  if(live?so.previousElementSibling!==nav:so.nextElementSibling!==nav) nav[live?'after':'before'](so);
   const active=portalEl.querySelector('.p-link[data-tab="'+portalTab+'"]')||portalEl.querySelector('.p-link.active'),label=active?portalTabLabel(active):'Overview';
   pEl('portalEmptyTitle').textContent=label; pEl('portalTitle').textContent=login?'Client Login':label;
   renderPortal();
@@ -3124,11 +3121,11 @@ async function loadPortalData(token){ // lead metrics + plan settings in paralle
   const plan=st!==null?portalTierOf(st):(portalTierOf(summary)||undefined); // undefined = plan unknown (settings failed)
   return {summary,plan};
 }
-function setLoginBusy(b){ const btn=pEl('portalLoginBtn'); btn.disabled=b; btn.textContent=b?'Checking…':'Sign in'; }
-function setLoginError(m){ pEl('portalLoginErr').textContent=m||''; }
+function setLoginBusy(b){ const btn=pEl('portalLoginBtn'); btn.disabled=b; btn.classList.toggle('busy',b); btn.textContent=b?'Checking…':'Log in'; }
+function setLoginError(m,ok){ const p=pEl('portalLoginErr'); p.textContent=m||''; p.classList.toggle('ok',!!ok); }
 function enterPortalLogin(msg){
   portalSeq++; stopPortalSources(); resetPortalConv(); portalMode='login'; portalPlan=''; setLoginBusy(false); setLoginError(msg); syncPortalChrome();
-  if(!portalEl.hidden){ const i=pEl('portalToken'); i.value=''; i.focus({preventScroll:true}); }
+  if(!portalEl.hidden){ const i=pEl('portalToken'); i.value=''; i.type='text'; i.focus({preventScroll:true}); }
 }
 function enterPortalSample(){ portalSeq++; stopPortalSources(); resetPortalData(portalSample()); portalMode='sample'; portalPlan=''; portalStale=false; resetPortalConv(); portalConv=portalSampleConv(); syncPortalChrome(); }
 function portalSignOut(msg){ portalSeq++; portalStore.set(''); portalToken=''; resetPortalData(portalSample()); enterPortalLogin(msg||''); } // also wipes the numbers and re-locks the tabs
@@ -3143,11 +3140,12 @@ async function portalConnect(token,fromForm){
     resetPortalConv(); portalMode='live'; portalUpdatedAt=Date.now(); portalStale=false;
     setLoginBusy(false); pEl('portalToken').value=''; setLoginError(''); syncPortalChrome(); startPortalSources();
     if(PORTAL_FN_TABS[portalTab]) loadPortalConv();
+    if(fromForm&&LOGIN_PAGE){ location.replace(LOGIN_PAGE+'.html'); return; }
     if(fromForm) pEl('portalMain').focus({preventScroll:true});
   }catch(e){
     if(seq!==portalSeq) return;
     setLoginBusy(false);
-    if(e instanceof PortalAuthError){ portalStore.set(''); portalToken=''; resetPortalData(portalSample()); enterPortalLogin(fromForm?'That link didn’t work. Copy all of it, up to the last character, and try again.':'Your session expired. Sign in again.'); }
+    if(e instanceof PortalAuthError){ portalStore.set(''); portalToken=''; resetPortalData(portalSample()); enterPortalLogin(fromForm?'That link didn’t work. Copy all of it, up to the last character, and try again.':'You were logged out. Please log in again.'); }
     else if(!PORTAL_CONFIG.requireToken) enterPortalSample();
     else if(!fromForm&&portalMode==='live'){ portalStale=true; syncPortalChrome(); startPortalSources(); } // reopened with data on screen: keep it, flag it stale
     else{ resetPortalData(portalSample()); enterPortalLogin('Couldn’t reach the portal server. Check your connection and try again.'); }
@@ -3164,7 +3162,7 @@ async function refreshPortal(){
     if(PORTAL_FN_TABS[portalTab]) loadPortalConv();
   }catch(e){
     if(seq!==portalSeq||portalMode!=='live') return;
-    if(e instanceof PortalAuthError) portalSignOut('Your session expired. Sign in again.'); else{ portalStale=true; renderPortalStatus(); }
+    if(e instanceof PortalAuthError) portalSignOut('You were logged out. Please log in again.'); else{ portalStale=true; renderPortalStatus(); }
   }
 }
 function connectPortalStream(){ // streaming is read with fetch (EventSource cannot send headers), so the token never goes into the URL
@@ -3175,7 +3173,7 @@ function connectPortalStream(){ // streaming is read with fetch (EventSource can
     while(!ac.signal.aborted){
       try{
         const r=await fetch(portalUrl(PORTAL_CONFIG.streamUrl),{headers:portalHeaders(portalToken,{Accept:'text/event-stream'}),cache:'no-store',credentials:'omit',signal:ac.signal});
-        if(r.status===401||r.status===403){ if(!ac.signal.aborted&&seq===portalSeq) portalSignOut('Your session expired. Sign in again.'); return; }
+        if(r.status===401||r.status===403){ if(!ac.signal.aborted&&seq===portalSeq) portalSignOut('You were logged out. Please log in again.'); return; }
         if(!r.ok||!r.body) throw new Error('HTTP '+r.status);
         const rd=r.body.getReader(),dec=new TextDecoder(); let buf='';
         for(;;){
@@ -3228,32 +3226,31 @@ if(window.__demoView) navMoreOpen(true);
   const b=e.target.closest('.p-link'); if(!b) return;
   if(b.hasAttribute('data-locked')) showPortalToast(portalTabLabel(b)+' is locked on your current plan.'); else setPortalTab(b.dataset.tab);
 }));
+const LOGIN_FOR={posts:'Social media',approvals:'your approvals',work:'your AI employees',crm:'the CRM',results:'your results',credits:'your credits',chat:'Team chat'}; // pages that send people here to log in, and get them back after
+const LOGIN_NEXT=(/[?&]next=(\w+)/.exec(location.search)||[])[1],LOGIN_PAGE=Object.hasOwn(LOGIN_FOR,LOGIN_NEXT||'')?LOGIN_NEXT:'';
+if(LOGIN_PAGE) pEl('portalLede').textContent='Log in to open '+LOGIN_FOR[LOGIN_PAGE]+'. Type your email and we’ll send you a link that logs you in.';
+pEl('portalToken').addEventListener('input',e=>{ const i=e.target,link=i.value.length>24&&!/^[^\s@/=]+@/.test(i.value); i.type=link?'password':'text'; setLoginError(''); if(!pEl('portalLoginBtn').classList.contains('busy')) setLoginBusy(false); }); // a private link is a key, so it is hidden like a password
+{ const box=pEl('wsScroll'); box.addEventListener('scroll',()=>{ if(box.scrollLeft) box.scrollLeft=0; },{passive:true}); } // the wide picture behind the form must never drag it sideways
+/* the server mails the login link to the address on file. It gives the same answer for every address, so nobody can use it to find out who is a client. */
+async function mailLoginLink(v){
+  const btn=pEl('portalLoginBtn'),seq=portalSeq; setLoginBusy(true); btn.textContent='Sending…';
+  try{
+    const r=await fetch(PORTAL_CONFIG.lostLinkUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v}),credentials:'omit',signal:AbortSignal.timeout(20000)});
+    if(r.status===429) throw new Error('slow'); const j=await r.json(); if(!r.ok||!j.ok) throw new Error('failed');
+    if(seq!==portalSeq) return; setLoginBusy(false); btn.disabled=true; btn.textContent='Check your email';
+    setLoginError('If that email is on a NEW SITES account, your login link is on its way. Open it and you’re in. Check your spam folder too.',true);
+  }catch(x){ if(seq!==portalSeq) return; setLoginBusy(false); setLoginError(x&&x.message==='slow'?'Too many tries. Please wait 10 minutes.':'That didn’t send. Email newsitesnotifications@gmail.com and we’ll send your link.'); }
+}
 pEl('portalLogin').addEventListener('submit',e=>{
-  e.preventDefault();
-  let t=pEl('portalToken').value.replace(/This\s+link\s+is\s+this[\s\S]*$/,'').replace(/\s+/g,''); const whole=/[#&?]token=([^&]+)/.exec(t); // a link copied from a narrow terminal can hold a line break, or the sentence printed under it // people paste the whole private link, so take the token out of it
+  e.preventDefault(); if(pEl('portalLoginBtn').disabled) return;
+  const raw=pEl('portalToken').value.trim(); if(/^[^\s@/=]+@[^\s@/=]+\.[^\s@/=]{2,}$/.test(raw)) return mailLoginLink(raw);
+  let t=raw.replace(/This\s+link\s+is\s+this[\s\S]*$/,'').replace(/\s+/g,''); const whole=/[#&?]token=([^&]+)/.exec(t); // a link copied from a narrow terminal can hold a line break, or the sentence printed under it // people paste the whole private link, so take the token out of it
   if(whole){ try{ t=decodeURIComponent(whole[1]); }catch(e){ t=whole[1]; } }
-  if(!t){ setLoginError('Enter your portal token.'); pEl('portalToken').focus(); return; }
-  if(!PORTAL_TOKEN_RE.test(t)){ setLoginError('That token wasn’t recognized.'); pEl('portalToken').focus(); return; }
+  if(!t){ setLoginError('Type your email first.'); pEl('portalToken').focus(); return; }
+  if(!PORTAL_TOKEN_RE.test(t)||(!whole&&/@/.test(t))){ setLoginError('Please check the email address.'); pEl('portalToken').focus(); return; }
   setLoginError(''); portalConnect(t,true);
 });
 pEl('portalPreview').addEventListener('click',()=>enterPortalSample());
-/* lost link: the server mails the sign-in link to the address on file. It gives the same answer for every address, so nobody can use it to find out who is a client. */
-(()=>{
-  const inF=pEl('portalLogin'),lost=pEl('portalLost'),em=pEl('portalLostEmail'),msg=pEl('portalLostMsg'),go=pEl('portalLostGo');
-  const show=on=>{ inF.hidden=on; lost.hidden=!on; pEl('portalLostBtn').setAttribute('aria-expanded',on?'true':'false'); msg.textContent=''; msg.classList.remove('ok'); go.disabled=false; go.textContent='Email me my link'; (on?em:pEl('portalToken')).focus({preventScroll:true}); box.scrollTo(0,0); scrollTo(0,0); };
-  const box=pEl('wsScroll'); box.addEventListener('scroll',()=>{ if(box.scrollLeft) box.scrollLeft=0; },{passive:true}); // the wide picture behind the form must never drag it sideways
-  pEl('portalLostBtn').addEventListener('click',()=>show(true)); pEl('portalLostBack').addEventListener('click',()=>show(false));
-  lost.addEventListener('submit',async e=>{
-    e.preventDefault(); const v=em.value.trim(); msg.classList.remove('ok');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg.textContent='Please check the email address.'; em.focus(); return; }
-    msg.textContent=''; go.disabled=true; go.textContent='Sending…';
-    try{
-      const r=await fetch(PORTAL_CONFIG.lostLinkUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v}),credentials:'omit',signal:AbortSignal.timeout(20000)});
-      if(r.status===429) throw new Error('slow'); const j=await r.json(); if(!r.ok||!j.ok) throw new Error('failed');
-      msg.classList.add('ok'); msg.textContent='If that email is on a NEW SITES account, your link is on its way. Check your spam folder too.'; go.textContent='Sent';
-    }catch(x){ go.disabled=false; go.textContent='Email me my link'; msg.textContent=x&&x.message==='slow'?'Too many tries. Please wait 10 minutes.':'That didn’t send. Email newsitesnotifications@gmail.com and we’ll send your link.'; }
-  });
-})();
 pEl('portalSignOut').addEventListener('click',()=>{ if(portalMode==='live') portalSignOut(''); else enterPortalLogin(''); });
 
 /* ===== Settings: AI Automation controls (master + per-section), AI Help Desk, Legal & Privacy ===== */
@@ -3297,7 +3294,7 @@ async function loadAiControls(){
     if(!n) throw new Error('bad response');
     aiCtl.master=n.master; aiCtl.sections=n.sections; aiCtl.mode='ok'; setAiNote('');
   }catch(e){
-    if(e instanceof PortalAuthError){ aiCtl.loading=false; portalSignOut('Your session expired. Sign in again.'); return; }
+    if(e instanceof PortalAuthError){ aiCtl.loading=false; portalSignOut('You were logged out. Please log in again.'); return; }
     aiCtl.mode='offline'; setAiNote('Automation controls aren’t connected on the server yet, so changes can’t be saved. Your bots keep running as they are.','err');
   }
   aiCtl.loaded=true; aiCtl.loading=false; syncAiMaster(); renderAiControls();
@@ -3314,7 +3311,7 @@ async function saveAiControls(prev){
     const n=normAiControls(await r.json()); if(n){ aiCtl.master=n.master; aiCtl.sections=n.sections; }
     setAiNote('Saved. The bots follow this right away.','ok');
   }catch(e){
-    if(e instanceof PortalAuthError){ clearTimeout(timer); aiCtl.busy=false; portalSignOut('Your session expired. Sign in again.'); return; }
+    if(e instanceof PortalAuthError){ clearTimeout(timer); aiCtl.busy=false; portalSignOut('You were logged out. Please log in again.'); return; }
     aiCtl.master=prev.master; aiCtl.sections=prev.sections; setAiNote('Couldn’t save that change, so it was reverted. Check your connection and try again.','err');
   }finally{ clearTimeout(timer); }
   aiCtl.busy=false; syncAiMaster(); renderAiControls();
@@ -3358,7 +3355,7 @@ function hdAdd(role,text){
 function initHelpDesk(){
   const live=portalMode==='live';
   pEl('hdInput').disabled=!live; pEl('hdSend').disabled=!live||hdBusy;
-  pEl('hdInput').placeholder=live?'Type your question…':'Sign in to use the help desk';
+  pEl('hdInput').placeholder=live?'Type your question…':'Log in to use the help desk';
   if(hdReady) return; hdReady=true;
   hdAdd('bot',HD_HELLO);
   pEl('hdChips').innerHTML=''; HD_CHIPS.forEach(q=>{ const b=document.createElement('button'); b.type='button'; b.className='hd-chip'; b.textContent=q; b.addEventListener('click',()=>sendHelp(q)); pEl('hdChips').appendChild(b); });
@@ -3366,7 +3363,7 @@ function initHelpDesk(){
 async function sendHelp(text){
   text=String(text||'').trim().slice(0,1000);
   if(!text||hdBusy) return;
-  if(portalMode!=='live'){ hdAdd('sys','The help desk needs a signed-in account. Sign in with your portal token to use it.'); return; }
+  if(portalMode!=='live'){ hdAdd('sys','Log in to use the help desk.'); return; }
   hdBusy=true; pEl('hdSend').disabled=true; pEl('hdChips').hidden=true;
   hdAdd('you',text); hdHist.push({role:'user',content:text});
   const wait=hdAdd('sys','Thinking…'),ac=new AbortController(),timer=setTimeout(()=>ac.abort(),45000);
@@ -3380,7 +3377,7 @@ async function sendHelp(text){
     else{ const j=await r.json(); reply=(j&&typeof j.reply==='string')?j.reply.trim().slice(0,4000):''; }
     if(!reply) throw new Error('empty');
   }catch(e){
-    if(e instanceof PortalAuthError){ clearTimeout(timer); wait.remove(); hdBusy=false; portalSignOut('Your session expired. Sign in again.'); return; }
+    if(e instanceof PortalAuthError){ clearTimeout(timer); wait.remove(); hdBusy=false; portalSignOut('You were logged out. Please log in again.'); return; }
     reply='The help desk isn’t available right now. Email newsitesnotifications@gmail.com and we’ll answer there.';
     hdHist.pop();
   }finally{ clearTimeout(timer); }
@@ -3701,7 +3698,7 @@ function gMsg(text,bad){ gSt.note=text; gSt.bad=!!bad; const n=document.getEleme
 function loadGrowth(){
   const root=document.getElementById('growthRoot'); if(!root) return; const tab=portalTab,my=++gSt.seq,tx=GROWTH_TEXT[tab]||GROWTH_TEXT.growth;
   document.getElementById('growthTitle').textContent=tx[0]; document.getElementById('growthLede').textContent=tx[1]; root.textContent='';
-  if(portalMode==='sample'){ gMsg(''); root.appendChild(pipelineNode('p','dm-note','Sample preview. Sign in with your portal token to see your own numbers here.')); return; }
+  if(portalMode==='sample'){ gMsg(''); root.appendChild(pipelineNode('p','dm-note','This is a sample. Log in to see your own numbers here.')); return; }
   if(portalMode!=='live') return;
   root.appendChild(pipelineNode('p','dm-note','Loading…'));
   const need=tab==='finance'?['/finance']:tab==='growth'?['/revenue','/settings','/custom']:['/leads'];
@@ -5365,9 +5362,6 @@ function afterRender(){
 }
 function init(){
   initBoardEvents(); initSchedEvents(); initForecastEvents(); initAutoEvents(); initRoleEvents(); initAuditEvents();
-  var cb = $("lwCollapse"), lw = $("lw"), ui = lsGet("ui", {});
-  if(ui.c){ lw.classList.add("lw-collapsed"); cb.setAttribute("aria-expanded", "false"); cb.setAttribute("aria-label", "Expand sidebar"); }
-  cb.addEventListener("click", function(){ var c = lw.classList.toggle("lw-collapsed"); cb.setAttribute("aria-expanded", String(!c)); cb.setAttribute("aria-label", c ? "Expand sidebar" : "Collapse sidebar"); lsSet("ui", { c:c ? 1 : 0 }); });
   $("lwPrevX").addEventListener("click", function(){ setPreview("owner"); });
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) loop(); });
   var _sync = syncPortalChrome; syncPortalChrome = function(){ _sync(); try{ afterSync(); }catch(err){ if(window.console) console.error("workspace", err); } };
@@ -5463,8 +5457,8 @@ section[data-panel=login]{position:relative;min-height:calc(100dvh - 90px);displ
 })();
 </script>
 <style>.ns-ai,#nsApprove,#nsResults,#nsCredits,#nsChat,#nsPosts{text-decoration:none}.lw .p-actions{gap:8px}.lw a.ns-ap{text-decoration:none;color:#140f04!important;background:var(--ns-gold)!important;box-shadow:var(--ns-gold-edge)!important;border:0!important;font-weight:700}.ns-ap b{margin-left:7px;min-width:20px;padding:2px 6px;border-radius:99px;background:#140f04;color:#F8DE8C;font-size:12px;line-height:16px;text-align:center}.ns-ap b[hidden]{display:none}.lw a.nsb-go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:99px;background:#140f04;color:#FFF3D0!important;font-weight:700;font-size:15px;text-decoration:none;position:relative;z-index:2}.lw a.nsb-go:hover{background:#2a2008}@media(min-width:761px) and (max-width:1240px){.lw .nsw{height:112px!important;right:3%}.lw .nsw img:not(:nth-child(2)){display:none}.lw .nsb>:not(.nsw),.lw .ov-hello>:not(.nsw),.lw .dm-head>:not(.nsw),.lw .fn-head-top{max-width:calc(100% - 190px)!important}.lw .nsb p,.lw .ov-hello p,.lw .fn-head-top p,.lw .dm-head p,.lw .nsb h2,.lw .ov-hello h2,.lw .fn-head-top h2,.lw .dm-head h2{max-width:calc(100% - 190px)!important}.lw .fn-head-top p,.lw .fn-head-top h2,.lw .dm-head>div p,.lw .dm-head>div h2{max-width:100%!important}}.lw a.nsb-go:focus-visible{outline:3px solid #140f04;outline-offset:3px}</style>
-<script>(function(){ var n = document.getElementById("nsApproveN"), m = document.getElementById("nsApproveN2"), last = 0;
-function show(c){ n.textContent = c || ""; m.textContent = c || ""; m.hidden = !c; }
+<script>(function(){ var n = document.getElementById("nsApproveN"), last = 0;
+function show(c){ n.textContent = c || ""; }
 function look(){ var t = ""; try { t = sessionStorage.getItem("portal_token") || ""; } catch(e){} if(!t){ show(0); last = 0; return; } if(document.hidden || Date.now() - last < 60000) return; last = Date.now();
 fetch("https://164.92.110.116.nip.io/portal-api/agents/state", {headers: {"X-Portal-Token": t}}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ show(j && j.enabled ? j.items.filter(function(x){ return x.status === "waiting"; }).length : 0); }).catch(function(){ show(0); }); }
 look(); setInterval(look, 4000); })();</script>

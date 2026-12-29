@@ -74,12 +74,12 @@ function bad(e){ if(e.status === 401) return gate(true); toast(e.message); }
 function run(p, ok){ if(busy) return; busy = true; p().then(ok).catch(bad).then(function(){ busy = false; }); }
 
 function gate(wrong){
-  if(wrong){ tok = ""; keep(KEY, ""); } S = null; clearTimeout(poll); document.body.classList.add("open", "gate"); $("list").replaceChildren();
+  if(wrong){ tok = ""; keep(KEY, ""); } S = null; clearTimeout(poll); document.body.classList.add("open", "gate", "out"); $("list").replaceChildren();
   var box = el("input", {type: "text", autocomplete: "off", spellcheck: false, required: true});
   $("room").replaceChildren(el("div", {id: "pane", className: "nswide"}, [el("div", {className: "nsban"}, [el("div", {}, [el("h1", {textContent: "Team chat"}), el("p", {textContent: "Your people and your AI employees in one place."})]), el("div", {className: "nscrew", ariaHidden: "true"}, ["texter", "frontdesk", "booker"].map(function(n){ return el("img", {src: "brand/" + n + ".webp", alt: ""}); }))]),
     el("div", {className: "nsin"}, [el("div", {className: "card"}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That link doesn’t work any more. Ask your admin for a new one."}) : null,
     el("form", {on: {submit: function(e){ e.preventDefault(); var t = grab(box.value); if(!t) return toast("That isn’t a team chat link."); tok = t; keep(KEY, t); start(); }}}, [el("label", {}, ["Paste your personal chat link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open chat"})]),
-    el("p", {className: "soft", style: "margin-top:22px"}, ["Is this your account? ", el("a", {href: "portal.html", textContent: "Sign in to the client portal"}), ", then open Team chat there."])]), el("img", {src: "brand/hero-hd.webp", alt: "", width: 3200, height: 1673})])]));
+    el("p", {className: "soft", style: "margin-top:22px"}, ["Is this your account? ", el("a", {href: "portal.html?next=chat", textContent: "Log in"}), " instead."])]), el("img", {src: "brand/hero-hd.webp", alt: "", width: 3200, height: 1673})])]));
 }
 function start(){
   if(!tok && portal){ var p = portal; tok = p; return api("/device", {}).then(function(j){ tok = j.token; keep(KEY, tok); return start(); }).catch(function(e){ tok = ""; gate(false); if(e.status !== 401) toast(e.message); }); }

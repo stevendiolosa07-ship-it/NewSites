@@ -144,10 +144,9 @@ function draw(force){
   if(typing){ var t = document.querySelector('textarea[data-key="' + typing + '"]'); if(t){ t.focus(); t.setSelectionRange(at[0], at[1]); } }
 }
 function team(x){ return el("img", {src: "brand/hero-hd.webp", alt: "", id: x || "", width: 3200, height: 1673}); }
-function login(wrong){
-  if($("key")) return; tok = ""; try { sessionStorage.removeItem(KEY); } catch(e){}
-  var box = el("input", {id: "key", type: "password", name: "portal-token", autocomplete: "off", required: true, spellcheck: false});
-  $("wait").replaceChildren(el("div", {className: "nsin"}, [el("form", {className: "card", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), m = /token=([^&\s]+)/.exec(v); if(m) v = decodeURIComponent(m[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(x){} $("wait").replaceChildren(); $("h").textContent = "Loading"; $("lead").textContent = ""; load(); }}}, [wrong ? el("p", {className: "need", role: "alert", textContent: "That key didn’t work. Check it and try again."}) : null, el("label", {}, ["Private key or private link", box]), el("button", {className: "btn gold", type: "submit", textContent: "Open my approvals"})]), team()]));
+function login(){
+  if($("logcard")) return; tok = ""; try { sessionStorage.removeItem(KEY); } catch(e){} document.body.classList.add("out");
+  $("wait").replaceChildren(el("div", {className: "nsin"}, [el("div", {className: "card", id: "logcard"}, [el("h2", {textContent: "Client login"}), el("p", {className: "soft", style: "margin:8px 0 18px", textContent: "Your drafts wait in your account until you say yes."}), el("a", {className: "btn gold nslog", href: "portal.html?next=approvals", textContent: "Log in"})]), team()]));
 }
 var shown = "";
 function load(){
@@ -157,7 +156,7 @@ function load(){
     if(sig !== shown){ shown = sig; books(); ais(); var w = $("who"), v = w.value; w.replaceChildren.apply(w, [el("option", {value: "", textContent: "Nobody in particular"})].concat(j.contacts.map(function(c){ return el("option", {value: c.phone, textContent: (c.name ? c.name + ", " : "") + tel(c.phone)}); }))); w.value = v; if(w.selectedIndex < 0) w.value = ""; }
     timer = setTimeout(load, j.items.some(function(x){ return x.status === "working"; }) ? 2500 : 20000);
   }, function(e){
-    if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Please log in" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Use the same private key as your client portal." : e.message; if(e.status === 401){ S = null; login(!!tok);  $("side").hidden = true; $("oldBox").hidden = true; return; } }
+    if(!S || e.status === 401){ $("h").textContent = e.status === 401 ? "Your approvals" : "Not available right now"; $("lead").textContent = e.status === 401 ? "Log in to read and approve your drafts." : e.message; if(e.status === 401){ S = null; login();  $("side").hidden = true; $("oldBox").hidden = true; return; } }
     timer = setTimeout(load, 20000);
   });
 }

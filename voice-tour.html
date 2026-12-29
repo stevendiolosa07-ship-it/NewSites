@@ -1277,7 +1277,7 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
         intoSample(r, function () { guide('This is sample data. Click anything you like. Your own shows here once you are a client.', function (r2) { show(0, r2); }, 'Show me around', true); });
       };
       point('#portalToken', run, null, true);
-      guide('This is the client login. Clients sign in with the token we give them. Watch: I will open a sample account.', enter, 'Open sample account');
+      guide('This is the client login. Clients type their email and get a link that logs them in. Watch: I will open a sample account.', enter, 'Open sample account');
       after(run, 3200, function () { enter(run); });
     });
   }

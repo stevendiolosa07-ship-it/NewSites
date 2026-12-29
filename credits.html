@@ -121,10 +121,9 @@ function draw(){
   var f = document.activeElement; if(f && f.type === "text" && !busy) return;
   show([buy(), S.entries.length ? el("section", {className: "glass"}, [el("h2", {textContent: "History"})].concat(S.entries.map(function(e){ return el("div", {className: "line"}, [el("span", {textContent: day(e.at) + ": " + e.note}), el("b", {textContent: (e.cents > 0 ? "+" : "") + usd(e.cents)})]); }))) : null]);
 }
-function login(wrong){
-  tok = ""; S = null; try { sessionStorage.removeItem(KEY); } catch(e){}
-  var box = el("input", {id: "key", type: "password", name: "portal-token", autocomplete: "off", required: true, spellcheck: false});
-  show([el("form", {className: "glass", on: {submit: function(e){ e.preventDefault(); var v = box.value.trim(), x = /token=([^&\s]+)/.exec(v); if(x) v = decodeURIComponent(x[1]); if(!v) return; tok = v; try { sessionStorage.setItem(KEY, v); } catch(y){} load(); }}}, [el("h1", {textContent: "Buy credits"}), el("p", {className: "soft", style: "margin-bottom:18px", textContent: "Sign in with the portal token we gave you."}), wrong ? el("p", {className: "need", role: "alert", textContent: "That token didn’t work. Check it and try again."}) : null, el("label", {}, ["Portal token", box]), el("button", {className: "btn gold", type: "submit", textContent: "Sign in"})])]);
+function login(){
+  tok = ""; S = null; try { sessionStorage.removeItem(KEY); } catch(e){} document.body.classList.add("out");
+  show([el("div", {className: "glass"}, [el("h1", {textContent: "Buy credits"}), el("p", {className: "soft", style: "margin-bottom:18px", textContent: "Log in to see your balance and add credits."}), el("a", {className: "btn gold nslog", href: "portal.html?next=credits", textContent: "Log in"})])]);
 }
 function load(){
   if(!tok) return login(false);

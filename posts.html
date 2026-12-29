@@ -65,15 +65,9 @@ function api(path, body){
 }
 function btn(t, fn, c, off){ return el("button", {className: "btn " + (c || ""), type: "button", textContent: t, disabled: !!busy || !!off, on: {click: fn}}); }
 function run(what, p, ok){ if(busy) return; busy = what; draw(); p().then(ok).catch(function(e){ if(e.status === 401) return login(); toast(e.message); }).then(function(){ busy = ""; if(S) draw(); }); }
-function login(){ S = null;
-  var mail = el("input", {id: "email", type: "email", autocomplete: "email", required: true}), say = el("p", {id: "emailSay", role: "status"}), go = el("button", {className: "btn gold", type: "submit", textContent: "Email me my link"});
-  function send(e){ e.preventDefault(); var v = mail.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ say.textContent = "Please check the email address."; mail.focus(); return; }
-    go.disabled = true; go.textContent = "Sending"; say.textContent = "";
-    fetch("https://164.92.110.116.nip.io/billing/portal-link", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: v}), credentials: "omit"}).then(function(r){ if(r.status === 429) throw new Error("slow"); return r.json().then(function(j){ if(!r.ok || !j.ok) throw new Error("failed"); }); })
-      .then(function(){ go.textContent = "Sent"; say.textContent = "If that email is on a NEW SITES account, your link is on its way. Open it, then tap Social media in the menu. Check your spam folder too."; })
-      .catch(function(x){ go.disabled = false; go.textContent = "Email me my link"; say.textContent = x.message === "slow" ? "Too many tries. Please wait 10 minutes." : "That didn’t send. Try again in a moment."; }); }
-  $("lead").textContent = "This page opens with your private sign-in link. Type the email on your account and we’ll send it to you.";
-  $("app").replaceChildren(el("div", {className: "cols"}, [el("div", {}, [el("form", {className: "card go", noValidate: true, on: {submit: send}}, [el("h2", {textContent: "Open your page"}), el("label", {}, ["Your email", mail]), go, say]), el("a", {href: "portal.html", textContent: "Go to the client portal"})]),
+function login(){ S = null; document.body.classList.add("out");
+  $("lead").textContent = "Log in to write and publish your posts.";
+  $("app").replaceChildren(el("div", {className: "cols"}, [el("div", {className: "card"}, [el("h2", {style: "margin:0", textContent: "Client login"}), el("p", {className: "soft", style: "margin:0", textContent: "Your posts and your Facebook Page are in your account."}), el("a", {className: "btn gold nslog", href: "portal.html?next=posts", textContent: "Log in"})]),
     el("section", {className: "card b"}, [el("h2", {textContent: "It writes for all of these"}), el("div", {className: "chips"}, APPS.map(function(a){ return el("span", {}, [logo(a), a[1]]); }))])])); }
 function load(){ return api("/").then(function(j){ S = j; }); }
 /* id, name, group, where its own "new post" page is. The server decides which parts each app gets. */
@@ -148,7 +142,8 @@ function pageCard(f){
       now ? el("p", {className: "fbtag", textContent: "Connected now"}) : el("button", {type: "button", className: "btn gold", disabled: !!busy, ariaLabel: "Use " + p.name, textContent: "Use this Page", on: {click: function(){ run("x", function(){ return api("/page", {id: p.id}).then(load); }, function(){ note = ""; misses(0); toast("Connected to " + p.name + "."); }); }}})]); }), [row([shut ? keep : null, btn("My Page isn’t here", flip("note", "none"), "plain")])]);
   if(f.page && asking) return [h("Disconnect " + f.page.name + "?"), say("We’ll stop posting to it. Posts already on Facebook stay there."), row([btn("Disconnect", function(){ run("x", function(){ return api("/disconnect", {}).then(load); }, function(){ asking = false; note = ""; toast("Disconnected."); }); }), btn("Keep it connected", flip("ask", false), "gold")])];
   if(f.page && f.broken) return [h("Reconnect " + f.page.name, "Posts are on hold"), say("Facebook signed us out. That can happen after a password change. You can still copy and paste until it’s back."), row([go("Reconnect Facebook"), btn("Disconnect", flip("ask", true), "plain")])];
-  if(f.page) return [h(f.page.name, "Connected"), say((note === "cancelled" ? "Nothing changed. " : note ? note + " " : "") + "Posts you approve go to this Facebook Page."), row([f.ready ? btn(busy === "connect" ? "Opening Facebook" : "Change Page", connect, "plain") : null, btn("Disconnect", flip("ask", true), "plain")])];
+  if(f.page && note) return [h("Your Page didn’t change", "Not switched"), say((note === "cancelled" ? "Facebook was closed before you finished." : note) + " Posts still go to " + f.page.name + "."), row([f.ready ? go("Try again") : null, btn("Keep " + f.page.name, flip("note", ""), "plain")])];
+  if(f.page) return [h(f.page.name, "Connected"), say("Posts you approve go to this Facebook Page."), row([f.ready ? btn(busy === "connect" ? "Opening Facebook" : "Change Page", connect, "plain") : null, btn("Disconnect", flip("ask", true), "plain")])];
   if(note === "cancelled") return [h("Nothing was connected"), say("Facebook was closed before you finished. You can start again whenever you like."), row([go("Connect Facebook")])];
   if(note) return [h("Facebook wasn’t connected"), say(note), row([go("Try again")])];
   return [h("Connect your Facebook Page"), say("Do this once. After that, posts you approve go to your Page in one tap. Nothing goes out until you say so."), row([go("Connect Facebook")])];
