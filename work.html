@@ -85,7 +85,7 @@ form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
 (function(){
 "use strict";
 var API = "https://164.92.110.116.nip.io/portal-api/agents/work", KEY = "portal_token", DEMO = /[?&]demo=1\b/.test(location.search), $ = function(i){ return document.getElementById(i); };
-var B1 = null, K = null, tok = "", S = null, tab = "work", cur = null, busy = false, timer = 0, open = {}, edits = {}, shown = "", rec = null, newLink = null, saving = null;
+var B1 = null, K = null, tok = "", S = null, tab = "work", cur = null, busy = false, timer = 0, open = {}, edits = {}, shown = "", rec = null, newLink = null, saving = null, SOC = null, socAt = 0;
 try { var m = /[#&]token=([^&]+)/.exec(location.hash); if(m){ sessionStorage.setItem(KEY, decodeURIComponent(m[1])); history.replaceState(null, "", location.pathname + location.search); } tok = sessionStorage.getItem(KEY) || ""; } catch(e){ if(m) tok = decodeURIComponent(m[1]); }
 function el(tag, p, kids){ var e = document.createElement(tag); Object.keys(p || {}).forEach(function(k){ if(p[k] === undefined) return; if(k === "on") Object.keys(p.on).forEach(function(n){ e.addEventListener(n, p.on[n]); }); else if(k in e && k !== "list") e[k] = p[k]; else e.setAttribute(k, p[k]); }); [].concat(kids || []).forEach(function(c){ if(c) e.append(c); }); return e; }
 function P(t, c){ return el("p", {className: c || "", textContent: t}); }
@@ -199,8 +199,19 @@ function flowsPane(){
   })))]);
 }
 var KIND = {read: "looks", write: "adds", send: "sends", money: "bills"};
+// Social accounts live on the Social media page. This only shows where they stand, so nobody has two places to connect them.
+function social(){
+  if(DEMO || Date.now() - socAt < 60000) return; socAt = Date.now();
+  fetch(API.replace("agents/work", "social/"), {headers: {"X-Portal-Token": tok}, cache: "no-store"}).then(function(r){ return r.ok ? r.json() : [401, 403, 404].indexOf(r.status) > -1 ? {none: true} : {}; }, function(){ return {}; })
+    .catch(function(){ return {}; }).then(function(j){ SOC = j.none ? j : {fb: j.facebook ? {page: j.facebook.page && j.facebook.page.name, pick: (j.facebook.choices || []).length > 0, ready: Boolean(j.facebook.ready), broken: Boolean(j.facebook.broken)} : null}; if(tab === "apps") draw(); });
+}
+function socialPart(){
+  var f = DEMO ? {page: "Harbor Mechanical", ready: true} : SOC && SOC.fb; if(!DEMO && (!SOC || SOC.none)) return null;
+  var a = !f ? ["We couldn’t check this just now.", "Open Social media"] : f.page && f.broken ? ["Facebook signed us out of " + f.page + ". Posts are on hold.", "Reconnect", 1] : f.page ? ["Connected to " + f.page + ". Posts you approve go there.", "Open Social media"] : f.pick ? ["Almost done. Pick which Page to post to.", "Pick your Page", 1] : f.ready ? ["Not connected yet.", "Connect Facebook", 1] : ["Your posts are written for you, ready to copy and paste.", "Open Social media"];
+  return el("section", {id: "social"}, [el("h2", {textContent: "Social media"}), el("div", {className: "item"}, [el("div", {}, [el("h3", {textContent: "Facebook"}), P(a[0], "soft small")]), el("div", {className: "row", style: "margin:0"}, [DEMO ? B(a[1], "", function(){ toast("On the real page, this opens Social media."); }) : el("a", {className: "btn " + (a[2] ? "gold" : ""), href: "posts.html", textContent: a[1]})])])]);
+}
 function appsPane(){
-  return el("div", {className: "pane"}, [el("section", {}, [can("owner") ? el("div", {className: "row", style: "margin:0 0 18px"}, [B("Connect something new", "gold", function(){ K = {at: "pick"}; draw(true); })]) : null, P(S.apps.length ? "You sign in on the app’s own page, or paste a key that is locked away and never shown again." : "Nothing is connected yet.", "soft")].concat(S.apps.map(function(a){
+  return el("div", {className: "pane"}, [socialPart(), el("section", {}, [el("h2", {textContent: "Apps your AI employees use"}), can("owner") ? el("div", {className: "row", style: "margin:16px 0 18px"}, [B("Connect something new", "gold", function(){ K = {at: "pick"}; draw(true); })]) : null, P(S.apps.length ? "You sign in on the app’s own page, or paste a key that is locked away and never shown again." : "Nothing is connected yet.", "soft")].concat(S.apps.map(function(a){
     var tries = a.mine && a.state === "on" && can("owner") ? a.can.filter(function(c){ return c.kind === "read"; }) : [];
     return el("div", {className: "item"}, [el("div", {}, [el("h3", {textContent: a.name}), P(a.can.map(function(c){ return c.does + " (" + KIND[c.kind] + ")"; }).join(". ") + ".", "soft small"), tries.length ? keep("try" + a.id, "Try a lookup", [tryBox(tries)]) : null]), el("div", {className: "row", style: "margin:0"}, [a.state === "connect" ? (can("owner") ? B("Connect", "gold", function(){ connect(a); }) : P("Not connected", "soft")) : a.state === "setup" ? P("NEW SITES finishes this one", "soft") : sw(a.state === "on", a.name, function(on){ act("/apps", {app: a.id, on: on}); }), a.mine && can("owner") ? B("Remove", "plain", function(){ if(confirm("Remove “" + a.name + "” and its key? Pipelines that use it will stop.")) act("/connect/" + a.id + "/remove"); }) : null])]);
   }))), (S.hooks || []).length ? el("section", {}, [el("h2", {textContent: "Addresses other software posts to"}), P("Each one can only start the pipelines that wait for it.", "soft")].concat(S.hooks.map(function(h){ return el("div", {className: "item"}, [el("div", {}, [el("h3", {textContent: h.name}), P(h.last ? "Last post " + ago(h.last).toLowerCase() + ". It sends: " + h.fields.slice(0, 12).join(", ") + "." : "Nothing has been posted yet.", "soft small")]), can("owner") ? B("Remove", "plain", function(){ if(confirm("Remove this address? Posts to it will be refused.")) act("/people/" + h.id + "/remove"); }) : null]); }))) : null, S.alone.length ? el("section", {}, [el("h2", {textContent: "What may run without asking"}), P("Each one earns it with five OKs you didn’t have to correct. Money always asks. So does anything where part of it came from an email, a form or another system.", "soft")].concat(S.alone.map(function(a){
@@ -388,8 +399,8 @@ function show(id){ tab = id; B1 = K = null; if(tab === "record") rec = null; dra
 function fromLink(){ var id = location.hash.slice(1); if(S && id !== tab && allowed(id)) show(id); }
 function typing(){ var a = document.activeElement; return a && $("main").contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"; }
 function draw(force){
-  if(!S || (!force && (typing() || (B1 && (tab === "flows" || tab === "work")) || (K && tab === "apps")))) return; var key = JSON.stringify([S, tab, cur]); if(!force && key === shown) return; shown = key;
-  var T = {work: ["What do you need done?", "", ["inbox", "frontdesk", "booker"]], flows: ["Workflows", "Pipelines your AI employees run again and again.", ["dispatcher", "status", "reports"]], apps: ["Connections", "Your AI employees can only do what is listed here.", ["yours", "leads", "books"]], improve: ["Improver", "It goes over what went wrong each day, finds what keeps coming back and writes a rule. You decide.", ["texter", "improver", "inbox"]], people: ["People", "Everyone gets their own private link, so the record shows who approved what.", ["hiring", "handbook", "frontdesk"]], record: ["Record", "Every request, OK and action.", ["signoff", "notes", "research"]]}[tab];
+  if(!S || (!force && (typing() || (B1 && (tab === "flows" || tab === "work")) || (K && tab === "apps")))) return; if(tab === "apps") social(); var key = JSON.stringify([S, tab, cur, SOC]); if(!force && key === shown) return; shown = key;
+  var T = {work: ["What do you need done?", "", ["inbox", "frontdesk", "booker"]], flows: ["Workflows", "Pipelines your AI employees run again and again.", ["dispatcher", "status", "reports"]], apps: ["Connections", "Your social media, and the apps your AI employees may use.", ["yours", "leads", "books"]], improve: ["Improver", "It goes over what went wrong each day, finds what keeps coming back and writes a rule. You decide.", ["texter", "improver", "inbox"]], people: ["People", "Everyone gets their own private link, so the record shows who approved what.", ["hiring", "handbook", "frontdesk"]], record: ["Record", "Every request, OK and action.", ["signoff", "notes", "research"]]}[tab];
   $("h").textContent = T[0]; $("sub").textContent = T[1]; $("sub").hidden = !T[1]; if($("crew").dataset.t !== tab){ $("crew").dataset.t = tab; $("crew").replaceChildren.apply($("crew"), T[2].map(function(n){ return el("img", {src: pic(n), alt: "", decoding: "async"}); })); } $("ask").hidden = !can("approver") || !S.on || tab !== "work" || Boolean(B1); $("tabs").hidden = $("main").hidden = false;
   $("off").hidden = S.on; $("off").textContent = S.enabled ? "Auto-AI is off, so nothing runs. Switch it on in your client portal." : "AI employees aren’t switched on for this account yet. Ask NEW SITES.";
   if(location.hash.slice(1) !== tab) history.replaceState(null, "", location.pathname + location.search + "#" + tab);
@@ -406,7 +417,7 @@ function load(force){
 }
 $("ask").addEventListener("submit", function(e){ e.preventDefault(); var t = $("said").value.trim(); if(t.length < 8) return toast("Say a little more about the job."); act("/jobs", {ask: t}, function(r){ $("said").value = ""; cur = r.id; tab = "work"; }); });
 addEventListener("popstate", fromLink); addEventListener("hashchange", fromLink);
-document.addEventListener("visibilitychange", function(){ if(!document.hidden) load(); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden){ socAt = 0; load(); } });
 
 /* ---------- the sample: the same page, with a made-up company in the browser instead of the server ---------- */
 var D = null;

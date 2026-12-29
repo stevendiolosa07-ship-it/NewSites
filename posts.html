@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
-<title>Posts | NEW SITES</title>
+<title>Social media | NEW SITES</title>
 <link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="phone.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -41,7 +41,7 @@ main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px 90px}#text{
 </head>
 <body>
 <header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="chat.html">Team chat</a><a href="portal.html">Client portal</a></div></header>
-<main id="app"><h1>Posts</h1><p class="soft">Loading</p></main>
+<main id="app"><h1>Social media</h1><p class="soft">Loading</p></main>
 <div id="toast" role="status" hidden></div>
 <script>
 (function(){
@@ -63,9 +63,9 @@ function login(){ S = null;
   function send(e){ e.preventDefault(); var v = mail.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ say.textContent = "Please check the email address."; mail.focus(); return; }
     go.disabled = true; go.textContent = "Sending"; say.textContent = "";
     fetch("https://164.92.110.116.nip.io/billing/portal-link", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: v}), credentials: "omit"}).then(function(r){ if(r.status === 429) throw new Error("slow"); return r.json().then(function(j){ if(!r.ok || !j.ok) throw new Error("failed"); }); })
-      .then(function(){ go.textContent = "Sent"; say.textContent = "If that email is on a NEW SITES account, your link is on its way. Open it, then tap Posts in the menu. Check your spam folder too."; })
+      .then(function(){ go.textContent = "Sent"; say.textContent = "If that email is on a NEW SITES account, your link is on its way. Open it, then tap Social media in the menu. Check your spam folder too."; })
       .catch(function(x){ go.disabled = false; go.textContent = "Email me my link"; say.textContent = x.message === "slow" ? "Too many tries. Please wait 10 minutes." : "That didn’t send. Try again in a moment."; }); }
-  $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {style: "margin-bottom:22px", textContent: "Posts opens with your private sign-in link. Type the email on your account and we’ll send it to you."}),
+  $("app").replaceChildren(el("h1", {textContent: "Social media"}), el("p", {style: "margin-bottom:22px", textContent: "This page opens with your private sign-in link. Type the email on your account and we’ll send it to you."}),
     el("form", {className: "card go", noValidate: true, on: {submit: send}}, [el("label", {}, ["Your email", mail]), go, say]), el("a", {href: "portal.html", textContent: "Go to the client portal"})); }
 function load(){ return api("/").then(function(j){ S = j; }); }
 /* id, name, group, where its own "new post" page is. The server decides which parts each app gets. */
@@ -144,7 +144,7 @@ function pageCard(f){
 function draw(){
   var f = S.facebook, d = DONE[app[0]], sell = app[2], pc = pageCard(f), focus = document.activeElement && document.activeElement.id;
   function chips(g){ return el("div", {className: "chips", role: "group", ariaLabel: g ? "Selling apps" : "Social apps"}, APPS.filter(function(a){ return a[2] === g; }).map(function(a){ return el("button", {type: "button", id: "app-" + a[0], textContent: a[1], disabled: !!busy, ariaPressed: String(a === app), on: {click: function(){ app = a; draw(); }}}); })); }
-  $("app").replaceChildren(el("h1", {textContent: "Posts"}), el("p", {className: "soft", id: "lead", textContent: S.writer ? "Pick an app and say what it’s about. The AI writes the whole posting, and you copy it in." : "Say what it’s about. The AI writes the post, and you copy it in."}),
+  $("app").replaceChildren(el("h1", {textContent: "Social media"}), el("p", {className: "soft", id: "lead", textContent: S.writer ? "Pick an app and say what it’s about. The AI writes the whole posting, and you copy it in." : "Say what it’s about. The AI writes the post, and you copy it in."}),
     pc ? el("section", {className: "card", id: "fbcard"}, pc) : "",
     el("section", {className: "card"}, [
       S.writer ? el("div", {className: "grp"}, [el("b", {textContent: "Social"}), chips(0)]) : null, S.writer ? el("div", {className: "grp", style: "margin-bottom:20px"}, [el("b", {textContent: "Selling"}), chips(1)]) : null,
