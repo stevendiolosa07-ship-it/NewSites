@@ -14,9 +14,9 @@
     'Job status update': 'status', 'Payment reminders': 'billing', 'Renewal reminder': 'renewals', 'Review request': 'reviews', 'Document collector': 'paperwork', 'Change approval request': 'signoff' };
   /* what each team did on a sample day: what came in, what it wrote, what you do */
   var DEMO = [
-    ['front', 'texter', 'Missed call, 9:42 PM', 'Text desk writes: “Sorry we missed you. Is it an emergency, or can we call at 8?”', 'You press OK. It goes out.'],
-    ['front', 'leads', 'Web form: “water through the ceiling”', 'Lead desk asks for the address and marks it urgent.', 'It is the first thing you see.'],
-    ['sales', 'quotes', 'A quote has been open for 5 days', 'Quote follow-up writes: “Any questions on the water heater?”', 'You change a word and send it.'],
+    ['front', 'texter', 'Missed call, 9:42 PM', 'Text desk writes: \u201cSorry we missed you. Is it an emergency, or can we call at 8?\u201d', 'You press OK. It goes out.'],
+    ['front', 'leads', 'Web form: \u201cwater through the ceiling\u201d', 'Lead desk asks for the address and marks it urgent.', 'It is the first thing you see.'],
+    ['sales', 'quotes', 'A quote has been open for 5 days', 'Quote follow-up writes: \u201cAny questions on the water heater?\u201d', 'You change a word and send it.'],
     ['sales', 'winback', 'Last visit was 14 months ago', 'Win-back suggests a tune-up before winter.', 'You pick who gets it.'],
     ['book', 'booker', 'Six visits tomorrow', 'Booker writes a short confirmation for each one.', 'You OK all six at once.'],
     ['book', 'dispatcher', 'The 2 PM cancels', 'Open-slot filler writes to three people who are waiting.', 'The first yes gets the slot.'],
