@@ -1,0 +1,44 @@
+# Watches the server from the outside, because a guard that lives on the server cannot say that the server is gone.
+name: Outside alarm
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+concurrency: { group: alarm, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Is the server answering?
+        env:
+          HOOK: ${{ secrets.ALARM_DISCORD }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          S=https://164.92.110.116.nip.io
+          ok() { [ "$(curl -s -o /tmp/o -m 15 -w '%{http_code}' "$1")" = 200 ] && grep -q "$2" /tmp/o; }
+          say() { echo "$1"; [ -n "$HOOK" ] && curl -s -m 15 -H 'content-type: application/json' -d "{\"content\":\"$1\"}" "$HOOK" >/dev/null || true; }
+          down=""
+          for n in 1 2 3; do
+            down=""
+            ok "$S/portal-api/agents/health" '"ok":true' || down="$down customer accounts,"
+            ok "$S/voice/health" '"ok":true' || down="$down the voice,"
+            ok "https://stevendiolosa07-ship-it.github.io/NewSites/" 'NEW SITES' || down="$down the website,"
+            [ -z "$down" ] && break
+            sleep 30
+          done
+          before=$(gh run list -R "$GITHUB_REPOSITORY" -w alarm.yml --status completed -L 1 --json conclusion -q '.[0].conclusion' || true)
+          if [ -n "$down" ]; then
+            [ "$before" = failure ] && [ "$(date +%M)" -gt 9 ] || say "🔴 NEW SITES is not answering:${down%,}. Checked three times from outside the server. Look at DigitalOcean first."
+            exit 1
+          fi
+          [ "$before" = failure ] && say "🟢 NEW SITES is answering again."
+          echo "All answering."
+      - name: Does the alarm know where to call?
+        if: github.event_name == 'workflow_dispatch'
+        env: { HOOK: '${{ secrets.ALARM_DISCORD }}' }
+        run: |
+          [ -z "$HOOK" ] && { echo "::warning::Add the secret ALARM_DISCORD so the alarm can reach you."; exit 0; }
+          curl -fsS -m 15 -H 'content-type: application/json' -d '{"content":"🔔 This is a test of the NEW SITES outside alarm. It works."}' "$HOOK"

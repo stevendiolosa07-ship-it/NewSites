@@ -1,0 +1,15 @@
+# Opens every page on a phone and a laptop after each change. A red cross means a page broke.
+name: Page check
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: for f in *.js; do node --check "$f"; done
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - run: python .github/check.py
