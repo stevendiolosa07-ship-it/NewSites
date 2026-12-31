@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://164.92.110.116.nip.io; base-uri 'none'; form-action 'self'">
+<title>Chat</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#fffaf0;color:#1f1809;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#17120a;color:#f7e6b5;padding:16px 20px}header b{display:block;font-size:19px}header span{font-size:14px;color:#d9c48c}
+#log{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.a{background:#f1e6c8;align-self:flex-start;border-bottom-left-radius:5px}.v{background:#17120a;color:#fff6dc;align-self:flex-end;border-bottom-right-radius:5px}
+.a a{display:inline-block;margin-top:9px;background:#17120a;color:#f7e6b5;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600}.w{color:#6a5c34;font-size:15px;align-self:flex-start}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid #e4d6ad}textarea{flex:1;font:inherit;color:inherit;resize:none;border:1px solid #a08d55;border-radius:16px;padding:11px 14px;background:#fff;min-height:48px;max-height:120px}button{font:inherit;font-weight:600;border:0;border-radius:16px;background:#17120a;color:#f7e6b5;padding:0 18px;cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
+footer{text-align:center;font-size:13px;color:#6a5c34;padding:0 12px 10px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><b id="co">Chat</b><span id="sub">Automated assistant</span></header>
+<div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+<form id="f"><textarea id="t" rows="1" maxlength="600" aria-label="Your message" placeholder="Write a message" disabled></textarea><button id="b" disabled>Send</button></form>
+<footer>What you write goes to this business. Runs on <a href="index.html" target="_blank" rel="noopener">NEW SITES</a>, <a href="privacy.html" target="_blank" rel="noopener">privacy</a></footer>
+<script>
+(function(){
+"use strict";
+var id = location.hash.slice(1), API = "https://164.92.110.116.nip.io/portal-api/agents/p/" + id + "/chat", $ = function(x){ return document.getElementById(x); }, talk = [], busy = false;
+function add(c, t, book){ var d = document.createElement("div"); d.className = "m " + c; d.textContent = t; if(book && /^https:\/\/stevendiolosa07-ship-it\.github\.io\//.test(book)){ d.append(document.createElement("br")); var a = document.createElement("a"); a.href = book; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Pick a time"; d.append(a); } $("log").append(d); $("log").scrollTop = 1e9; return d; }
+function api(b){ return fetch(API, b ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)} : {}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error || "That didn\u2019t go through. Please try again."); return j; }); }, function(){ throw new Error("No connection. Please try again."); }); }
+if(!/^c[0-9a-f]{20}$/.test(id)) return add("a", "This chat isn\u2019t available.");
+api().then(function(d){ $("co").textContent = d.company; document.title = "Chat with " + d.company; $("sub").textContent = "Automated assistant" + (d.phone ? ", or call " + d.phone : ""); add("a", d.hello); talk.push({me: false, text: d.hello}); $("t").disabled = $("b").disabled = false; if(parent !== window) parent.postMessage("newsites-chat-on", "*"); }, function(e){ add("a", e.message); });
+$("t").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = this.scrollHeight + 2 + "px"; });
+$("t").addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); $("f").requestSubmit(); } });
+$("f").addEventListener("submit", function(e){
+  e.preventDefault(); var t = $("t").value.trim(); if(!t || busy) return; busy = true; $("b").disabled = true; $("t").value = ""; $("t").style.height = "auto"; add("v", t); talk.push({me: true, text: t}); var w = document.createElement("div"); w.className = "w"; w.textContent = "Writing\u2026"; $("log").append(w); $("log").scrollTop = 1e9;
+  api({talk: talk.slice(-14)}).then(function(r){ w.remove(); add("a", r.say, r.book); talk.push({me: false, text: r.say}); }, function(x){ w.remove(); add("a", x.message); talk.pop(); $("t").value = t; }).then(function(){ busy = false; $("b").disabled = false; $("t").focus(); });
+});
+})();
+</script>
+</body>
+</html>
