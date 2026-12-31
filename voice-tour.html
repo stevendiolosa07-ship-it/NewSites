@@ -913,11 +913,10 @@ html{overflow-x:clip}.window{overflow:hidden}.wbody,.viewport{min-width:0;max-wi
     ['war', 'War Room', /war ?room/, true], ['finance', 'Finance', /\bfinances?\b/, true], ['modules', 'Modules', /\bmodules?\b/, true], ['forecast', 'Forecast', /\bforecast\b/, true],
     ['automations', 'Automations', /\bautomations?\b/, true], ['roles', 'Access & Roles', /access (and|&) ?roles|\broles\b|permissions/, true], ['audit', 'Audit Log', /audit( log)?/, true], ['settings', 'Settings', /\bsettings\b/, true]];
   /* every module and agent: [id, name, how people say it, a shorter way that only counts with "agent"/"module" or inside the portal] */
-  var MODULES = [['cost', 'Dynamic Cost-Arbitrage Engine', /cost[ -]?arbitrage/], ['guard', 'Executive Guardrail Gateways', /guard ?rails?/], ['tree', 'Interactive Operational Skill Tree', /skill ?tree/],
-    ['score', 'Autonomous Lead Scoring', /autonomous lead scoring/, /lead scoring/], ['map', 'CRM Data Mapping', /data mapping/], ['agents', 'Multi-Agent Collaboration', /multi[ -]?agent/], ['api', 'Legacy API Hooking', /legacy|api hook/],
-    ['nurture', 'Instant Auto-Nurture', /nurtur/], ['enrich', 'Real-Time Pipeline Enrichment', /enrichment|pipeline enrich/], ['intake', 'Document Intake & Extraction', /document intake|extraction/],
-    ['custom', 'Custom Systems & Integrations', /custom systems|integrations?\b/], ['finance', 'Finance AI Engine', /finance (ai|engine)/], ['pm', 'Project Management AI', /project manage/],
-    ['reporting', 'Custom Reporting & Forecasting', /reporting/], ['assets', 'Automated Asset & Revenue Engine', /asset (and |& )?(revenue|engine)|automated asset/],
+  var MODULES = [['guard', 'You approve first', /guard ?rails?|approve first/], 
+    ['score', 'Lead scoring', /autonomous lead scoring/, /lead scoring/], ['map', 'One customer list', /data mapping|one customer list/], ['agents', 'AI employees that hand off', /multi[ -]?agent|hand off/], ['api', 'Connect your tools', /legacy|api hook|connect my tools/],
+    ['nurture', 'Instant first reply', /nurtur|first reply/],
+    ['custom', 'Custom builds', /custom (systems|builds?)|integrations?\b/],
     ['u01', 'New Lead Responder', /lead responder/, /new lead/], ['u02', 'Missed Call Follow-Up', /missed call follow/, /missed call/], ['u03', 'Appointment Confirmations', /appointment confirm/, /appointment|confirmation/],
     ['u04', 'Open Slot Filler', /slot filler|open slot/], ['u05', 'Quote Follow-Up', /quote follow/, /quote|estimate/], ['u06', 'Payment Reminders', /payment reminder/, /payment|invoice/], ['u07', 'Document Collector', /document collector/, /document/],
     ['u08', 'Review Requests', /review requests?/, /review/], ['u09', 'Customer Win-Back', /customer win[ -]?back/, /win[ -]?back/], ['u10', 'Order and Job Status Updates', /job status/, /order|status/],
