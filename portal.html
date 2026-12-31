@@ -3415,8 +3415,17 @@ pEl('hdInput').addEventListener('input',e=>{ const t=e.target; t.style.height='a
 pEl('portalHelpFab').addEventListener('click',()=>{ setPortalTab('settings'); setStSub('help'); pEl('hdInput').focus({preventScroll:true}); });
 
 /* ---- chrome hook: called from syncPortalChrome ---- */
+/* everything we keep for this business, in one file the owner can take along */
+function renderMyData(){
+  const box=portalEl.querySelector('[data-panel="settings"]'); let c=pEl('myData'); if(portalMode!=='live'){ if(c) c.hidden=true; return; } if(c){ c.hidden=false; return; }
+  c=pipelineNode('article','p-card'); c.id='myData'; c.style.marginTop='16px'; const b=pipelineNode('button','dm-btn','Download my data'),n=pipelineNode('p','','Your customers, history, approvals and settings in one file. It is yours to keep, whenever you want it. Keep it private: it holds your customers\u2019 details.'),s=pipelineNode('p',''); s.setAttribute('role','status'); b.type='button'; b.style.margin='12px 0 0';
+  b.addEventListener('click',()=>{ b.disabled=true; s.textContent='Getting it ready\u2026'; fetch(PORTAL_DATA_URL,{headers:{'X-Portal-Token':portalToken},cache:'no-store',credentials:'omit'}).then(r=>r.json().catch(()=>({})).then(j=>{ if(!r.ok) throw new Error(r.status===404?'This is being switched on. Try again tomorrow, or email us.':(j.error||'That did not work. Try again.')); return j; })).then(j=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,1)],{type:'application/json'})); a.download='my-newsites-data-'+new Date().toISOString().slice(0,10)+'.json'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); s.textContent='Saved to your downloads.'; }).catch(e=>{ s.textContent=e.message==='Failed to fetch'?'No answer from the server. Check your internet and try again.':e.message; }).finally(()=>{ b.disabled=false; }); });
+  c.append(pipelineNode('h3','','Your data'),n,b,s); box.append(c);
+}
+const PORTAL_DATA_URL='https://164.92.110.116.nip.io/portal-api/agents/export';
 function renderPortalSettings(){
   updateFab();
+  renderMyData();
   if(portalMode==='login'){ aiCtl.loaded=false; aiCtl.mode='idle'; aiCtl.master=true; aiCtl.sections={leads:true,voice:true,social:true,reputation:true}; window.portalAiMasterOff=false; hdHist.length=0; hdReady=false; pEl('hdLog').innerHTML=''; pEl('hdChips').hidden=false; return; }
   if(portalMode==='sample'&&aiCtl.mode!=='sample'){ aiCtl.mode='sample'; setAiNote(aiPrefix(),''); }
   if(portalMode==='live'&&!aiCtl.loaded&&!aiCtl.loading) loadAiControls();

@@ -939,5 +939,6 @@ function page(a){
 function route(){if(live){live.stop();live=null}var k=location.hash.slice(1),a=ALL.filter(function(x){return x.id===k})[0];a?page(a):home()}
 addEventListener('hashchange',route);route();
 </script>
+<script src="seen.js" defer></script>
 </body>
 </html>

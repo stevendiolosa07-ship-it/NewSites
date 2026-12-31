@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Is it working? | NEW SITES</title>
+<meta name="description" content="See right now whether the NEW SITES website, server, voice and AI employees are answering.">
+<link rel="stylesheet" href="ns-font.css"><link rel="stylesheet" href="brand.css?v=2"><link rel="stylesheet" href="phone.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}body{margin:0;font:18px/1.5 var(--ns-font);-webkit-font-smoothing:antialiased}p{margin:0}h2{font-size:clamp(23px,1.8vw,30px);margin:0 0 10px}main a{color:#F2D479}
+.btn{font:700 17px/1.2 var(--ns-font);min-height:52px;padding:14px 26px;border-radius:999px;color:#FFF6DC!important;background:var(--ns-glass);box-shadow:var(--ns-edge);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.gold{color:#140f04!important;background:var(--ns-gold);box-shadow:var(--ns-gold-edge)}a:focus-visible{outline:3px solid #F8DE8C;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(20px,2vw,32px) 0 18px}.soft{color:var(--muted)}@media(max-width:520px){.row .btn{width:100%}}
+.card{background:var(--ns-glass),var(--panel);box-shadow:var(--ns-edge);border-radius:24px;padding:clamp(20px,2.2vw,34px)}.card .row{margin-bottom:0}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:12px}.st li{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:16px 18px;border-radius:18px;background:rgba(255,246,220,.06)}.st b{font-size:19px}.st span{display:block;color:var(--muted);font-size:16px}.st em{font:700 16px/1.2 var(--ns-font);padding:9px 14px;border-radius:99px;background:rgba(255,246,220,.12);white-space:nowrap}.st .ok{background:#1f5a33;color:#e9ffe6}.st .no{background:#7d1f16;color:#fff}
+</style>
+</head>
+<body>
+<header class="nsnav"><a class="b" href="index.html" aria-label="NEW SITES home"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg><span>NEWSITES</span></a><div><a href="portal.html">Client login</a></div></header>
+<main class="nswide">
+<div class="nsban"><div><h1>Is it working?</h1><p id="all" role="status">Checking now…</p></div><div class="nscrew" aria-hidden="true"><img src="brand/quotes.webp" alt=""><img src="brand/frontdesk.webp" alt=""><img src="brand/reviews.webp" alt=""></div></div>
+<div class="nsin"><div class="card"><h2>Right now</h2><ul class="st" id="list"></ul><div class="row"><button type="button" class="btn gold" id="again" style="border:0;cursor:pointer">Check again</button></div></div><div class="card"><h2>Something wrong?</h2><p class="soft">If a line here is red, something on our side needs fixing. Your customers and history are backed up every day.</p><p class="soft" style="margin-top:12px">If everything is green and it still does not work for you, tell us what you pressed and what you saw.</p><div class="row"><a class="btn" href="mailto:newsitesnotifications@gmail.com?subject=Something%20is%20not%20working">Tell us</a></div></div></div>
+<footer class="nsfoot"><a href="index.html"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="2.8"><rect x="7" y="22" width="6" height="11" rx="1.4"/><rect x="17" y="14" width="6" height="19" rx="1.4"/><rect x="27" y="6" width="6" height="27" rx="1.4"/></g></svg>NEW SITES</a><span>Questions? <a href="mailto:newsitesnotifications@gmail.com">newsitesnotifications@gmail.com</a></span></footer>
+</main>
+<script>
+(function(){ var S="https://164.92.110.116.nip.io", L=[["The website","You are looking at it",null],["Your account","Signing in, customers and settings",S+"/portal-api/agents/health"],["AI employees","Drafts, follow-ups and approvals",S+"/portal-api/agents/health","playbooks"],["The voice","The guide and the voice on our site",S+"/voice/health"]], ul=document.getElementById("list"), all=document.getElementById("all");
+  function run(){ ul.textContent=""; all.textContent="Checking now\u2026"; var bad=0; Promise.all(L.map(function(x){ var li=document.createElement("li"), d=document.createElement("div"), b=document.createElement("b"), s=document.createElement("span"), e=document.createElement("em"); b.textContent=x[0]; s.textContent=x[1]; e.textContent="Checking"; d.append(b,s); li.append(d,e); ul.append(li);
+    function set(ok){ e.className=ok?"ok":"no"; e.textContent=ok?"Working":"Not answering"; if(!ok) bad+=1; }
+    if(!x[2]) return set(navigator.onLine!==false); var c=new AbortController(), t=setTimeout(function(){ c.abort(); },8000);
+    return fetch(x[2],{cache:"no-store",signal:c.signal}).then(function(r){ return r.json(); }).then(function(j){ clearTimeout(t); set(j.ok===true&&(!x[3]||j[x[3]]>0)); },function(){ clearTimeout(t); set(false); }); })).then(function(){ all.textContent=bad?"Something is not answering. We are sorry. Check again in a few minutes, or write to us.":"Everything is working."; }); }
+  document.getElementById("again").addEventListener("click",run); run(); })();
+</script>
+<script src="seen.js" defer></script>
+</body>
+</html>
